@@ -4,6 +4,7 @@ import { useRecoilValue } from 'recoil'
 import { $appConfigState } from '../../../GlobalStates'
 import { __ } from '../../../Utils/i18nwrap'
 import Loader from '../../Loaders/Loader'
+import Note from '../../Utilities/Note'
 import { checkIsPro, getProLabel } from '../../Utilities/ProUtilHelpers'
 import { addFieldMap } from '../GlobalIntegrationHelper'
 import AmeliaBookingActions from './AmeliaBookingActions'
@@ -135,9 +136,6 @@ export default function AmeliaBookingIntegLayout({
         <div className="mt-4">
           <b className="wdt-100">{__('Map Fields', 'bit-integrations')}</b>
           <div className="btcd-hr mt-1" />
-          {oneOfFieldsNote[mainAction] && (
-            <p className="mt-2 mb-0 txt-dp">{oneOfFieldsNote[mainAction]}</p>
-          )}
           <div className="flx flx-around mt-2 mb-2 btcbi-field-map-label">
             <div className="txt-dp">
               <b>{__('Form Fields', 'bit-integrations')}</b>
@@ -186,6 +184,13 @@ export default function AmeliaBookingIntegLayout({
             setAmeliaBookingConf={setAmeliaBookingConf}
           />
         </div>
+      )}
+
+      {mainAction && oneOfFieldsNote[mainAction] && (
+        <>
+          <br />
+          <Note note={oneOfFieldsNote[mainAction]} />
+        </>
       )}
     </>
   )
