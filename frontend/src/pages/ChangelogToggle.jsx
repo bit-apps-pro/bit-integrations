@@ -8,7 +8,7 @@ import ExternalLinkIcn from '../Icons/ExternalLinkIcn'
 import bitsFetch from '../Utils/bitsFetch'
 import { __, sprintf } from '../Utils/i18nwrap'
 
-const releaseDate = '16th November 2026'
+const releaseDate = '29th November 2026'
 
 // Example for items:
 // items: [
@@ -31,14 +31,9 @@ const changeLog = [
     itemClass: 'integration-list',
     items: [
       {
-        label: 'Bit Connect',
-        desc: '12 new events added.',
-        isPro: false
-      },
-      {
-        label: 'PaymentForm.io',
-        desc: 'New webhook trigger added.',
-        isPro: false
+        label: 'Amelia Booking',
+        desc: '34 new events added.',
+        isPro: true
       }
     ]
   },
@@ -46,7 +41,18 @@ const changeLog = [
     label: __('New Actions', 'bit-integrations'),
     headClass: 'new-integration',
     itemClass: 'integration-list',
-    items: []
+    items: [
+      {
+        label: 'Amelia Booking',
+        desc: '30 new events added.',
+        isPro: true
+      },
+      {
+        label: 'Sendy',
+        desc: '3 new events added.',
+        isPro: true
+      }
+    ]
   },
   {
     label: __('New Features', 'bit-integrations'),
@@ -54,13 +60,8 @@ const changeLog = [
     itemClass: 'feature-list',
     items: [
       {
-        label: 'Webhook',
-        desc: 'Fetched webhook data now shows in groups, with a sample value under every field. Field names show where the value comes from, such as "Submission › Orders #1 › Name".',
-        isPro: false
-      },
-      {
-        label: 'Elementor',
-        desc: "The Form ID set in the form's Additional Options can now be mapped as a field.",
+        label: 'Sendy',
+        desc: 'Add Subscriber can now map Country, IP Address and Referrer, and has new GDPR and Skip Double Opt-in utilities.',
         isPro: false
       }
     ]
@@ -77,14 +78,44 @@ const changeLog = [
     itemClass: 'fixes-list',
     items: [
       {
-        label: 'Bit Connect',
-        desc: 'Post Published, Post Status or Stage Changed and Post Voted stopped running after the Bit Connect 1.1.0 update. They work again.',
+        label: 'Pipedrive',
+        desc: 'Pipedrive retired its v1 API. Persons, organizations, deals, activities and products are now created through API v2, and the person, organization and stage lists load from v2. Saved flows keep working without changes.',
         isPro: false
       },
       {
-        label: 'New integration',
-        desc: 'The setup screen for Microsoft Excel, WP Activity Log, Follow Up Boss and Bit Connect showed "Five Star Restaurant Reservations" as its title. Each one now shows its own name.',
+        label: 'Pipedrive',
+        desc: 'A deal with status "Deleted" or an inactive product could be deleted because of a form value. It is now deleted only when the flow\'s settings ask for it.',
         isPro: false
+      },
+      {
+        label: 'Pipedrive',
+        desc: 'Related records are also sent through API v2, and failed requests are now logged as errors.',
+        isPro: true
+      },
+      {
+        label: 'Sendy',
+        desc: 'Add Subscriber was logged as successful even when Sendy returned an error. The log now shows the error from Sendy.',
+        isPro: false
+      },
+      {
+        label: 'Sendy',
+        desc: 'Errors from Sendy, such as "Invalid API key" or "No lists found", now show instead of an empty list. Brand and List are searchable, and changing the brand clears the old list.',
+        isPro: false
+      },
+      {
+        label: 'Asana',
+        desc: 'The project list failed to load on large accounts with "The result is too large". Projects now load for each workspace, and the workspace name shows when the account has more than one.',
+        isPro: false
+      },
+      {
+        label: 'WP User Registration',
+        desc: 'Roles with uppercase letters in their slug were ignored, and new users got the default role.',
+        isPro: false
+      },
+      {
+        label: 'LearnDash',
+        desc: 'Quiz triggers could send the wrong quiz title, and did not run when the quiz was not in a course.',
+        isPro: true
       }
     ]
   },
@@ -92,7 +123,28 @@ const changeLog = [
     label: __('Security', 'bit-integrations'),
     headClass: 'fixes',
     itemClass: 'fixes-list',
-    items: []
+    items: [
+      {
+        label: 'Flows',
+        desc: 'Condition operators are now checked against a fixed list, so a crafted request, such as a Contact Form 7 5.1.8 or 5.1.9 submission, can no longer inject SQL.',
+        isPro: false
+      },
+      {
+        label: 'Contact Form 7',
+        desc: 'The form ID is now validated before the plugin looks for a matching flow.',
+        isPro: false
+      },
+      {
+        label: 'WP User Registration',
+        desc: "The user role saved in a flow is now checked against the site's roles before a user is created.",
+        isPro: false
+      },
+      {
+        label: 'LearnDash',
+        desc: 'The Password field is removed from the user fields that LearnDash triggers send.',
+        isPro: true
+      }
+    ]
   },
   {
     label: __('Compatibility & Compliance', 'bit-integrations'),
