@@ -176,7 +176,12 @@ class RecordApiHelper
         }
 
         if ($deleteAfterCreate && !empty($response->success) && isset($response->data->id)) {
-            HttpHelper::delete(static::v2Url($module . '/' . (int) $response->data->id, $apiKey), null, $headers);
+            $deleteResponse = HttpHelper::delete(static::v2Url($module . '/' . (int) $response->data->id, $apiKey), null, $headers);
+
+            if (is_wp_error($deleteResponse) || empty($deleteResponse->success)) {
+                $response->success = false;
+                $response->delete_error = is_wp_error($deleteResponse) ? $deleteResponse->get_error_message() : $deleteResponse;
+            }
         }
 
         return $response;
