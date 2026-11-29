@@ -156,6 +156,10 @@ const dateNote = __(
 )
 const birthdayNote = __('Use the format YYYY-MM-DD for the birthday.', 'bit-integrations')
 const personsNote = __('Persons is optional. The default is 1.', 'bit-integrations')
+const eventBookingIdNote = __(
+  'Event Booking ID is the ID of a customer booking on an event, not the event ID. Map it from an Amelia event booking trigger, such as Event Booking Added.',
+  'bit-integrations'
+)
 const colorNote = __('Use a hex color, for example #1788FB. The default is #1788FB.', 'bit-integrations')
 
 export const oneOfFieldsNote = {
@@ -175,6 +179,9 @@ export const oneOfFieldsNote = {
   reschedule_appointment: dateNote,
   create_event: dateNote,
   book_event: personsNote,
+  update_event_booking_status: eventBookingIdNote,
+  cancel_event_booking: eventBookingIdNote,
+  delete_event_booking: eventBookingIdNote,
   create_customer: birthdayNote,
   update_customer: `${changedFieldsNote} ${birthdayNote}`,
   create_employee: __(
