@@ -93,7 +93,7 @@ class RecordApiHelper
     {
         $utilities = (array) ($integrationDetails->utilities ?? []);
 
-        $finalData['list'] = $integrationDetails->list_id;
+        $finalData['list'] = $integrationDetails->list_id ?? '';
         $finalData['boolean'] = true;
         $finalData['api_key'] = $integrationDetails->api_key ?: ($integrationDetails->value ?? '');
 
@@ -105,7 +105,7 @@ class RecordApiHelper
             $finalData['silent'] = 'true';
         }
 
-        $apiResponse = $this->insertRecord($finalData, rtrim($integrationDetails->sendy_url, '/'));
+        $apiResponse = $this->insertRecord($finalData, rtrim((string) ($integrationDetails->sendy_url ?? ''), '/'));
 
         if (\in_array($apiResponse, [true, 1, '1', 'true'], true)) {
             LogHandler::save($this->_integrationID, ['type' => 'record', 'type_name' => 'add-subscriber'], 'success', wp_json_encode(__('Subscriber added successfully', 'bit-integrations')));
