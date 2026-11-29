@@ -344,11 +344,11 @@ class Model
             $value_type = '';
             if (\is_array($value)) {
                 if (isset($value['operator'])) {
-                    $set_check_operator = $this->allowedOperator($value['operator'], self::COMPARISON_OPERATORS, '=');
+                    $set_check_operator = $this->allowedOperator($value['operator']);
                     $value_type .= $this->getFieldFormat($value['value']);
                     $all_values[] = $value['value'];
                 } else {
-                    $set_check_operator = $this->allowedOperator($check_operator, self::LIST_OPERATORS, 'IN');
+                    $set_check_operator = $this->allowedOperator($check_operator, true);
                     $value_type .= ' ( ';
                     $value_index_checker = 0;
                     $value_count = \count($value) - 1;
@@ -363,7 +363,7 @@ class Model
                     $value_type .= ' )';
                 }
             } else {
-                $set_check_operator = $this->allowedOperator($check_operator, self::COMPARISON_OPERATORS, '=');
+                $set_check_operator = $this->allowedOperator($check_operator);
                 $value_type .= $this->getFieldFormat($value);
                 $all_values[] = $value;
             }
@@ -444,8 +444,11 @@ class Model
         return $response;
     }
 
-    private function allowedOperator($operator, array $allowed, $default)
+    private function allowedOperator($operator, $isList = false)
     {
+        $allowed = $isList ? self::LIST_OPERATORS : self::COMPARISON_OPERATORS;
+        $default = $isList ? 'IN' : '=';
+
         if (!\is_string($operator)) {
             return $default;
         }
