@@ -108,7 +108,11 @@ final class CF7Controller
 
         $postID = (int) $submission->get_meta('container_post_id');
 
-        if (array_key_exists('_wpcf7', $posted_data)) {
+        $contactForm = method_exists($submission, 'get_contact_form') ? $submission->get_contact_form() : null;
+
+        if ($contactForm) {
+            $form_id = $contactForm->id();
+        } elseif (array_key_exists('_wpcf7', $posted_data)) {
             $form_id = $posted_data['_wpcf7'];
         } else {
             $current_form = WPCF7_ContactForm::get_current();
