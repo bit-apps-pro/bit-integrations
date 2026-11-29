@@ -4,7 +4,7 @@ Tags: automation, automator, google sheets integration, form integration, WooCom
 Requires at least: 5.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.11.1
+Stable tag: 2.11.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -489,6 +489,35 @@ Bit Integrations follows WordPress coding standards and best practices to ensure
 6. All integration list
 
 == Changelog ==
+
+= 2.11.2 =
+_Release Date - 29th November 2026_
+
+- **New Triggers**
+ - Amelia Booking: 34 new events added (Pro).
+
+- **New Actions**
+ - Amelia Booking: 30 new events added (Pro).
+ - Sendy: 3 new events added (Pro).
+
+- **New Features**
+ - Sendy: Add Subscriber can now map Country, IP Address and Referrer, and has new GDPR and Skip Double Opt-in utilities.
+
+- **Security Fixes**
+ - Flows: Condition operators are now checked against a fixed list, so a crafted request, such as a Contact Form 7 5.1.8 or 5.1.9 submission, can no longer inject SQL.
+ - Contact Form 7: The form ID is now validated before the plugin looks for a matching flow.
+ - WP User Registration: The user role saved in a flow is now checked against the site's roles before a user is created.
+ - LearnDash: The Password field is removed from the user fields that LearnDash triggers send (Pro).
+
+- **Bug Fixes**
+ - Pipedrive: Pipedrive retired its v1 API. Persons, organizations, deals, activities and products are now created through API v2, and the person, organization and stage lists load from v2. Saved flows keep working without changes.
+ - Pipedrive: A deal with status "Deleted" or an inactive product could be deleted because of a form value. It is now deleted only when the flow's settings ask for it.
+ - Pipedrive: Related records are also sent through API v2, and failed requests are now logged as errors (Pro).
+ - Sendy: Add Subscriber was logged as successful even when Sendy returned an error. The log now shows the error from Sendy.
+ - Sendy: Errors from Sendy, such as "Invalid API key" or "No lists found", now show instead of an empty list. Brand and List are searchable, and changing the brand clears the old list.
+ - Asana: The project list failed to load on large accounts with "The result is too large". Projects now load for each workspace, and the workspace name shows when the account has more than one.
+ - WP User Registration: Roles with uppercase letters in their slug were ignored, and new users got the default role.
+ - LearnDash: Quiz triggers could send the wrong quiz title, and did not run when the quiz was not in a course (Pro).
 
 = 2.11.1 =
 _Release Date - 16th November 2026_
