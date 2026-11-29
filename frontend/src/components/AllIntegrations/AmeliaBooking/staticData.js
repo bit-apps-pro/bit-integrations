@@ -160,6 +160,18 @@ const colorNote = __('Use a hex color, for example #1788FB. The default is #1788
 
 export const oneOfFieldsNote = {
   create_appointment: `${dateNote} ${personsNote}`,
+  update_appointment_status: __(
+    'Changes the status of the appointment and of every booking in it. To change one customer only, use Update Booking Status.',
+    'bit-integrations'
+  ),
+  delete_appointment: __(
+    'Deletes the appointment and every booking in it. To remove one customer only, use Delete Booking.',
+    'bit-integrations'
+  ),
+  update_booking_status: __(
+    'Changes the status of one customer booking only. Amelia then sets the appointment status from all of its bookings.',
+    'bit-integrations'
+  ),
   reschedule_appointment: dateNote,
   create_event: dateNote,
   book_event: personsNote,
@@ -181,7 +193,7 @@ export const oneOfFieldsNote = {
   ),
   update_payment: changedFieldsNote,
   delete_booking: __(
-    'Amelia deletes the appointment too when this is its only booking.',
+    'Deletes one customer booking only. Amelia deletes the appointment too when this is its only booking.',
     'bit-integrations'
   )
 }
