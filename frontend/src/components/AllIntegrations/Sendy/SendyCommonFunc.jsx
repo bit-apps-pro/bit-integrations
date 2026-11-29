@@ -3,7 +3,7 @@ import { create } from 'mutative'
 import toast from 'react-hot-toast'
 import { __, sprintf } from '../../../Utils/i18nwrap'
 import bitsFetch from '../../../Utils/bitsFetch'
-import { DEFAULT_ACTION, fieldsByAction, getAction, needsCampaignLists, needsList } from './staticData'
+import { fieldsByAction, getAction, needsCampaignLists, needsList } from './staticData'
 
 const buildAuthRequestParams = conf =>
   conf?.connection_id
@@ -131,7 +131,7 @@ export const getConfigError = sendyConf => {
 
   const action = getAction(sendyConf)
 
-  if (needsList.includes(action) && action !== DEFAULT_ACTION && !sendyConf?.list_id) {
+  if (needsList.includes(action) && !sendyConf?.list_id) {
     return __('List is required. Select a list.', 'bit-integrations')
   }
 
