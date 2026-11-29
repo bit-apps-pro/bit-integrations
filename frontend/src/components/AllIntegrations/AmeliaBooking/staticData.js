@@ -362,6 +362,14 @@ export const utilitiesByAction = {
   book_event: [bookingStatusUtility],
   create_customer: [genderUtility],
   update_customer: [genderUtility],
+  create_service: [
+    selectUtility(
+      'service_status',
+      __('Service Status', 'bit-integrations'),
+      __('Set the service status. The default is Visible.', 'bit-integrations'),
+      visibilityOptions
+    )
+  ],
   add_payment: [gatewayUtility],
   update_payment: [
     selectUtility(
