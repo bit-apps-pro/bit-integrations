@@ -429,7 +429,9 @@ class OAuth2Authorization extends AbstractBaseAuthorization
 
     private function performTokenRefresh(array $authDetails): ?array
     {
-        $url = $this->refreshTokenUrl ?: ($authDetails['refresh_token_url'] ?? ($authDetails['refreshTokenUrl'] ?? ''));
+        $url = empty($authDetails['one_click_app'])
+            ? ($this->refreshTokenUrl ?: ($authDetails['refresh_token_url'] ?? ($authDetails['refreshTokenUrl'] ?? '')))
+            : OneClickApp::tokenUrl((string) $authDetails['one_click_app']);
 
         if (empty($url)) {
             $this->setLastError(__('Refresh token endpoint is missing', 'bit-integrations'));

@@ -19,6 +19,8 @@ final class OneClickApp
 
     private const HTTP_TIMEOUT = 10;
 
+    private const TOKEN_URLS = ['google' => 'https://oauth2.googleapis.com/token'];
+
     private static $secrets = [];
 
     public static function brokerUrl(): string
@@ -36,6 +38,11 @@ final class OneClickApp
     public static function clientId(string $app): string
     {
         return self::clientInfo($app)['id'] ?? '';
+    }
+
+    public static function tokenUrl(string $app): string
+    {
+        return self::TOKEN_URLS[$app] ?? '';
     }
 
     public static function setting(string $app, string $key): string
