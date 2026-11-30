@@ -9,7 +9,6 @@ if (!defined('ABSPATH')) {
 use BitApps\Integrations\Authorization\AuthorizationFactory;
 use BitApps\Integrations\Authorization\OAuth2\OAuth2Authorization;
 use BitApps\Integrations\Authorization\OAuth2\OneClickApp;
-use BitApps\Integrations\Config;
 use BitApps\Integrations\Core\Http\ApiClient;
 use BitApps\Integrations\Core\Http\ApiResponse;
 
@@ -72,7 +71,7 @@ final class GoogleDriveHelper
 
         return [
             'access_token' => $accessToken,
-            'api_key'      => (string) Hooks::apply(Config::withPrefix('google_picker_api_key'), OneClickApp::setting($oneClickApp, 'pickerApiKey'), $oneClickApp),
+            'api_key'      => OneClickApp::setting($oneClickApp, 'pickerApiKey'),
             'app_id'       => $appId,
         ];
     }
