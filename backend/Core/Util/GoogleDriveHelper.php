@@ -63,7 +63,7 @@ final class GoogleDriveHelper
         $authDetails = $connection->ensureFreshToken() ?? [];
         $oneClickApp = (string) ($authDetails['one_click_app'] ?? '');
         $accessToken = (string) ($authDetails['access_token'] ?? '');
-        $appId = preg_match('/^(\d+)-/', (string) ($authDetails['client_id'] ?? ''), $matches) ? $matches[1] : '';
+        $appId = preg_match('/^(?<projectNumber>\d+)-/', (string) ($authDetails['client_id'] ?? ''), $matches) ? $matches['projectNumber'] : '';
 
         if ($oneClickApp === '' || $accessToken === '' || $appId === '') {
             return null;
