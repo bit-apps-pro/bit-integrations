@@ -42,7 +42,10 @@ final class OneClickApp
 
     public static function tokenUrl(string $app): string
     {
-        return self::TOKEN_URLS[$app] ?? '';
+        $tokenUrls = (array) Hooks::apply(Config::withPrefix('one_click_token_urls'), self::TOKEN_URLS);
+        $tokenUrl = (string) ($tokenUrls[$app] ?? '');
+
+        return Common::isPublicHttpsUrl($tokenUrl) ? $tokenUrl : '';
     }
 
     public static function setting(string $app, string $key): string
