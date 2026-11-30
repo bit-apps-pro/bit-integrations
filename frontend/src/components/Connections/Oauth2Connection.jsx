@@ -176,8 +176,6 @@ export default function Oauth2Connection({
         extraParams.code_challenge_method = 'S256'
       }
 
-      // Drop integration-declared client_id placeholder; URL.searchParams.append does not dedupe,
-      // so a placeholder + extraParams.client_id would emit two client_id entries.
       const { client_id: _ignored, ...queryParams } = declaredQueryParams
       const populatedAuthCodeEndpoint = { ...resolvedAuthCodeEndpoint, queryParams }
 
