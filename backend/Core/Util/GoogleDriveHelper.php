@@ -35,15 +35,6 @@ final class GoogleDriveHelper
 
     private const PICKER_APP_SLUGS = ['googledrive', 'googlesheet'];
 
-    private const ONE_CLICK_APP = 'google';
-
-    private const TOKEN_URL = 'https://oauth2.googleapis.com/token';
-
-    public static function addOneClickTokenUrl($tokenUrls): array
-    {
-        return array_merge((array) $tokenUrls, [self::ONE_CLICK_APP => self::TOKEN_URL]);
-    }
-
     public static function client($connectionId, string $appSlug): ?ApiClient
     {
         $connection = AuthorizationFactory::getConnectionHandler($connectionId);

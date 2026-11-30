@@ -19,6 +19,8 @@ final class OneClickApp
 
     private const HTTP_TIMEOUT = 10;
 
+    private const TOKEN_URLS = ['google' => 'https://oauth2.googleapis.com/token'];
+
     private static $secrets = [];
 
     public static function brokerUrl(): string
@@ -40,7 +42,7 @@ final class OneClickApp
 
     public static function tokenUrl(string $app): string
     {
-        $tokenUrls = (array) Hooks::apply(Config::withPrefix('one_click_token_urls'), []);
+        $tokenUrls = (array) Hooks::apply(Config::withPrefix('one_click_token_urls'), self::TOKEN_URLS);
         $tokenUrl = (string) ($tokenUrls[$app] ?? '');
 
         return Common::isPublicHttpsUrl($tokenUrl) ? $tokenUrl : '';
