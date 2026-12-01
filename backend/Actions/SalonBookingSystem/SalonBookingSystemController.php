@@ -3,6 +3,7 @@
 namespace BitApps\Integrations\Actions\SalonBookingSystem;
 
 use SLN_Enum_BookingStatus;
+use SLN_Enum_CheckoutFields;
 use WP_Error;
 
 class SalonBookingSystemController
@@ -12,6 +13,13 @@ class SalonBookingSystemController
     private const ASSISTANT_POST_TYPE = 'sln_attendant';
 
     private const SERVICE_CATEGORY_TAXONOMY = 'sln_service_category';
+
+    private const CUSTOMER_FIELD_KEYS = [
+        'firstname' => 'first_name',
+        'lastname'  => 'last_name',
+        'email'     => 'email',
+        'phone'     => 'phone',
+    ];
 
     public static function isExists()
     {
@@ -59,6 +67,23 @@ class SalonBookingSystemController
         }
 
         wp_send_json_success(['categories' => $categories], 200);
+    }
+
+    public function refreshRequiredCustomerFields()
+    {
+        self::isExists();
+
+        $fields = [];
+
+        foreach (self::CUSTOMER_FIELD_KEYS as $salonKey => $fieldKey) {
+            $field = SLN_Enum_CheckoutFields::getField($salonKey);
+
+            if ($field && $field->isRequired()) {
+                $fields[] = $fieldKey;
+            }
+        }
+
+        wp_send_json_success(['fields' => $fields], 200);
     }
 
     public function execute($integrationData, $fieldValues)

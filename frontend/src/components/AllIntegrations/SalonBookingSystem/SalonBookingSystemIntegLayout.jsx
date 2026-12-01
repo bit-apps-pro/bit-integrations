@@ -12,10 +12,13 @@ import SalonBookingSystemActions from './SalonBookingSystemActions'
 import {
   generateMappedField,
   getActionFields,
+  isCustomerMapped,
   refreshSalonBookingSystemAssistants,
   refreshSalonBookingSystemCategories,
+  refreshSalonBookingSystemRequiredFields,
   refreshSalonBookingSystemServices,
-  refreshSalonBookingSystemStatuses
+  refreshSalonBookingSystemStatuses,
+  syncRequiredRows
 } from './SalonBookingSystemCommonFunc'
 import SalonBookingSystemFieldMap from './SalonBookingSystemFieldMap'
 import {
@@ -23,7 +26,6 @@ import {
   ATTENDANCE_OPTIONS,
   bookingFormActions,
   categoryActions,
-  fieldsByAction,
   hasUtilities,
   modules,
   RECIPIENT_OPTIONS,
@@ -73,6 +75,10 @@ export default function SalonBookingSystemIntegLayout({
       loaders.push(refreshSalonBookingSystemCategories)
     }
 
+    if (action === 'create_booking') {
+      loaders.push(refreshSalonBookingSystemRequiredFields)
+    }
+
     if (loaders.length > 0) {
       setIsLoading(true)
       Promise.all(loaders.map(load => load(setSalonBookingSystemConf, null, false))).finally(() =>
@@ -87,11 +93,25 @@ export default function SalonBookingSystemIntegLayout({
     }
   }, [])
 
+  const customerMapped = isCustomerMapped(salonBookingSystemConf)
+
+  useEffect(() => {
+    if (salonBookingSystemConf?.mainAction !== 'create_booking') {
+      return
+    }
+
+    setSalonBookingSystemConf(prevConf =>
+      create(prevConf, draftConf => {
+        draftConf.field_map = syncRequiredRows(prevConf)
+      })
+    )
+  }, [customerMapped])
+
   const handleMainAction = value => {
     setSalonBookingSystemConf(prevConf =>
       create(prevConf, draftConf => {
         draftConf.mainAction = value
-        draftConf.field_map = generateMappedField(fieldsByAction[value] || [])
+        draftConf.field_map = generateMappedField(getActionFields({ ...prevConf, mainAction: value }))
         draftConf.utilities = {}
         SELECTED_KEYS.forEach(key => delete draftConf[key])
       })

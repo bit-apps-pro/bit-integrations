@@ -187,7 +187,7 @@ export const hasUtilities = [...statusActions, 'create_customer', 'delete_custom
 
 export const actionNotes = {
   create_booking: __(
-    'When the salon uses assistants, select an assistant to use Check Availability.',
+    'Map Customer to book for an existing customer: empty contact fields then use the customer profile. When the salon uses assistants, select an assistant to use Check Availability.',
     'bit-integrations'
   ),
   update_booking: __(
