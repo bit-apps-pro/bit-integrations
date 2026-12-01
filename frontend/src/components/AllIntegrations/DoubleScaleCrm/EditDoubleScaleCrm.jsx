@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { create } from 'mutative'
 import { useNavigate, useParams } from 'react-router'
 import { useRecoilState, useRecoilValue } from 'recoil'
 import { $actionConf, $formFields, $newFlow } from '../../../GlobalStates'
@@ -9,6 +10,7 @@ import IntegrationStepThree from '../IntegrationHelpers/IntegrationStepThree'
 import SetEditIntegComponents from '../IntegrationHelpers/SetEditIntegComponents'
 import { getConfError, handleInput } from './DoubleScaleCrmCommonFunc'
 import DoubleScaleCrmIntegLayout from './DoubleScaleCrmIntegLayout'
+import { fieldsByAction } from './staticData'
 
 export default function EditDoubleScaleCrm({ allIntegURL }) {
   const navigate = useNavigate()
@@ -19,6 +21,20 @@ export default function EditDoubleScaleCrm({ allIntegURL }) {
   const formFields = useRecoilValue($formFields)
   const [isLoading, setIsLoading] = useState(false)
   const [snack, setSnackbar] = useState({ show: false })
+
+  useEffect(() => {
+    const currentFields = fieldsByAction[doubleScaleCrmConf?.mainAction]
+
+    if (!currentFields) {
+      return
+    }
+
+    setDoubleScaleCrmConf(prevConf =>
+      create(prevConf, draftConf => {
+        draftConf.doubleScaleCrmFields = currentFields
+      })
+    )
+  }, [doubleScaleCrmConf?.mainAction])
 
   return (
     <div style={{ width: 900 }}>

@@ -175,7 +175,7 @@ class RecordApiHelper
                 break;
 
             case 'update_invoice':
-                $response = Hooks::apply(Config::withPrefix('double_scale_crm_update_invoice'), $defaultResponse, $fieldData);
+                $response = Hooks::apply(Config::withPrefix('double_scale_crm_update_invoice'), $defaultResponse, $fieldData, $settings);
                 $type = 'invoice';
 
                 break;
@@ -211,7 +211,7 @@ class RecordApiHelper
                 break;
 
             case 'update_proposal':
-                $response = Hooks::apply(Config::withPrefix('double_scale_crm_update_proposal'), $defaultResponse, $fieldData);
+                $response = Hooks::apply(Config::withPrefix('double_scale_crm_update_proposal'), $defaultResponse, $fieldData, $settings);
                 $type = 'proposal';
 
                 break;

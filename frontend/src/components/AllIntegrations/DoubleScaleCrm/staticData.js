@@ -113,6 +113,44 @@ const lineItemFields = [
   { key: 'item_rate', label: __('Item Rate', 'bit-integrations'), required: false }
 ]
 
+const discountFields = [
+  { key: 'discount_value', label: __('Discount Value', 'bit-integrations'), required: false },
+  { key: 'adjustment', label: __('Adjustment', 'bit-integrations'), required: false },
+  { key: 'currency', label: __('Currency (3-letter code)', 'bit-integrations'), required: false }
+]
+
+const invoiceDetailFields = [
+  { key: 'invoice_number', label: __('Invoice Number', 'bit-integrations'), required: false },
+  { key: 'billing_address', label: __('Bill To', 'bit-integrations'), required: false },
+  { key: 'shipping_address', label: __('Ship To', 'bit-integrations'), required: false },
+  {
+    key: 'service_date',
+    label: __('Service Date (YYYY-MM-DD)', 'bit-integrations'),
+    required: false
+  },
+  {
+    key: 'service_date_end',
+    label: __('Service Period End (YYYY-MM-DD)', 'bit-integrations'),
+    required: false
+  },
+  { key: 'buyer_reference', label: __('Buyer Reference', 'bit-integrations'), required: false },
+  ...discountFields
+]
+
+const proposalDetailFields = [
+  { key: 'proposal_number', label: __('Proposal Number', 'bit-integrations'), required: false },
+  { key: 'date', label: __('Proposal Date (YYYY-MM-DD)', 'bit-integrations'), required: false },
+  { key: 'to_name', label: __('To Name', 'bit-integrations'), required: false },
+  { key: 'address', label: __('Address', 'bit-integrations'), required: false },
+  { key: 'city', label: __('City', 'bit-integrations'), required: false },
+  { key: 'state', label: __('State', 'bit-integrations'), required: false },
+  { key: 'country', label: __('Country', 'bit-integrations'), required: false },
+  { key: 'zip', label: __('ZIP Code', 'bit-integrations'), required: false },
+  { key: 'email', label: __('Email', 'bit-integrations'), required: false },
+  { key: 'phone', label: __('Phone', 'bit-integrations'), required: false },
+  ...discountFields
+]
+
 const nameFields = [
   { key: 'name', label: __('Name', 'bit-integrations'), required: true },
   { key: 'description', label: __('Description', 'bit-integrations'), required: false }
@@ -175,13 +213,15 @@ export const fieldsByAction = {
     },
     { key: 'due_date', label: __('Due Date (YYYY-MM-DD)', 'bit-integrations'), required: false },
     { key: 'client_note', label: __('Client Note', 'bit-integrations'), required: false },
-    { key: 'terms', label: __('Terms', 'bit-integrations'), required: false }
+    { key: 'terms', label: __('Terms', 'bit-integrations'), required: false },
+    ...invoiceDetailFields
   ],
   update_invoice: [
     invoiceIdField,
     { key: 'due_date', label: __('Due Date (YYYY-MM-DD)', 'bit-integrations'), required: false },
     { key: 'client_note', label: __('Client Note', 'bit-integrations'), required: false },
-    { key: 'terms', label: __('Terms', 'bit-integrations'), required: false }
+    { key: 'terms', label: __('Terms', 'bit-integrations'), required: false },
+    ...invoiceDetailFields
   ],
   change_invoice_status: [invoiceIdField],
   send_invoice: [
@@ -205,13 +245,15 @@ export const fieldsByAction = {
     { key: 'subject', label: __('Subject', 'bit-integrations'), required: false },
     ...lineItemFields,
     { key: 'open_till', label: __('Open Till (YYYY-MM-DD)', 'bit-integrations'), required: false },
-    { key: 'terms', label: __('Terms', 'bit-integrations'), required: false }
+    { key: 'terms', label: __('Terms', 'bit-integrations'), required: false },
+    ...proposalDetailFields
   ],
   update_proposal: [
     proposalIdField,
     { key: 'subject', label: __('Subject', 'bit-integrations'), required: false },
     { key: 'open_till', label: __('Open Till (YYYY-MM-DD)', 'bit-integrations'), required: false },
-    { key: 'terms', label: __('Terms', 'bit-integrations'), required: false }
+    { key: 'terms', label: __('Terms', 'bit-integrations'), required: false },
+    ...proposalDetailFields
   ],
   send_proposal: [
     proposalIdField,
@@ -259,6 +301,24 @@ export const invoiceStatusOptions = [
   { label: __('Overdue', 'bit-integrations'), value: 'overdue' }
 ]
 
+export const invoiceCreateStatusOptions = [
+  { label: __('Draft', 'bit-integrations'), value: 'draft' },
+  { label: __('Unpaid', 'bit-integrations'), value: 'unpaid' }
+]
+
+export const discountTypeOptions = [
+  { label: __('No discount', 'bit-integrations'), value: 'none' },
+  { label: __('Percent (%)', 'bit-integrations'), value: 'percent' },
+  { label: __('Fixed amount', 'bit-integrations'), value: 'fixed' }
+]
+
+export const offlinePaymentMethodOptions = [
+  { label: __('Bank Transfer', 'bit-integrations'), value: 'bank_transfer' },
+  { label: __('Cash', 'bit-integrations'), value: 'cash' },
+  { label: __('Check', 'bit-integrations'), value: 'check' },
+  { label: __('Other', 'bit-integrations'), value: 'other' }
+]
+
 export const paymentModeOptions = [
   { label: __('Bank Transfer', 'bit-integrations'), value: 'bank_transfer' },
   { label: __('Cash', 'bit-integrations'), value: 'cash' },
@@ -282,9 +342,11 @@ export const utilitiesByAction = {
   update_ticket: ['status', 'priority', 'agent_user_id', 'mailbox_id'],
   add_ticket_reply: ['author_user_id'],
   add_ticket_note: ['author_user_id'],
-  create_invoice: ['sale_agent_user_id'],
+  create_invoice: ['sale_agent_user_id', 'invoice_status', 'discount_type', 'allowed_payment_modes'],
+  update_invoice: ['discount_type', 'allowed_payment_modes'],
   record_invoice_payment: ['payment_mode'],
-  create_proposal: ['assigned_user_id']
+  create_proposal: ['assigned_user_id', 'discount_type'],
+  update_proposal: ['discount_type']
 }
 
 export const actionNotes = {
@@ -311,7 +373,7 @@ export const actionNotes = {
     'bit-integrations'
   ),
   create_invoice: __(
-    'The invoice is saved as a draft with one line item. Quantity is 1 and rate is 0 when they are empty.',
+    'The invoice has one line item. Quantity is 1 and rate is 0 when they are empty. Leave Invoice Number empty to number it automatically.',
     'bit-integrations'
   ),
   update_invoice: __('Empty fields keep their current values.', 'bit-integrations'),
@@ -321,7 +383,7 @@ export const actionNotes = {
     'bit-integrations'
   ),
   create_proposal: __(
-    'The proposal is saved as a draft with one line item. Quantity is 1 and rate is 0 when they are empty.',
+    'The proposal is saved as a draft with one line item. Quantity is 1 and rate is 0 when they are empty. Leave Proposal Number empty to number it automatically.',
     'bit-integrations'
   ),
   update_proposal: __('Empty fields keep their current values.', 'bit-integrations')

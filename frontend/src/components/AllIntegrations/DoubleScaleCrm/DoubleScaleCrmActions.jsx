@@ -13,7 +13,10 @@ import {
   refreshDoubleScaleCrmUsers
 } from './DoubleScaleCrmCommonFunc'
 import {
+  discountTypeOptions,
   emailStatusOptions,
+  invoiceCreateStatusOptions,
+  offlinePaymentMethodOptions,
   paymentModeOptions,
   ticketPriorityOptions,
   ticketStatusOptions,
@@ -102,6 +105,22 @@ export default function DoubleScaleCrmActions({ doubleScaleCrmConf, setDoubleSca
       title: __('Payment Mode', 'bit-integrations'),
       subTitle: __('Set how the payment was made', 'bit-integrations'),
       options: paymentModeOptions
+    },
+    invoice_status: {
+      title: __('Invoice Status', 'bit-integrations'),
+      subTitle: __('Save the invoice as Draft or Unpaid', 'bit-integrations'),
+      options: invoiceCreateStatusOptions
+    },
+    discount_type: {
+      title: __('Discount Type', 'bit-integrations'),
+      subTitle: __('Apply a percent or fixed discount', 'bit-integrations'),
+      options: discountTypeOptions
+    },
+    allowed_payment_modes: {
+      title: __('Offline Payment Methods', 'bit-integrations'),
+      subTitle: __('Payment methods shown on the invoice', 'bit-integrations'),
+      options: offlinePaymentMethodOptions,
+      multiple: true
     }
   }
 
