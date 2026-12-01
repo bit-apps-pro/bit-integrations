@@ -3,8 +3,8 @@
 /**
  * Plugin Name: Bit Integrations
  * Plugin URI:  https://bitapps.pro/bit-integrations
- * Description: Bit Integrations is a platform that integrates with over 320+ different platforms to help with various tasks on your WordPress site, like WooCommerce, Form builder, Page builder, LMS, Sales funnels, Bookings, CRM, Webhooks, Email marketing, Social media and Spreadsheets, etc
- * Version:     2.11.1
+ * Description: Bit Integrations is a platform that integrates with over 340+ different platforms to help with various tasks on your WordPress site, like WooCommerce, Form builder, Page builder, LMS, Sales funnels, Bookings, CRM, Webhooks, Email marketing, Social media and Spreadsheets, etc
+ * Version:     2.11.2
  * Author:      Automation & Integration Plugin - Bit Apps
  * Author URI:  https://bitapps.pro
  * Text Domain: bit-integrations
@@ -33,7 +33,7 @@ $btcbi_db_version = '1.2';
  *
  * @deprecated 2.7.8 Use Config::VERSION instead.
  */
-define('BTCBI_VERSION', '2.11.1');
+define('BTCBI_VERSION', '2.11.2');
 /**
  * deprecated since version 2.7.8.
  *
