@@ -310,13 +310,6 @@ export default function MotoPressHotelBookingIntegLayout({
         </>
       )}
 
-      {actionNotes[mainAction] && (
-        <>
-          <br />
-          <Note note={actionNotes[mainAction]} />
-        </>
-      )}
-
       {isLoading && (
         <Loader
           style={{
@@ -381,6 +374,13 @@ export default function MotoPressHotelBookingIntegLayout({
             setMotoPressHotelBookingConf={setMotoPressHotelBookingConf}
           />
         </div>
+      )}
+
+      {actionNotes[mainAction] && (
+        <>
+          <br />
+          <Note note={actionNotes[mainAction]} />
+        </>
       )}
     </>
   )
