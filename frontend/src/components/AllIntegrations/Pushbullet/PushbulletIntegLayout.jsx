@@ -132,13 +132,6 @@ export default function PushbulletIntegLayout({
         </div>
       ))}
 
-      {notesByAction[action] && (
-        <>
-          <br />
-          <Note note={notesByAction[action]} />
-        </>
-      )}
-
       {isLoading && (
         <Loader
           style={{
@@ -194,6 +187,13 @@ export default function PushbulletIntegLayout({
           <div className="btcd-hr mt-1" />
           <PushbulletActions pushbulletConf={pushbulletConf} setPushbulletConf={setPushbulletConf} />
         </div>
+      )}
+
+      {notesByAction[action] && (
+        <>
+          <br />
+          <Note note={notesByAction[action]} />
+        </>
       )}
     </>
   )
