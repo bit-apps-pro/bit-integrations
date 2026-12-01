@@ -15,7 +15,6 @@ class RecordApiHelper
         'template_id',
         'domain_type',
         'expression_type',
-        'template_type',
         'authorized_domains',
         'outbound_ips',
         'domains',
@@ -131,11 +130,6 @@ class RecordApiHelper
 
             case 'delete_suppression':
                 $response = Hooks::apply(Config::withPrefix('maileroo_delete_suppression'), $default, $fieldData, $this->apiClient);
-
-                break;
-
-            case 'create_template':
-                $response = Hooks::apply(Config::withPrefix('maileroo_create_template'), $default, $fieldData, $this->apiClient, $settings);
 
                 break;
 

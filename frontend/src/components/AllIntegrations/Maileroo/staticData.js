@@ -45,7 +45,6 @@ export const modules = [
   },
   { name: 'add_suppression', label: __('Add Suppression', 'bit-integrations'), is_pro: true },
   { name: 'delete_suppression', label: __('Delete Suppression', 'bit-integrations'), is_pro: true },
-  { name: 'create_template', label: __('Create Template', 'bit-integrations'), is_pro: true },
   { name: 'rename_template', label: __('Rename Template', 'bit-integrations'), is_pro: true },
   { name: 'delete_template', label: __('Delete Template', 'bit-integrations'), is_pro: true },
   {
@@ -83,13 +82,6 @@ const expressionTypeOptions = [
   { label: __('Match recipient', 'bit-integrations'), value: 'match_recipient' },
   { label: __('Match header', 'bit-integrations'), value: 'match_header' },
   { label: __('Custom expression', 'bit-integrations'), value: 'custom' }
-]
-
-const templateTypeOptions = [
-  { label: __('Visual editor (blank)', 'bit-integrations'), value: 'editor' },
-  { label: __('HTML', 'bit-integrations'), value: 'html' },
-  { label: __('URL', 'bit-integrations'), value: 'url' },
-  { label: __('ZIP file', 'bit-integrations'), value: 'zip' }
 ]
 
 const emailEventOptions = [
@@ -206,14 +198,6 @@ export const fieldsByAction = {
   delete_suppression: [
     field('identifier', __('Suppressed Email or Suppression ID', 'bit-integrations'), true)
   ],
-  create_template: [
-    field('name', __('Template Name', 'bit-integrations'), true),
-    field('html', __('HTML (full document)', 'bit-integrations'), true, { template_type: 'html' }),
-    field('url', __('Template URL', 'bit-integrations'), true, { template_type: 'url' }),
-    field('zip_file', __('ZIP File (URL or uploads path)', 'bit-integrations'), true, {
-      template_type: 'zip'
-    })
-  ],
   rename_template: [templateIdField, field('template_name', __('New Name', 'bit-integrations'), true)],
   delete_template: [templateIdField],
   update_application: [
@@ -306,14 +290,6 @@ export const selectsByAction = {
   create_inbound_route: [domainSelect, expressionTypeSelect(true)],
   update_inbound_route: [domainSelect, expressionTypeSelect(false)],
   delete_inbound_route: [domainSelect],
-  create_template: [
-    {
-      key: 'template_type',
-      label: __('Template Type', 'bit-integrations'),
-      options: templateTypeOptions,
-      required: true
-    }
-  ],
   update_application: [
     {
       key: 'authorized_domains',
@@ -337,7 +313,6 @@ export const selectKeys = [
   'template_id',
   'domain_type',
   'expression_type',
-  'template_type',
   'authorized_domains',
   'outbound_ips',
   'domains',
@@ -440,10 +415,6 @@ export const notesByAction = {
     'bit-integrations'
   )}<br/>${controlNote}`,
   delete_inbound_route: routeIdNote,
-  create_template: __(
-    'The HTML type needs a full document with &lt;html&gt; and &lt;body&gt; tags. Maileroo needs about 10 seconds to process a new template.',
-    'bit-integrations'
-  ),
   rename_template: templateIdNote,
   delete_template: templateIdNote,
   update_application: `${applicationIdNote}<br/>${__(
