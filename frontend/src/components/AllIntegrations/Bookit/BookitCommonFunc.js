@@ -184,5 +184,22 @@ export const getMissingSelectMessage = bookitConf => {
     ({ actions, confKey }) => actions.includes(bookitConf?.mainAction) && !bookitConf?.[confKey]
   )
 
-  return missing ? missing.message() : ''
+  if (missing) {
+    return missing.message()
+  }
+
+  if (bookitConf.mainAction === 'create_appointment' && !hasCustomer(bookitConf)) {
+    return __(
+      'Customer is not selected. Select a customer in Utilities or map the customer email.',
+      'bit-integrations'
+    )
+  }
+
+  return ''
 }
+
+const hasCustomer = bookitConf =>
+  !!bookitConf?.utilities?.selected_customer ||
+  !!bookitConf?.field_map?.some(
+    ({ formField, bookitField }) => bookitField === 'customer_email' && formField
+  )

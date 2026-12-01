@@ -121,7 +121,7 @@ export const notesByAction = {
   create_appointment: [
     formatNote,
     __(
-      'Select a customer in Utilities, or map the customer email. If no customer has the email, Bookit creates one. Then map the customer full name too.',
+      'A customer is required. Select a customer in Utilities, or map the customer email. If no customer has the email, Bookit creates one, so map the customer full name too.',
       'bit-integrations'
     ),
     __(

@@ -5,6 +5,7 @@ import { useRecoilValue } from 'recoil'
 import { $appConfigState } from '../../../GlobalStates'
 import { __ } from '../../../Utils/i18nwrap'
 import Loader from '../../Loaders/Loader'
+import Note from '../../Utilities/Note'
 import { checkIsPro, getProLabel } from '../../Utilities/ProUtilHelpers'
 import { addFieldMap } from '../IntegrationHelpers/IntegrationHelpers'
 import BookitActions from './BookitActions'
@@ -197,11 +198,6 @@ export default function BookitIntegLayout({
         <div className="mt-4">
           <b className="wdt-100">{__('Map Fields', 'bit-integrations')}</b>
           <div className="btcd-hr mt-1" />
-          {(notesByAction[mainAction] || []).map(note => (
-            <p key={note} className="mt-2 mb-1">
-              {note}
-            </p>
-          ))}
           <div className="flx flx-around mt-2 mb-2 btcbi-field-map-label">
             <div className="txt-dp">
               <b>{__('Form Fields', 'bit-integrations')}</b>
@@ -230,6 +226,11 @@ export default function BookitIntegLayout({
             </button>
           </div>
           <br />
+          {notesByAction[mainAction]?.length > 0 && (
+            <Note
+              note={`<ul>${notesByAction[mainAction].map(note => `<li>${note}</li>`).join('')}</ul>`}
+            />
+          )}
         </div>
       )}
 
