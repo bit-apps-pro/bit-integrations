@@ -8,7 +8,7 @@ import ExternalLinkIcn from '../Icons/ExternalLinkIcn'
 import bitsFetch from '../Utils/bitsFetch'
 import { __, sprintf } from '../Utils/i18nwrap'
 
-const releaseDate = '26th October 2026'
+const releaseDate = '29th November 2026'
 
 // Example for items:
 // items: [
@@ -29,13 +29,30 @@ const changeLog = [
     label: __('New Triggers', 'bit-integrations'),
     headClass: 'new-trigger',
     itemClass: 'integration-list',
-    items: []
+    items: [
+      {
+        label: 'Amelia Booking',
+        desc: '34 new events added.',
+        isPro: true
+      }
+    ]
   },
   {
     label: __('New Actions', 'bit-integrations'),
     headClass: 'new-integration',
     itemClass: 'integration-list',
-    items: []
+    items: [
+      {
+        label: 'Amelia Booking',
+        desc: '30 new events added.',
+        isPro: true
+      },
+      {
+        label: 'Sendy',
+        desc: '3 new events added.',
+        isPro: true
+      }
+    ]
   },
   {
     label: __('New Features', 'bit-integrations'),
@@ -43,9 +60,9 @@ const changeLog = [
     itemClass: 'feature-list',
     items: [
       {
-        label: 'Systeme.io',
-        desc: 'New Update Contact and Update Tags utilities. When a contact with the same email already exists, its fields are updated and the selected tag is added to it.',
-        isPro: true
+        label: 'Sendy',
+        desc: 'Add Subscriber can now map Country, IP Address and Referrer, and has new GDPR and Skip Double Opt-in utilities.',
+        isPro: false
       }
     ]
   },
@@ -61,24 +78,44 @@ const changeLog = [
     itemClass: 'fixes-list',
     items: [
       {
-        label: 'Systeme.io',
-        desc: 'Some failed requests were still logged as successful. Success is now decided by the response status.',
+        label: 'Pipedrive',
+        desc: 'Pipedrive retired its v1 API. Persons, organizations, deals, activities and products are now created through API v2, and the person, organization and stage lists load from v2. Saved flows keep working without changes.',
         isPro: false
       },
       {
-        label: 'Systeme.io',
-        desc: 'Adding a tag now gets its own log entry, so a failed tag no longer hides the result of the contact.',
+        label: 'Pipedrive',
+        desc: 'A deal with status "Deleted" or an inactive product could be deleted because of a form value. It is now deleted only when the flow\'s settings ask for it.',
         isPro: false
       },
       {
-        label: 'Edit Flow',
-        desc: 'Form fields were missing from the field map when you opened a saved flow. They now load with the flow.',
+        label: 'Pipedrive',
+        desc: 'Related records are also sent through API v2, and failed requests are now logged as errors.',
+        isPro: true
+      },
+      {
+        label: 'Sendy',
+        desc: 'Add Subscriber was logged as successful even when Sendy returned an error. The log now shows the error from Sendy.',
         isPro: false
       },
       {
-        label: 'WP Post Creation',
-        desc: 'The settings screen could fail with "map is not a function" when the author list did not load. Administrators can now always load the author list, and the screen opens even if the list fails to load.',
+        label: 'Sendy',
+        desc: 'Errors from Sendy, such as "Invalid API key" or "No lists found", now show instead of an empty list. Brand and List are searchable, and changing the brand clears the old list.',
         isPro: false
+      },
+      {
+        label: 'Asana',
+        desc: 'The project list failed to load on large accounts with "The result is too large". Projects now load for each workspace, and the workspace name shows when the account has more than one.',
+        isPro: false
+      },
+      {
+        label: 'WP User Registration',
+        desc: 'Roles with uppercase letters in their slug were ignored, and new users got the default role.',
+        isPro: false
+      },
+      {
+        label: 'LearnDash',
+        desc: 'Quiz triggers could send the wrong quiz title, and did not run when the quiz was not in a course.',
+        isPro: true
       }
     ]
   },
@@ -86,7 +123,28 @@ const changeLog = [
     label: __('Security', 'bit-integrations'),
     headClass: 'fixes',
     itemClass: 'fixes-list',
-    items: []
+    items: [
+      {
+        label: 'Flows',
+        desc: 'Condition operators are now checked against a fixed list, so a crafted request, such as a Contact Form 7 5.1.8 or 5.1.9 submission, can no longer inject SQL.',
+        isPro: false
+      },
+      {
+        label: 'Contact Form 7',
+        desc: 'The form ID is now validated before the plugin looks for a matching flow.',
+        isPro: false
+      },
+      {
+        label: 'WP User Registration',
+        desc: "The user role saved in a flow is now checked against the site's roles before a user is created.",
+        isPro: false
+      },
+      {
+        label: 'LearnDash',
+        desc: 'The Password field is removed from the user fields that LearnDash triggers send.',
+        isPro: true
+      }
+    ]
   },
   {
     label: __('Compatibility & Compliance', 'bit-integrations'),
@@ -99,7 +157,7 @@ const changeLog = [
 export default function ChangelogToggle() {
   const [config, setConfig] = useRecoilState($appConfigState)
   const [show, setShow] = useState(config.changelogVersion !== config.version)
-  const [showAnalyticsOptin, setShowAnalyticsOptin] = useState(null)
+  const [telemetry, setTelemetry] = useState(null)
   const [loading, setLoading] = useState('')
   const [step, setStep] = useState(2)
 
@@ -117,8 +175,15 @@ export default function ChangelogToggle() {
     }
   }
 
+  const askConsent = Boolean(telemetry?.canManage && !telemetry.allowed && !telemetry.decided)
+
   const handleSubmit = () => {
-    bitsFetch({ isChecked: true }, 'analytics/optIn')
+    bitsFetch({ allow: true, source: 'changelog' }, 'telemetry/consent')
+    closeModal()
+  }
+
+  const handleSkip = () => {
+    bitsFetch({ allow: false }, 'telemetry/consent')
     closeModal()
   }
 
@@ -130,8 +195,8 @@ export default function ChangelogToggle() {
   useEffect(() => {
     if (show) {
       setLoading(true)
-      bitsFetch({}, 'analytics/check', '', 'GET').then(res => {
-        if (res?.success) setShowAnalyticsOptin(res.data)
+      bitsFetch({}, 'telemetry/status', '', 'GET').then(res => {
+        if (res?.success) setTelemetry(res.data)
         setLoading(false)
       })
     }
@@ -154,7 +219,7 @@ export default function ChangelogToggle() {
         sm={step !== 1}
         show={show}
         setModal={closeModal}
-        closeIcon={(showAnalyticsOptin || showAnalyticsOptin === null) && step === 2}
+        closeIcon={!askConsent && step === 2}
         style={{
           height: 'auto',
           width: '550px'
@@ -189,9 +254,7 @@ export default function ChangelogToggle() {
                   {__('Updated at:', 'bit-integrations')} <b>{releaseDate}</b>
                 </small>
               </div>
-              <div
-                className="changelog-content"
-                style={showAnalyticsOptin !== false ? { maxHeight: '60vh' } : undefined}>
+              <div className="changelog-content" style={!askConsent ? { maxHeight: '60vh' } : undefined}>
                 {changeLog.map((log, index) => (
                   <Fragment key={index}>
                     {log.items.length > 0 && (
@@ -241,7 +304,7 @@ export default function ChangelogToggle() {
                   />
                 </div>
               ) : (
-                showAnalyticsOptin === false && (
+                askConsent && (
                   <div>
                     <div className="btcd-hr mt-2"></div>
                     <div className="flx flx-col flx-center">
@@ -251,15 +314,25 @@ export default function ChangelogToggle() {
                     </div>
                     <div className="m-2 txt-sm">
                       {__(
-                        'Accept and continue to share usage data to help us improve the plugin, the plugin will still function if you skip.',
+                        'Accept and continue to send your site details, admin email and usage data to Bit Apps once a week, to help us improve the plugin. The plugin will still function if you skip.',
                         'bit-integrations'
                       )}
                       <br />
                       <a
                         className="app-link-active"
-                        target="blank"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         href="https://bitapps.pro/terms-of-service/">
                         {__('Terms and conditions', 'bit-integrations')}&nbsp;
+                        <ExternalLinkIcn size="14" />
+                      </a>
+                      &nbsp;&nbsp;
+                      <a
+                        className="app-link-active"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href="https://bitapps.pro/privacy-policy/">
+                        {__('Privacy Policy', 'bit-integrations')}&nbsp;
                         <ExternalLinkIcn size="14" />
                       </a>
                     </div>
@@ -267,8 +340,8 @@ export default function ChangelogToggle() {
                       <button
                         type="button"
                         className="btn round btn-md gray gray-sh"
-                        onClick={() => closeModal()}>
-                        Skip
+                        onClick={() => handleSkip()}>
+                        {__('Skip', 'bit-integrations')}
                       </button>
                       <button
                         type="button"
