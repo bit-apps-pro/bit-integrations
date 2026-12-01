@@ -264,13 +264,6 @@ export default function SalonBookingSystemIntegLayout({
           </div>
         ))}
 
-      {actionNotes[mainAction] && (
-        <>
-          <br />
-          <Note note={actionNotes[mainAction]} />
-        </>
-      )}
-
       {isLoading && (
         <Loader
           style={{
@@ -335,6 +328,13 @@ export default function SalonBookingSystemIntegLayout({
             setSalonBookingSystemConf={setSalonBookingSystemConf}
           />
         </div>
+      )}
+
+      {actionNotes[mainAction] && (
+        <>
+          <br />
+          <Note note={actionNotes[mainAction]} />
+        </>
       )}
     </>
   )
