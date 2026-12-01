@@ -91,8 +91,10 @@ const ownEventsNote = __(
   'bit-integrations'
 )
 
+const noteList = (...items) => `<ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>`
+
 export const notesByAction = {
-  create_booking: [
+  create_booking: noteList(
     dateNote,
     __(
       'VikRentCar checks that the car is available for the dates. The default status is Confirmed.',
@@ -103,35 +105,38 @@ export const notesByAction = {
       'bit-integrations'
     ),
     ownEventsNote
-  ],
-  update_booking: [
+  ),
+  update_booking: noteList(
     keepNote,
     __(
       'The customer information and the administrator notes replace the current text.',
       'bit-integrations'
     ),
     ownEventsNote
-  ],
-  confirm_booking: [ownEventsNote],
-  cancel_booking: [ownEventsNote],
-  delete_booking: [
+  ),
+  confirm_booking: noteList(ownEventsNote),
+  cancel_booking: noteList(ownEventsNote),
+  delete_booking: noteList(
     __(
       'The action deletes the booking with any status. It does not cancel the booking first.',
       'bit-integrations'
     ),
     ownEventsNote
-  ],
-  update_rental_status: [
+  ),
+  update_rental_status: noteList(
     __('Only a confirmed booking has a rental status.', 'bit-integrations'),
     ownEventsNote
-  ],
-  send_booking_email: [
+  ),
+  send_booking_email: noteList(
     __('VikRentCar sends the booking email to the customer email of the booking.', 'bit-integrations'),
     ownEventsNote
-  ],
-  update_car: [keepNote, __('Map a whole number of 1 or more for the units.', 'bit-integrations')],
-  create_location: [timeNote],
-  update_location: [keepNote, timeNote]
+  ),
+  update_car: noteList(
+    keepNote,
+    __('Map a whole number of 1 or more for the units.', 'bit-integrations')
+  ),
+  create_location: noteList(timeNote),
+  update_location: noteList(keepNote, timeNote)
 }
 
 export const bookingStatusOptions = [
