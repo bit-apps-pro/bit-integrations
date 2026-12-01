@@ -269,13 +269,6 @@ export default function EasyAppointmentsIntegLayout({
         </>
       )}
 
-      {actionNotes[mainAction] && (
-        <>
-          <br />
-          <Note note={actionNotes[mainAction]} />
-        </>
-      )}
-
       {isLoading && (
         <Loader
           style={{
@@ -340,6 +333,13 @@ export default function EasyAppointmentsIntegLayout({
             setEasyAppointmentsConf={setEasyAppointmentsConf}
           />
         </div>
+      )}
+
+      {actionNotes[mainAction] && (
+        <>
+          <br />
+          <Note note={actionNotes[mainAction]} />
+        </>
       )}
     </>
   )
