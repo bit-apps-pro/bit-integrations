@@ -246,6 +246,7 @@ const MotoPressAppointmentBooking = lazy(
 const QuizMaker = lazy(() => import('./QuizMaker/QuizMaker'))
 const MicrosoftExcel = lazy(() => import('./MicrosoftExcel/MicrosoftExcel'))
 const NiroHelp = lazy(() => import('./NiroHelp/NiroHelp'))
+const AmeliaBooking = lazy(() => import('./AmeliaBooking/AmeliaBooking'))
 const FollowUpBoss = lazy(() => import('./FollowUpBoss/FollowUpBoss'))
 
 const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
@@ -2288,6 +2289,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'AmeliaBooking':
+      return (
+        <AmeliaBooking
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'FollowUpBoss':
       return (
         <FollowUpBoss
@@ -2350,12 +2360,16 @@ export default function NewInteg({ allIntegURL }) {
       break
     case 'MicrosoftExcel':
       integrationName = 'Microsoft Excel'
+      break
     case 'WpActivityLog':
       integrationName = 'WP Activity Log'
+      break
     case 'FollowUpBoss':
       integrationName = 'Follow Up Boss'
+      break
     case 'BitConnect':
       integrationName = 'Bit Connect'
+      break
     case 'RestaurantReservations':
       integrationName = 'Five Star Restaurant Reservations'
       break
