@@ -133,13 +133,6 @@ export default function MailerooIntegLayout({
         )
       })}
 
-      {notesByAction[action] && (
-        <>
-          <br />
-          <Note note={notesByAction[action]} />
-        </>
-      )}
-
       {isLoading && (
         <Loader
           style={{
@@ -185,6 +178,13 @@ export default function MailerooIntegLayout({
             </button>
           </div>
         </div>
+      )}
+
+      {notesByAction[action] && (
+        <>
+          <br />
+          <Note note={notesByAction[action]} />
+        </>
       )}
 
       {utilitiesByAction[action]?.length > 0 && (
