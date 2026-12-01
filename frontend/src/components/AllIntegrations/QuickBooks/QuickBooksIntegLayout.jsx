@@ -185,19 +185,19 @@ export default function QuickBooksIntegLayout({
         </div>
       )}
 
-      {notesByAction[action] && (
-        <>
-          <br />
-          <Note note={notesByAction[action]} />
-        </>
-      )}
-
       {utilitiesByAction[action]?.length > 0 && (
         <div className="mt-4">
           <b className="wdt-100">{__('Utilities', 'bit-integrations')}</b>
           <div className="btcd-hr mt-1" />
           <QuickBooksActions quickBooksConf={quickBooksConf} setQuickBooksConf={setQuickBooksConf} />
         </div>
+      )}
+
+      {notesByAction[action] && (
+        <>
+          <br />
+          <Note note={notesByAction[action]} />
+        </>
       )}
     </>
   )
