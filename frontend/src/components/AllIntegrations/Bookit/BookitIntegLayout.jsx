@@ -226,11 +226,6 @@ export default function BookitIntegLayout({
             </button>
           </div>
           <br />
-          {notesByAction[mainAction]?.length > 0 && (
-            <Note
-              note={`<ul>${notesByAction[mainAction].map(note => `<li>${note}</li>`).join('')}</ul>`}
-            />
-          )}
         </div>
       )}
 
@@ -240,6 +235,15 @@ export default function BookitIntegLayout({
           <div className="btcd-hr mt-1" />
           <BookitActions bookitConf={bookitConf} setBookitConf={setBookitConf} />
         </div>
+      )}
+
+      {notesByAction[mainAction]?.length > 0 && (
+        <>
+          <br />
+          <Note
+            note={`<ul>${notesByAction[mainAction].map(note => `<li>${note}</li>`).join('')}</ul>`}
+          />
+        </>
       )}
     </>
   )
