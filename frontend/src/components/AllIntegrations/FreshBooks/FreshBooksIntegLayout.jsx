@@ -173,13 +173,6 @@ export default function FreshBooksIntegLayout({
         )
       })}
 
-      {notesByAction[action] && (
-        <>
-          <br />
-          <Note note={notesByAction[action]} />
-        </>
-      )}
-
       {isLoading && (
         <Loader
           style={{
@@ -235,6 +228,13 @@ export default function FreshBooksIntegLayout({
           <div className="btcd-hr mt-1" />
           <FreshBooksActions freshBooksConf={freshBooksConf} setFreshBooksConf={setFreshBooksConf} />
         </div>
+      )}
+
+      {notesByAction[action] && (
+        <>
+          <br />
+          <Note note={notesByAction[action]} />
+        </>
       )}
     </>
   )
