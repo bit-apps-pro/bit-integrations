@@ -287,13 +287,6 @@ export default function MotoPressAppointmentBookingIntegLayout({
           required: false
         })}
 
-      {actionNotes[mainAction] && (
-        <>
-          <br />
-          <Note note={actionNotes[mainAction]} />
-        </>
-      )}
-
       {isLoading && (
         <Loader
           style={{
@@ -358,6 +351,13 @@ export default function MotoPressAppointmentBookingIntegLayout({
             setMotoPressAppointmentBookingConf={setMotoPressAppointmentBookingConf}
           />
         </div>
+      )}
+
+      {actionNotes[mainAction] && (
+        <>
+          <br />
+          <Note note={actionNotes[mainAction]} />
+        </>
       )}
     </>
   )
