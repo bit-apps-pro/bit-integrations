@@ -8,7 +8,7 @@ import ExternalLinkIcn from '../Icons/ExternalLinkIcn'
 import bitsFetch from '../Utils/bitsFetch'
 import { __, sprintf } from '../Utils/i18nwrap'
 
-const releaseDate = '9th November 2026'
+const releaseDate = '29th November 2026'
 
 // Example for items:
 // items: [
@@ -31,43 +31,8 @@ const changeLog = [
     itemClass: 'integration-list',
     items: [
       {
-        label: 'WP Activity Log',
-        desc: '45 new events added.',
-        isPro: true
-      },
-      {
-        label: 'The Events Calendar',
-        desc: '17 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Bit Connect',
-        desc: '15 new events added.',
-        isPro: false
-      },
-      {
-        label: 'NiroHelp',
-        desc: '13 new events added.',
-        isPro: true
-      },
-      {
-        label: 'WP Hotel Booking',
-        desc: '12 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Booknetic',
-        desc: '10 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Five Star Restaurant Reservations',
-        desc: '9 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Paid Memberships Pro',
-        desc: '2 new events added.',
+        label: 'Amelia Booking',
+        desc: '34 new events added.',
         isPro: true
       }
     ]
@@ -78,53 +43,13 @@ const changeLog = [
     itemClass: 'integration-list',
     items: [
       {
-        label: 'Follow Up Boss',
-        desc: '62 new events added.',
+        label: 'Amelia Booking',
+        desc: '30 new events added.',
         isPro: true
       },
       {
-        label: 'Booknetic',
-        desc: '40 new events added.',
-        isPro: true
-      },
-      {
-        label: 'WP Hotel Booking',
-        desc: '24 new events added.',
-        isPro: true
-      },
-      {
-        label: 'NiroHelp',
-        desc: '19 new events added.',
-        isPro: true
-      },
-      {
-        label: 'WP Activity Log',
-        desc: '19 new events added.',
-        isPro: true
-      },
-      {
-        label: 'The Events Calendar',
-        desc: '15 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Five Star Restaurant Reservations',
-        desc: '11 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Microsoft Excel',
-        desc: '7 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Bit Connect',
-        desc: '7 new events added.',
-        isPro: false
-      },
-      {
-        label: 'Paid Memberships Pro',
-        desc: '2 new events added.',
+        label: 'Sendy',
+        desc: '3 new events added.',
         isPro: true
       }
     ]
@@ -135,18 +60,8 @@ const changeLog = [
     itemClass: 'feature-list',
     items: [
       {
-        label: 'Klaviyo',
-        desc: 'New "Email Marketing Consent" option subscribes the profile to email marketing, so it can receive your campaigns.',
-        isPro: false
-      },
-      {
-        label: 'The Events Calendar',
-        desc: 'Custom fields can now be mapped when you create or update an event.',
-        isPro: false
-      },
-      {
-        label: 'Connections',
-        desc: 'Integrations created before version 2.10.0 can now switch to a saved connection from the connection dropdown.',
+        label: 'Sendy',
+        desc: 'Add Subscriber can now map Country, IP Address and Referrer, and has new GDPR and Skip Double Opt-in utilities.',
         isPro: false
       }
     ]
@@ -163,29 +78,44 @@ const changeLog = [
     itemClass: 'fixes-list',
     items: [
       {
-        label: 'Bit Form',
-        desc: 'A flow could send its data to this site instead of the site saved in the selected connection.',
+        label: 'Pipedrive',
+        desc: 'Pipedrive retired its v1 API. Persons, organizations, deals, activities and products are now created through API v2, and the person, organization and stage lists load from v2. Saved flows keep working without changes.',
         isPro: false
       },
       {
-        label: 'Connections',
-        desc: 'Some older integrations, such as SendinBlue, ConvertKit and Kirim Email, could not find their saved connections. Kirim Email failed with "Authorization class not found".',
+        label: 'Pipedrive',
+        desc: 'A deal with status "Deleted" or an inactive product could be deleted because of a form value. It is now deleted only when the flow\'s settings ask for it.',
         isPro: false
       },
       {
-        label: 'Freshdesk',
-        desc: 'Emails with special characters, such as "+", could not find an existing contact, and the ticket was not linked to the contact.',
+        label: 'Pipedrive',
+        desc: 'Related records are also sent through API v2, and failed requests are now logged as errors.',
+        isPro: true
+      },
+      {
+        label: 'Sendy',
+        desc: 'Add Subscriber was logged as successful even when Sendy returned an error. The log now shows the error from Sendy.',
         isPro: false
       },
       {
-        label: 'Bit Social',
-        desc: 'Editing a Bit Social flow opened the wrong edit screen.',
+        label: 'Sendy',
+        desc: 'Errors from Sendy, such as "Invalid API key" or "No lists found", now show instead of an empty list. Brand and List are searchable, and changing the brand clears the old list.',
         isPro: false
       },
       {
-        label: 'Documentation',
-        desc: 'Removed broken documentation links from some triggers and actions.',
+        label: 'Asana',
+        desc: 'The project list failed to load on large accounts with "The result is too large". Projects now load for each workspace, and the workspace name shows when the account has more than one.',
         isPro: false
+      },
+      {
+        label: 'WP User Registration',
+        desc: 'Roles with uppercase letters in their slug were ignored, and new users got the default role.',
+        isPro: false
+      },
+      {
+        label: 'LearnDash',
+        desc: 'Quiz triggers could send the wrong quiz title, and did not run when the quiz was not in a course.',
+        isPro: true
       }
     ]
   },
@@ -193,7 +123,28 @@ const changeLog = [
     label: __('Security', 'bit-integrations'),
     headClass: 'fixes',
     itemClass: 'fixes-list',
-    items: []
+    items: [
+      {
+        label: 'Flows',
+        desc: 'Condition operators are now checked against a fixed list, so a crafted request, such as a Contact Form 7 5.1.8 or 5.1.9 submission, can no longer inject SQL.',
+        isPro: false
+      },
+      {
+        label: 'Contact Form 7',
+        desc: 'The form ID is now validated before the plugin looks for a matching flow.',
+        isPro: false
+      },
+      {
+        label: 'WP User Registration',
+        desc: "The user role saved in a flow is now checked against the site's roles before a user is created.",
+        isPro: false
+      },
+      {
+        label: 'LearnDash',
+        desc: 'The Password field is removed from the user fields that LearnDash triggers send.',
+        isPro: true
+      }
+    ]
   },
   {
     label: __('Compatibility & Compliance', 'bit-integrations'),
