@@ -2,6 +2,7 @@
   "name": "bit-integrations",
   "private": true,
   "version": "2.7.8",
+  "packageManager": "pnpm@11.5.1",
   "dependencies": {
     "@babel/plugin-transform-class-properties": "^7.28.6",
     "@babel/plugin-transform-private-methods": "^7.28.6",
