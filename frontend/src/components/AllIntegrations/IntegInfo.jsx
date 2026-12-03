@@ -278,6 +278,9 @@ const RestaurantReservationsAuthorization = lazy(
 const MotoPressAppointmentBookingAuthorization = lazy(
   () => import('./MotoPressAppointmentBooking/MotoPressAppointmentBookingAuthorization')
 )
+const MotoPressHotelBookingAuthorization = lazy(
+  () => import('./MotoPressHotelBooking/MotoPressHotelBookingAuthorization')
+)
 const QuizMakerAuthorization = lazy(() => import('./QuizMaker/QuizMakerAuthorization'))
 const MailerooAuthorization = lazy(() => import('./Maileroo/MailerooAuthorization'))
 const MicrosoftExcelAuthorization = lazy(() => import('./MicrosoftExcel/MicrosoftExcelAuthorization'))
@@ -879,6 +882,14 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
       return (
         <MotoPressAppointmentBookingAuthorization
           motoPressAppointmentBookingConf={integrationConf}
+          step={1}
+          isInfo
+        />
+      )
+    case 'MotoPressHotelBooking':
+      return (
+        <MotoPressHotelBookingAuthorization
+          motoPressHotelBookingConf={integrationConf}
           step={1}
           isInfo
         />

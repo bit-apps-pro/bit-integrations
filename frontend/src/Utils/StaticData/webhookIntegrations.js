@@ -146,7 +146,8 @@ export const customFormIntegrations = [
   'BitSocial',
   'EasyAppointments',
   'SalonBookingSystem',
-  'MotoPressAppointmentBooking'
+  'MotoPressAppointmentBooking',
+  'MotoPressHotelBooking'
 ]
 
 export const actionHookIntegrations = ['ActionHook']
