@@ -143,7 +143,8 @@ export const customFormIntegrations = [
   'WpActivityLog',
   'BitConnect',
   'RestaurantReservations',
-  'BitSocial'
+  'BitSocial',
+  'EasyAppointments'
 ]
 
 export const actionHookIntegrations = ['ActionHook']

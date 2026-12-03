@@ -766,6 +766,10 @@ const tutorialLinks = {
     youTubeLink: '',
     docLink: ''
   },
+  easyAppointments: {
+    youTubeLink: '',
+    docLink: ''
+  },
   roxAppointmentBooking: {
     youTubeLink: '',
     docLink: ''
