@@ -12,7 +12,7 @@ export default function GoogleDriveAuthorization({
 }) {
   const note = `
     <h4>${__('Google Drive OAuth setup', 'bit-integrations')}</h4>
-    <p>${__('Click Authorize and sign in to Google. No API credentials are needed.', 'bit-integrations')}</p>
+    <p>${__('Click Sign in with Google and allow access. No API credentials are needed.', 'bit-integrations')}</p>
     <p>${__('In the next step, choose the folders this integration can upload to from Google Drive.', 'bit-integrations')}</p>
     <h4>${__('Using your own Google Cloud app', 'bit-integrations')}</h4>
     <ul>
@@ -36,6 +36,7 @@ export default function GoogleDriveAuthorization({
         authType: AUTH_TYPES.OAUTH2,
         oneClick: {
           app: 'google',
+          buttonText: __('Sign in with Google', 'bit-integrations'),
           scope: 'https://www.googleapis.com/auth/drive.file',
           label: __('One-click: only folders you choose', 'bit-integrations'),
           hint: __(

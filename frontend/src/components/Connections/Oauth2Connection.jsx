@@ -112,6 +112,7 @@ export default function Oauth2Connection({
     scope: oneClickScope,
     label: oneClickLabel = __('One-click', 'bit-integrations'),
     hint: oneClickHint,
+    buttonText: oneClickButtonText,
     customLabel = __('Your own app credentials', 'bit-integrations'),
     customHint
   } = oneClick || {}
@@ -544,7 +545,9 @@ export default function Oauth2Connection({
         className="btn btcd-btn-lg purple mt-3 sh-sm flx"
         type="button"
         disabled={isInfo || isLoading}>
-        {isAuthorized ? __('Authorized ✔', 'bit-integrations') : __('Authorize', 'bit-integrations')}
+        {isAuthorized
+          ? __('Authorized ✔', 'bit-integrations')
+          : (isOneClick && oneClickButtonText) || __('Authorize', 'bit-integrations')}
         {isLoading && <LoaderSm size={20} clr="#022217" className="ml-2" />}
       </button>
     </>

@@ -6,7 +6,7 @@ import Authorization from '../../Connections/Authorization'
 export default function GoogleSheetAuthorization({ sheetConf, setSheetConf, step, setstep, isInfo }) {
   const note = `
     <h4>${__('Google Sheets OAuth setup', 'bit-integrations')}</h4>
-    <p>${__('Click Authorize and sign in to Google. No API credentials are needed.', 'bit-integrations')}</p>
+    <p>${__('Click Sign in with Google and allow access. No API credentials are needed.', 'bit-integrations')}</p>
     <p>${__('In the next step, choose the spreadsheets this integration can use from Google Drive.', 'bit-integrations')}</p>
     <h4>${__('Using your own Google Cloud app', 'bit-integrations')}</h4>
     <ul>
@@ -30,6 +30,7 @@ export default function GoogleSheetAuthorization({ sheetConf, setSheetConf, step
         authType: AUTH_TYPES.OAUTH2,
         oneClick: {
           app: 'google',
+          buttonText: __('Sign in with Google', 'bit-integrations'),
           scope: 'https://www.googleapis.com/auth/drive.file',
           label: __('One-click: only spreadsheets you choose', 'bit-integrations'),
           hint: __(

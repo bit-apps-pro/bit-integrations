@@ -12,7 +12,7 @@ export default function GoogleCalendarAuthorization({
 }) {
   const note = `
     <h4>${__('Google Calendar OAuth setup', 'bit-integrations')}</h4>
-    <p>${__('Click Authorize and sign in to Google. No API credentials are needed.', 'bit-integrations')}</p>
+    <p>${__('Click Sign in with Google and allow access. No API credentials are needed.', 'bit-integrations')}</p>
     <h4>${__('Using your own Google Cloud app', 'bit-integrations')}</h4>
     <ul>
       <li>${__('Visit', 'bit-integrations')} <a href="https://console.developers.google.com/apis/credentials" target="_blank" rel="noreferrer">${__('Google API Console', 'bit-integrations')}</a> ${__('to get your credentials.', 'bit-integrations')}</li>
@@ -35,6 +35,7 @@ export default function GoogleCalendarAuthorization({
         authType: AUTH_TYPES.OAUTH2,
         oneClick: {
           app: 'google',
+          buttonText: __('Sign in with Google', 'bit-integrations'),
           scope: 'https://www.googleapis.com/auth/calendar',
           label: __('One-click: sign in with Google', 'bit-integrations'),
           hint: __('No setup needed. Sign in and allow access to your calendars.', 'bit-integrations'),
