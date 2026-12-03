@@ -275,6 +275,9 @@ const SalonBookingSystemAuthorization = lazy(
 const RestaurantReservationsAuthorization = lazy(
   () => import('./RestaurantReservations/RestaurantReservationsAuthorization')
 )
+const MotoPressAppointmentBookingAuthorization = lazy(
+  () => import('./MotoPressAppointmentBooking/MotoPressAppointmentBookingAuthorization')
+)
 const QuizMakerAuthorization = lazy(() => import('./QuizMaker/QuizMakerAuthorization'))
 const MailerooAuthorization = lazy(() => import('./Maileroo/MailerooAuthorization'))
 const MicrosoftExcelAuthorization = lazy(() => import('./MicrosoftExcel/MicrosoftExcelAuthorization'))
@@ -872,6 +875,14 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
       return <BitConnectAuthorization bitConnectConf={integrationConf} step={1} isInfo />
     case 'EasyAppointments':
       return <EasyAppointmentsAuthorization easyAppointmentsConf={integrationConf} step={1} isInfo />
+    case 'MotoPressAppointmentBooking':
+      return (
+        <MotoPressAppointmentBookingAuthorization
+          motoPressAppointmentBookingConf={integrationConf}
+          step={1}
+          isInfo
+        />
+      )
     case 'RestaurantReservations':
       return (
         <RestaurantReservationsAuthorization

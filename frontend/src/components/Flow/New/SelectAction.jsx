@@ -207,6 +207,12 @@ export default function SelectAction() {
     },
     { type: 'EasyAppointments', name: 'Easy Appointments', logo: 'easyAppointments', is_pro: true },
     {
+      type: 'MotoPressAppointmentBooking',
+      name: 'MotoPress Appointment Booking',
+      logo: 'motoPressAppointmentBooking',
+      is_pro: true
+    },
+    {
       type: 'RoxAppointmentBooking',
       name: 'Rox Appointment Booking',
       logo: 'roxAppointmentBooking',
