@@ -110,6 +110,7 @@ export const customFormIntegrations = [
   'WpSimpleBookingCalendar',
   'Booknetic',
   'WpHotelBooking',
+  'Bookit',
   'B2BKing',
   'FormyChat',
   'MainWP',

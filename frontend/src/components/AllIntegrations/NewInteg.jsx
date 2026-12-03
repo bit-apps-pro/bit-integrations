@@ -211,6 +211,7 @@ const Wsms = lazy(() => import('./Wsms/Wsms'))
 const WebbaBooking = lazy(() => import('./WebbaBooking/WebbaBooking'))
 const WpSimpleBookingCalendar = lazy(() => import('./WpSimpleBookingCalendar/WpSimpleBookingCalendar'))
 const WpHotelBooking = lazy(() => import('./WpHotelBooking/WpHotelBooking'))
+const Bookit = lazy(() => import('./Bookit/Bookit'))
 const MoreConvertWishlist = lazy(() => import('./MoreConvertWishlist/MoreConvertWishlist'))
 const HefflCRM = lazy(() => import('./HefflCRM/HefflCRM'))
 const SecureCustomFields = lazy(() => import('./SecureCustomFields/SecureCustomFields'))
@@ -2045,6 +2046,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
     case 'WpHotelBooking':
       return (
         <WpHotelBooking
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'Bookit':
+      return (
+        <Bookit
           allIntegURL={allIntegURL}
           formFields={flow?.triggerData?.fields}
           flow={flow}

@@ -716,6 +716,10 @@ const tutorialLinks = {
     youTubeLink: '',
     docLink: ''
   },
+  bookit: {
+    youTubeLink: '',
+    docLink: ''
+  },
   wpSimpleBookingCalendar: {
     youTubeLink: '',
     docLink: ''

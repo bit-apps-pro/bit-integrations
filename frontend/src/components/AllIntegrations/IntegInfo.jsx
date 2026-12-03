@@ -225,6 +225,7 @@ const WpSimpleBookingCalendarAuthorization = lazy(
   () => import('./WpSimpleBookingCalendar/WpSimpleBookingCalendarAuthorization')
 )
 const WpHotelBookingAuthorization = lazy(() => import('./WpHotelBooking/WpHotelBookingAuthorization'))
+const BookitAuthorization = lazy(() => import('./Bookit/BookitAuthorization'))
 const HefflCRMAuthorization = lazy(() => import('./HefflCRM/HefflCRMAuthorization'))
 const SecureCustomFieldsAuthorization = lazy(
   () => import('./SecureCustomFields/SecureCustomFieldsAuthorization')
@@ -792,6 +793,8 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
       )
     case 'WpHotelBooking':
       return <WpHotelBookingAuthorization wpHotelBookingConf={integrationConf} step={1} isInfo />
+    case 'Bookit':
+      return <BookitAuthorization bookitConf={integrationConf} step={1} isInfo />
     case 'MoreConvert Wishlist':
       return (
         <MoreConvertWishlistAuthorization moreConvertWishlistConf={integrationConf} step={1} isInfo />
