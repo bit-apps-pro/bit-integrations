@@ -22,10 +22,13 @@ class RecordApiHelper
     public function execute($fieldValues, $fieldMap, $utilities)
     {
         if (!EasyAppointmentsController::isPluginActive()) {
-            return [
+            $response = [
                 'success' => false,
                 'message' => __('Easy Appointments is not installed or activated', 'bit-integrations')
             ];
+            LogHandler::save($this->_integrationID, ['type' => 'EasyAppointments', 'type_name' => $this->_integrationDetails->mainAction ?? ''], 'error', $response);
+
+            return $response;
         }
 
         $fieldData = static::generateReqDataFromFieldMap($fieldMap, $fieldValues);

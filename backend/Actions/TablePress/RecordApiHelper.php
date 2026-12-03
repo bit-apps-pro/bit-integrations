@@ -22,10 +22,13 @@ class RecordApiHelper
     public function execute($fieldValues, $fieldMap)
     {
         if (!TablePressController::isPluginActive()) {
-            return [
+            $response = [
                 'success' => false,
                 'message' => __('TablePress is not installed or activated', 'bit-integrations')
             ];
+            LogHandler::save($this->_integrationID, ['type' => 'TablePress', 'type_name' => $this->_integrationDetails->mainAction ?? ''], 'error', $response);
+
+            return $response;
         }
 
         $fieldData = static::generateReqDataFromFieldMap($fieldMap, $fieldValues);

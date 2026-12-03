@@ -22,10 +22,13 @@ class RecordApiHelper
     public function execute($fieldValues, $fieldMap, $utilities)
     {
         if (!CartReboundController::isPluginActive()) {
-            return [
+            $response = [
                 'success' => false,
                 'message' => __('Cart Rebound is not installed or activated', 'bit-integrations')
             ];
+            LogHandler::save($this->_integrationID, ['type' => 'CartRebound', 'type_name' => $this->_integrationDetails->mainAction ?? ''], 'error', $response);
+
+            return $response;
         }
 
         $fieldData = static::generateReqDataFromFieldMap($fieldMap, $fieldValues);

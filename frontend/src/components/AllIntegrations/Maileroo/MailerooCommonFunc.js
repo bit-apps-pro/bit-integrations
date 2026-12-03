@@ -49,8 +49,7 @@ export const fetchSource = (source, conf, setConf, setIsLoading, silent = false)
   })
 
   if (silent) {
-    request.catch(error => toast.error(error.message))
-    return
+    return request.catch(error => toast.error(error.message))
   }
 
   toast.promise(request, {
@@ -61,11 +60,16 @@ export const fetchSource = (source, conf, setConf, setIsLoading, silent = false)
 }
 
 export const fetchActionSources = (conf, setConf, setIsLoading) => {
-  const actionSources = (selectsByAction[conf?.mainAction] || [])
-    .map(select => select.source)
-    .filter(Boolean)
+  const actionSources = [
+    ...new Set((selectsByAction[conf?.mainAction] || []).map(select => select.source).filter(Boolean))
+  ]
 
-  ;[...new Set(actionSources)].forEach(source => fetchSource(source, conf, setConf, setIsLoading, true))
+  if (actionSources.length === 0) return
+
+  setIsLoading(true)
+  Promise.allSettled(
+    actionSources.map(source => fetchSource(source, conf, setConf, () => {}, true))
+  ).finally(() => setIsLoading(false))
 }
 
 export const getActionFields = mailerooConf =>

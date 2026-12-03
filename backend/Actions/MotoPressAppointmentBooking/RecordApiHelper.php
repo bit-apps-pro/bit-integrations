@@ -22,10 +22,13 @@ class RecordApiHelper
     public function execute($fieldValues, $fieldMap, $utilities)
     {
         if (!MotoPressAppointmentBookingController::isPluginActive()) {
-            return [
+            $response = [
                 'success' => false,
                 'message' => __('MotoPress Appointment Booking is not installed or activated', 'bit-integrations')
             ];
+            LogHandler::save($this->_integrationID, ['type' => 'MotoPressAppointmentBooking', 'type_name' => $this->_integrationDetails->mainAction ?? ''], 'error', $response);
+
+            return $response;
         }
 
         $fieldData = static::generateReqDataFromFieldMap($fieldMap, $fieldValues);

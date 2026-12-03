@@ -87,7 +87,7 @@ class MotoPressHotelBookingController
 
         $authors = [];
 
-        foreach (get_users(['fields' => ['ID', 'display_name', 'user_email']]) as $user) {
+        foreach (get_users(['capability' => 'edit_mphb_bookings', 'fields' => ['ID', 'display_name', 'user_email']]) as $user) {
             if (user_can($user->ID, 'edit_mphb_bookings')) {
                 $authors[] = (object) ['value' => (int) $user->ID, 'label' => $user->display_name . ' (' . $user->user_email . ')'];
             }

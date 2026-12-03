@@ -22,10 +22,13 @@ class RecordApiHelper
     public function execute($fieldValues, $fieldMap, $utilities)
     {
         if (!SalonBookingSystemController::isPluginActive()) {
-            return [
+            $response = [
                 'success' => false,
                 'message' => __('Salon Booking System is not installed or activated', 'bit-integrations')
             ];
+            LogHandler::save($this->_integrationID, ['type' => 'SalonBookingSystem', 'type_name' => $this->_integrationDetails->mainAction ?? ''], 'error', $response);
+
+            return $response;
         }
 
         $fieldData = static::generateReqDataFromFieldMap($fieldMap, $fieldValues);
