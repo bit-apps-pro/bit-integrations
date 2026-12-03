@@ -429,7 +429,9 @@ class OAuth2Authorization extends AbstractBaseAuthorization
 
     private function performTokenRefresh(array $authDetails): ?array
     {
-        $url = $this->refreshTokenUrl ?: ($authDetails['refresh_token_url'] ?? ($authDetails['refreshTokenUrl'] ?? ''));
+        $url = empty($authDetails['one_click_app'])
+            ? ($this->refreshTokenUrl ?: ($authDetails['refresh_token_url'] ?? ($authDetails['refreshTokenUrl'] ?? '')))
+            : OneClickApp::tokenUrl((string) $authDetails['one_click_app']);
 
         if (empty($url)) {
             $this->setLastError(__('Refresh token endpoint is missing', 'bit-integrations'));
@@ -446,6 +448,16 @@ class OAuth2Authorization extends AbstractBaseAuthorization
             $this->setLastError(__('Refresh token endpoint must be a public https URL', 'bit-integrations'));
 
             return null;
+        }
+
+        if (!empty($authDetails['one_click_app'])) {
+            [$clientId, $clientSecret] = $this->resolveClientCredentials($authDetails);
+
+            if ($clientId === '' || $clientSecret === '') {
+                $this->setLastError(__('Could not reach the Bit Apps authorization server. Please try again.', 'bit-integrations'));
+
+                return null;
+            }
         }
 
         $body = $this->bodyParams ?: $this->buildRefreshBody($authDetails);
@@ -543,8 +555,7 @@ class OAuth2Authorization extends AbstractBaseAuthorization
         // Body auth is the default. Header auth puts client credentials in Authorization
         // header instead — see buildRefreshHeaders.
         if ($this->resolveClientAuthMode($authDetails) !== 'header') {
-            $body['client_id'] = $authDetails['client_id'] ?? ($authDetails['clientId'] ?? '');
-            $body['client_secret'] = $authDetails['client_secret'] ?? ($authDetails['clientSecret'] ?? '');
+            [$body['client_id'], $body['client_secret']] = $this->resolveClientCredentials($authDetails);
         }
 
         if (!empty($authDetails['refresh_token'])) {
@@ -559,12 +570,24 @@ class OAuth2Authorization extends AbstractBaseAuthorization
         $headers = ['Content-Type' => 'application/x-www-form-urlencoded'];
 
         if ($this->resolveClientAuthMode($authDetails) === 'header') {
-            $clientId = $authDetails['client_id'] ?? ($authDetails['clientId'] ?? '');
-            $clientSecret = $authDetails['client_secret'] ?? ($authDetails['clientSecret'] ?? '');
+            [$clientId, $clientSecret] = $this->resolveClientCredentials($authDetails);
             $headers['Authorization'] = 'Basic ' . base64_encode($clientId . ':' . $clientSecret);
         }
 
         return $headers;
+    }
+
+    private function resolveClientCredentials(array $authDetails): array
+    {
+        $clientId = (string) ($authDetails['client_id'] ?? ($authDetails['clientId'] ?? ''));
+        $clientSecret = (string) ($authDetails['client_secret'] ?? ($authDetails['clientSecret'] ?? ''));
+        $oneClickApp = (string) ($authDetails['one_click_app'] ?? '');
+
+        if ($oneClickApp !== '' && $clientSecret === '') {
+            $clientSecret = OneClickApp::clientSecret($oneClickApp, $clientId);
+        }
+
+        return [$clientId, $clientSecret];
     }
 
     private function resolveClientAuthMode(array $authDetails): string
