@@ -249,6 +249,7 @@ const MotoPressAppointmentBooking = lazy(
   () => import('./MotoPressAppointmentBooking/MotoPressAppointmentBooking')
 )
 const MotoPressHotelBooking = lazy(() => import('./MotoPressHotelBooking/MotoPressHotelBooking'))
+const CartRebound = lazy(() => import('./CartRebound/CartRebound'))
 const QuizMaker = lazy(() => import('./QuizMaker/QuizMaker'))
 const Maileroo = lazy(() => import('./Maileroo/Maileroo'))
 const MicrosoftExcel = lazy(() => import('./MicrosoftExcel/MicrosoftExcel'))
@@ -2305,6 +2306,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'CartRebound':
+      return (
+        <CartRebound
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'RoxAppointmentBooking':
       return (
         <RoxAppointmentBooking
@@ -2457,6 +2467,9 @@ export default function NewInteg({ allIntegURL }) {
       break
     case 'MotoPressHotelBooking':
       integrationName = 'MotoPress Hotel Booking'
+      break
+    case 'CartRebound':
+      integrationName = 'Cart Rebound'
       break
 
     default:

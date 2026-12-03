@@ -218,6 +218,7 @@ export default function SelectAction() {
       logo: 'motoPressHotelBooking',
       is_pro: true
     },
+    { type: 'CartRebound', name: 'Cart Rebound', logo: 'cartRebound', is_pro: true },
     {
       type: 'RoxAppointmentBooking',
       name: 'Rox Appointment Booking',

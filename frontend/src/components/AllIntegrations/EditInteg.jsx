@@ -28,6 +28,7 @@ const EditMotoPressAppointmentBooking = lazy(
 const EditMotoPressHotelBooking = lazy(
   () => import('./MotoPressHotelBooking/EditMotoPressHotelBooking')
 )
+const EditCartRebound = lazy(() => import('./CartRebound/EditCartRebound'))
 const EditRoxAppointmentBooking = lazy(() => import('./RoxAppointmentBooking/EditRoxAppointmentBooking'))
 const EditSalonBookingSystem = lazy(() => import('./SalonBookingSystem/EditSalonBookingSystem'))
 const EditTwilio = lazy(() => import('./Twilio/EditTwilio'))
@@ -724,6 +725,8 @@ const IntegType = memo(({ allIntegURL, flow }) => {
       return <EditMotoPressAppointmentBooking allIntegURL={allIntegURL} />
     case 'MotoPressHotelBooking':
       return <EditMotoPressHotelBooking allIntegURL={allIntegURL} />
+    case 'CartRebound':
+      return <EditCartRebound allIntegURL={allIntegURL} />
     case 'RoxAppointmentBooking':
       return <EditRoxAppointmentBooking allIntegURL={allIntegURL} />
     case 'SalonBookingSystem':

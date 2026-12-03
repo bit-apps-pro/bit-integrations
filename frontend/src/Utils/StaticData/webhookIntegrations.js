@@ -148,7 +148,8 @@ export const customFormIntegrations = [
   'EasyAppointments',
   'SalonBookingSystem',
   'MotoPressAppointmentBooking',
-  'MotoPressHotelBooking'
+  'MotoPressHotelBooking',
+  'CartRebound'
 ]
 
 export const actionHookIntegrations = ['ActionHook']
