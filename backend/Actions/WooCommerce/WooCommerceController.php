@@ -247,16 +247,13 @@ class WooCommerceController
         $type = $queryParams->type ?? '';
 
         if ($type === 'products') {
-            $products = get_posts(
-                [
-                    'post_type'              => 'product',
-                    'post_status'            => ['publish', 'private', 'draft', 'pending'],
-                    'numberposts'            => -1,
-                    'orderby'                => 'title',
-                    'order'                  => 'ASC',
-                    'update_post_meta_cache' => false,
-                    'update_post_term_cache' => false,
-                ]
+            global $wpdb;
+
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            $products = (array) $wpdb->get_results(
+                "SELECT ID, post_title FROM {$wpdb->posts}
+                WHERE post_type = 'product' AND post_status IN ('publish', 'private', 'draft', 'pending')
+                ORDER BY post_title ASC"
             );
 
             wp_send_json_success(

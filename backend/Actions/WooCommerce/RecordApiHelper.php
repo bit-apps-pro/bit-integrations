@@ -794,9 +794,7 @@ class RecordApiHelper
                 continue;
             }
 
-            $fieldData[$fieldPair->wcField] = $fieldPair->formField === 'custom'
-                ? Common::replaceFieldWithValue($fieldPair->customValue ?? '', $fieldValues)
-                : ($fieldValues[$fieldPair->formField] ?? '');
+            $fieldData[$fieldPair->wcField] = $this->getMappedValue($fieldPair, $fieldValues);
         }
 
         foreach ($integrationDetails->default->fields->{$module}->fields ?? [] as $field) {
