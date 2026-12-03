@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/exhaustive-deps */
+s/* eslint-disable react-hooks/exhaustive-deps */
 import { lazy, memo, Suspense, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useRecoilState, useResetRecoilState, useSetRecoilState } from 'recoil'
@@ -246,6 +246,7 @@ const EditUserRegistrationMembership = lazy(
   () => import('./UserRegistrationMembership/EditUserRegistrationMembership')
 )
 const EditQuizMaker = lazy(() => import('./QuizMaker/EditQuizMaker'))
+const EditMaileroo = lazy(() => import('./Maileroo/EditMaileroo'))
 const EditMicrosoftExcel = lazy(() => import('./MicrosoftExcel/EditMicrosoftExcel'))
 const EditNiroHelp = lazy(() => import('./NiroHelp/EditNiroHelp'))
 const EditAmeliaBooking = lazy(() => import('./AmeliaBooking/EditAmeliaBooking'))
@@ -796,6 +797,8 @@ const IntegType = memo(({ allIntegURL, flow }) => {
       return <EditSeoPress allIntegURL={allIntegURL} />
     case 'QuizMaker':
       return <EditQuizMaker allIntegURL={allIntegURL} />
+    case 'Maileroo':
+      return <EditMaileroo allIntegURL={allIntegURL} />
     case 'MicrosoftExcel':
       return <EditMicrosoftExcel allIntegURL={allIntegURL} />
     case 'NiroHelp':

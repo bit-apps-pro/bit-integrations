@@ -268,6 +268,7 @@ const RestaurantReservationsAuthorization = lazy(
   () => import('./RestaurantReservations/RestaurantReservationsAuthorization')
 )
 const QuizMakerAuthorization = lazy(() => import('./QuizMaker/QuizMakerAuthorization'))
+const MailerooAuthorization = lazy(() => import('./Maileroo/MailerooAuthorization'))
 const MicrosoftExcelAuthorization = lazy(() => import('./MicrosoftExcel/MicrosoftExcelAuthorization'))
 const NiroHelpAuthorization = lazy(() => import('./NiroHelp/NiroHelpAuthorization'))
 const AmeliaBookingAuthorization = lazy(() => import('./AmeliaBooking/AmeliaBookingAuthorization'))
@@ -875,6 +876,8 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
       )
     case 'QuizMaker':
       return <QuizMakerAuthorization quizMakerConf={integrationConf} step={1} isInfo />
+    case 'Maileroo':
+      return <MailerooAuthorization mailerooConf={integrationConf} step={1} isInfo />
     case 'MicrosoftExcel':
       return <MicrosoftExcelAuthorization microsoftExcelConf={integrationConf} step={1} isInfo />
     case 'NiroHelp':

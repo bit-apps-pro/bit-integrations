@@ -241,6 +241,7 @@ const RoxAppointmentBooking = lazy(() =>
 )
 const RestaurantReservations = lazy(() => import('./RestaurantReservations/RestaurantReservations'))
 const QuizMaker = lazy(() => import('./QuizMaker/QuizMaker'))
+const Maileroo = lazy(() => import('./Maileroo/Maileroo'))
 const MicrosoftExcel = lazy(() => import('./MicrosoftExcel/MicrosoftExcel'))
 const NiroHelp = lazy(() => import('./NiroHelp/NiroHelp'))
 const AmeliaBooking = lazy(() => import('./AmeliaBooking/AmeliaBooking'))
@@ -2253,6 +2254,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
     case 'QuizMaker':
       return (
         <QuizMaker
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'Maileroo':
+      return (
+        <Maileroo
           allIntegURL={allIntegURL}
           formFields={flow?.triggerData?.fields}
           flow={flow}
