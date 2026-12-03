@@ -269,6 +269,9 @@ const RoxAppointmentBookingAuthorization = lazy(
 const EasyAppointmentsAuthorization = lazy(
   () => import('./EasyAppointments/EasyAppointmentsAuthorization')
 )
+const SalonBookingSystemAuthorization = lazy(
+  () => import('./SalonBookingSystem/SalonBookingSystemAuthorization')
+)
 const RestaurantReservationsAuthorization = lazy(
   () => import('./RestaurantReservations/RestaurantReservationsAuthorization')
 )
@@ -881,6 +884,14 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
       return (
         <RoxAppointmentBookingAuthorization
           roxAppointmentBookingConf={integrationConf}
+          step={1}
+          isInfo
+        />
+      )
+    case 'SalonBookingSystem':
+      return (
+        <SalonBookingSystemAuthorization
+          salonBookingSystemConf={integrationConf}
           step={1}
           isInfo
         />

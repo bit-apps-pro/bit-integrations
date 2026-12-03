@@ -241,6 +241,7 @@ const BitConnect = lazy(() => import('./BitConnect/BitConnect'))
 const RoxAppointmentBooking = lazy(() =>
   import('./RoxAppointmentBooking/RoxAppointmentBooking')
 )
+const SalonBookingSystem = lazy(() => import('./SalonBookingSystem/SalonBookingSystem'))
 const RestaurantReservations = lazy(() => import('./RestaurantReservations/RestaurantReservations'))
 const EasyAppointments = lazy(() => import('./EasyAppointments/EasyAppointments'))
 const QuizMaker = lazy(() => import('./QuizMaker/QuizMaker'))
@@ -2281,6 +2282,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'SalonBookingSystem':
+      return (
+        <SalonBookingSystem
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'QuizMaker':
       return (
         <QuizMaker
@@ -2403,6 +2413,9 @@ export default function NewInteg({ allIntegURL }) {
       break
     case 'EasyAppointments':
       integrationName = 'Easy Appointments'
+      break
+    case 'SalonBookingSystem':
+      integrationName = 'Salon Booking System'
       break
 
     default:
