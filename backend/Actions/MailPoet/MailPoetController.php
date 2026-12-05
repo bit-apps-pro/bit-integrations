@@ -18,7 +18,7 @@ class MailPoetController
      */
     public static function isExists()
     {
-        if (!class_exists(\MailPoet\API\API::class)) {
+        if (!RecordApiHelper::isMailPoetLoaded()) {
             wp_send_json_error(
                 __(
                     'MailPoet is not activate or not installed',

@@ -20,11 +20,12 @@ class RecordApiHelper
 
     public function __construct($integId)
     {
-        if (!class_exists(\MailPoet\API\API::class)) {
+        $this->_integrationID = $integId;
+
+        if (!static::isMailPoetLoaded()) {
             return;
         }
 
-        $this->_integrationID = $integId;
         static::$mailPoet_api = \MailPoet\API\API::MP('v1');
     }
 
@@ -65,7 +66,19 @@ class RecordApiHelper
                 if (!empty($newLists)) {
                     return static::addSubscribeToLists($existingSubscriber['id'], $newLists, $options);
                 }
+
+                return [
+                    'success' => true,
+                    'id'      => $existingSubscriber['id'],
+                    'message' => __('Subscriber updated.', 'bit-integrations'),
+                ];
             }
+
+            return [
+                'success' => false,
+                'id'      => $existingSubscriber['id'],
+                'message' => __('Subscriber already exists. Turn on Update Subscriber to update it.', 'bit-integrations'),
+            ];
         } catch (\MailPoet\API\MP\v1\APIException $e) {
             if ($e->getCode() == 4) {
                 // Handle the case where the subscriber doesn't exist
@@ -88,14 +101,18 @@ class RecordApiHelper
 
     public function execute($fieldValues, $fieldMap, $lists, $actions)
     {
-        if (!class_exists(\MailPoet\API\API::class)) {
-            return;
+        if (!static::isMailPoetLoaded()) {
+            $recordApiResponse = [
+                'success' => false,
+                // translators: %s: Plugin name
+                'message' => wp_sprintf(__('%s is not active or not installed', 'bit-integrations'), 'MailPoet'),
+            ];
+        } else {
+            $fieldData = static::setFieldMap($fieldMap, $fieldValues);
+            $options = ['send_confirmation_email' => isset($actions->send_confirmation_email)];
+
+            $recordApiResponse = $this->insertRecord($fieldData, $lists, $actions, $options);
         }
-
-        $fieldData = static::setFieldMap($fieldMap, $fieldValues);
-        $options = ['send_confirmation_email' => isset($actions->send_confirmation_email)];
-
-        $recordApiResponse = $this->insertRecord($fieldData, $lists, $actions, $options);
 
         if ($recordApiResponse['success']) {
             LogHandler::save($this->_integrationID, ['type' => 'record', 'type_name' => 'insert'], 'success', $recordApiResponse);
@@ -104,6 +121,11 @@ class RecordApiHelper
         }
 
         return $recordApiResponse;
+    }
+
+    public static function isMailPoetLoaded()
+    {
+        return \defined('MAILPOET_VERSION') && class_exists(\MailPoet\API\API::class);
     }
 
     private static function setFieldMap($fieldMap, $fieldValues)
