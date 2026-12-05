@@ -716,6 +716,14 @@ const tutorialLinks = {
     youTubeLink: '',
     docLink: ''
   },
+  bookit: {
+    youTubeLink: '',
+    docLink: ''
+  },
+  doubleScaleCrm: {
+    youTubeLink: '',
+    docLink: ''
+  },
   wpSimpleBookingCalendar: {
     youTubeLink: '',
     docLink: ''
@@ -762,7 +770,27 @@ const tutorialLinks = {
     youTubeLink: '',
     docLink: ''
   },
+  easyAppointments: {
+    youTubeLink: '',
+    docLink: ''
+  },
+  motoPressAppointmentBooking: {
+    youTubeLink: '',
+    docLink: ''
+  },
+  motoPressHotelBooking: {
+    youTubeLink: '',
+    docLink: ''
+  },
+  cartRebound: {
+    youTubeLink: '',
+    docLink: ''
+  },
   roxAppointmentBooking: {
+    youTubeLink: '',
+    docLink: ''
+  },
+  salonBookingSystem: {
     youTubeLink: '',
     docLink: ''
   },
@@ -802,6 +830,10 @@ const tutorialLinks = {
     youTubeLink: '',
     docLink: ''
   },
+  vikRentCar: {
+    youTubeLink: '',
+    docLink: ''
+  },
   bookly: {
     youTubeLink: '',
     docLink: ''
@@ -824,6 +856,9 @@ const tutorialLinks = {
   },
   quizMaker: {
     youTubeLink: '',
+    docLink: 'https://bit-integrations.com/wp-docs/actions/quiz-maker-integration-as-an-action/'
+  },
+  maileroo: {
     docLink: ''
   },
   microsoftExcel: {
@@ -839,6 +874,10 @@ const tutorialLinks = {
     docLink: ''
   },
   followUpBoss: {
+    youTubeLink: '',
+    docLink: ''
+  },
+  tablePress: {
     youTubeLink: '',
     docLink: ''
   }

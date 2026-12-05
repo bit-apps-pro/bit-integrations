@@ -192,7 +192,9 @@ const BookingsAndAppointmentsForWoocommerce = lazy(
 const QuizAndSurveyMaster = lazy(() => import('./QuizAndSurveyMaster/QuizAndSurveyMaster'))
 const ElementsKit = lazy(() => import('./ElementsKit/ElementsKit'))
 const Charitable = lazy(() => import('./Charitable/Charitable'))
+const TablePress = lazy(() => import('./TablePress/TablePress'))
 const WpActivityLog = lazy(() => import('./WpActivityLog/WpActivityLog'))
+const DoubleScaleCrm = lazy(() => import('./DoubleScaleCrm/DoubleScaleCrm'))
 const Pointics = lazy(() => import('./Pointics/Pointics'))
 const SenseiLMS = lazy(() => import('./SenseiLMS/SenseiLMS'))
 const ConvertForce = lazy(() => import('./ConvertForce/ConvertForce'))
@@ -208,9 +210,11 @@ const NextCrm = lazy(() => import('./NextCrm/NextCrm'))
 const FluentPlayer = lazy(() => import('./FluentPlayer/FluentPlayer'))
 const BitCrm = lazy(() => import('./BitCrm/BitCrm'))
 const Wsms = lazy(() => import('./Wsms/Wsms'))
+const VikRentCar = lazy(() => import('./VikRentCar/VikRentCar'))
 const WebbaBooking = lazy(() => import('./WebbaBooking/WebbaBooking'))
 const WpSimpleBookingCalendar = lazy(() => import('./WpSimpleBookingCalendar/WpSimpleBookingCalendar'))
 const WpHotelBooking = lazy(() => import('./WpHotelBooking/WpHotelBooking'))
+const Bookit = lazy(() => import('./Bookit/Bookit'))
 const MoreConvertWishlist = lazy(() => import('./MoreConvertWishlist/MoreConvertWishlist'))
 const HefflCRM = lazy(() => import('./HefflCRM/HefflCRM'))
 const SecureCustomFields = lazy(() => import('./SecureCustomFields/SecureCustomFields'))
@@ -239,8 +243,16 @@ const BitConnect = lazy(() => import('./BitConnect/BitConnect'))
 const RoxAppointmentBooking = lazy(() =>
   import('./RoxAppointmentBooking/RoxAppointmentBooking')
 )
+const SalonBookingSystem = lazy(() => import('./SalonBookingSystem/SalonBookingSystem'))
 const RestaurantReservations = lazy(() => import('./RestaurantReservations/RestaurantReservations'))
+const EasyAppointments = lazy(() => import('./EasyAppointments/EasyAppointments'))
+const MotoPressAppointmentBooking = lazy(
+  () => import('./MotoPressAppointmentBooking/MotoPressAppointmentBooking')
+)
+const MotoPressHotelBooking = lazy(() => import('./MotoPressHotelBooking/MotoPressHotelBooking'))
+const CartRebound = lazy(() => import('./CartRebound/CartRebound'))
 const QuizMaker = lazy(() => import('./QuizMaker/QuizMaker'))
+const Maileroo = lazy(() => import('./Maileroo/Maileroo'))
 const MicrosoftExcel = lazy(() => import('./MicrosoftExcel/MicrosoftExcel'))
 const NiroHelp = lazy(() => import('./NiroHelp/NiroHelp'))
 const AmeliaBooking = lazy(() => import('./AmeliaBooking/AmeliaBooking'))
@@ -1888,9 +1900,27 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'TablePress':
+      return (
+        <TablePress
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'WpActivityLog':
       return (
         <WpActivityLog
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'DoubleScaleCrm':
+      return (
+        <DoubleScaleCrm
           allIntegURL={allIntegURL}
           formFields={flow?.triggerData?.fields}
           flow={flow}
@@ -2023,6 +2053,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'VikRentCar':
+      return (
+        <VikRentCar
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'WebbaBooking':
       return (
         <WebbaBooking
@@ -2044,6 +2083,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
     case 'WpHotelBooking':
       return (
         <WpHotelBooking
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'Bookit':
+      return (
+        <Bookit
           allIntegURL={allIntegURL}
           formFields={flow?.triggerData?.fields}
           flow={flow}
@@ -2232,9 +2280,45 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'MotoPressAppointmentBooking':
+      return (
+        <MotoPressAppointmentBooking
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'MotoPressHotelBooking':
+      return (
+        <MotoPressHotelBooking
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'RestaurantReservations':
       return (
         <RestaurantReservations
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'EasyAppointments':
+      return (
+        <EasyAppointments
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'CartRebound':
+      return (
+        <CartRebound
           allIntegURL={allIntegURL}
           formFields={flow?.triggerData?.fields}
           flow={flow}
@@ -2250,9 +2334,27 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'SalonBookingSystem':
+      return (
+        <SalonBookingSystem
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'QuizMaker':
       return (
         <QuizMaker
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'Maileroo':
+      return (
+        <Maileroo
           allIntegURL={allIntegURL}
           formFields={flow?.triggerData?.fields}
           flow={flow}
@@ -2352,6 +2454,9 @@ export default function NewInteg({ allIntegURL }) {
     case 'WpActivityLog':
       integrationName = 'WP Activity Log'
       break
+    case 'DoubleScaleCrm':
+      integrationName = 'DoubleScale CRM'
+      break
     case 'FollowUpBoss':
       integrationName = 'Follow Up Boss'
       break
@@ -2360,6 +2465,21 @@ export default function NewInteg({ allIntegURL }) {
       break
     case 'RestaurantReservations':
       integrationName = 'Five Star Restaurant Reservations'
+      break
+    case 'EasyAppointments':
+      integrationName = 'Easy Appointments'
+      break
+    case 'SalonBookingSystem':
+      integrationName = 'Salon Booking System'
+      break
+    case 'MotoPressAppointmentBooking':
+      integrationName = 'MotoPress Appointment Booking'
+      break
+    case 'MotoPressHotelBooking':
+      integrationName = 'MotoPress Hotel Booking'
+      break
+    case 'CartRebound':
+      integrationName = 'Cart Rebound'
       break
 
     default:

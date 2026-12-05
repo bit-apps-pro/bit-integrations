@@ -106,10 +106,12 @@ export const customFormIntegrations = [
   'B2BKing',
   'SureDash',
   'Wsms',
+  'VikRentCar',
   'WebbaBooking',
   'WpSimpleBookingCalendar',
   'Booknetic',
   'WpHotelBooking',
+  'Bookit',
   'B2BKing',
   'FormyChat',
   'MainWP',
@@ -130,6 +132,7 @@ export const customFormIntegrations = [
   'BookingCalendar',
   'BookingsAndAppointmentsForWoocommerce',
   'Charitable',
+  'TablePress',
   'ConvertForce',
   'ElementsKit',
   'EventsManager',
@@ -139,9 +142,15 @@ export const customFormIntegrations = [
   'RoxAppointmentBooking',
   'NiroHelp',
   'WpActivityLog',
+  'DoubleScaleCrm',
   'BitConnect',
   'RestaurantReservations',
-  'BitSocial'
+  'BitSocial',
+  'EasyAppointments',
+  'SalonBookingSystem',
+  'MotoPressAppointmentBooking',
+  'MotoPressHotelBooking',
+  'CartRebound'
 ]
 
 export const actionHookIntegrations = ['ActionHook']
