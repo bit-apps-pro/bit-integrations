@@ -86,6 +86,7 @@ class EasyAppointmentsController
 
         $fields = [];
 
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Easy Appointments has no API for its meta fields; the query takes no input
         foreach ((array) $wpdb->get_results("SELECT slug, label FROM {$wpdb->prefix}ea_meta_fields ORDER BY position ASC") as $metaField) {
             if (\in_array($metaField->slug, self::CUSTOMER_FIELD_SLUGS, true)) {
                 continue;
@@ -127,7 +128,7 @@ class EasyAppointmentsController
 
         $options = [];
 
-        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $table is a fixed Easy Appointments table name passed by this class, never input
         foreach ((array) $wpdb->get_results("SELECT id, name FROM {$wpdb->prefix}{$table} ORDER BY name ASC") as $row) {
             $options[] = (object) [
                 'value' => (int) $row->id,
