@@ -35,7 +35,7 @@ class VikRentCarController
 
         $countriesTable = $wpdb->prefix . 'vikrentcar_countries';
 
-        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table name from $wpdb->prefix (no input)
         $countries = (array) $wpdb->get_results("SELECT country_3_code, country_name FROM {$countriesTable} ORDER BY country_name");
 
         wp_send_json_success(
@@ -78,7 +78,7 @@ class VikRentCarController
 
         $tableName = $wpdb->prefix . 'vikrentcar_' . $table;
 
-        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table and column names are fixed strings passed by this class, never input
         $rows = (array) $wpdb->get_results("SELECT id, {$labelColumn} AS label FROM {$tableName} ORDER BY {$orderColumn}");
 
         return array_map(

@@ -8,7 +8,7 @@ import ExternalLinkIcn from '../Icons/ExternalLinkIcn'
 import bitsFetch from '../Utils/bitsFetch'
 import { __, sprintf } from '../Utils/i18nwrap'
 
-const releaseDate = '29th November 2026'
+const releaseDate = '5th December 2026'
 
 // Example for items:
 // items: [
@@ -31,8 +31,58 @@ const changeLog = [
     itemClass: 'integration-list',
     items: [
       {
-        label: 'Amelia Booking',
-        desc: '34 new events added.',
+        label: 'DoubleScale CRM',
+        desc: '47 new events added.',
+        isPro: true
+      },
+      {
+        label: 'MotoPress Hotel Booking',
+        desc: '23 new events added.',
+        isPro: true
+      },
+      {
+        label: 'MotoPress Appointment Booking',
+        desc: '20 new events added.',
+        isPro: true
+      },
+      {
+        label: 'WooCommerce',
+        desc: '17 new events added.',
+        isPro: true
+      },
+      {
+        label: 'Cart Rebound',
+        desc: '15 new events added.',
+        isPro: true
+      },
+      {
+        label: 'Bookit',
+        desc: '13 new events added.',
+        isPro: true
+      },
+      {
+        label: 'VikRentCar',
+        desc: '12 new events added.',
+        isPro: true
+      },
+      {
+        label: 'Salon Booking System',
+        desc: '11 new events added.',
+        isPro: true
+      },
+      {
+        label: 'Easy Appointments',
+        desc: '6 new events added.',
+        isPro: true
+      },
+      {
+        label: 'TablePress',
+        desc: '5 new events added.',
+        isPro: true
+      },
+      {
+        label: 'NiroHelp',
+        desc: '1 new event added.',
         isPro: true
       }
     ]
@@ -43,13 +93,58 @@ const changeLog = [
     itemClass: 'integration-list',
     items: [
       {
-        label: 'Amelia Booking',
-        desc: '30 new events added.',
+        label: 'WooCommerce',
+        desc: '34 new events added.',
         isPro: true
       },
       {
-        label: 'Sendy',
-        desc: '3 new events added.',
+        label: 'DoubleScale CRM',
+        desc: '33 new events added.',
+        isPro: true
+      },
+      {
+        label: 'Maileroo',
+        desc: '23 new events added.',
+        isPro: true
+      },
+      {
+        label: 'Bookit',
+        desc: '20 new events added.',
+        isPro: true
+      },
+      {
+        label: 'Easy Appointments',
+        desc: '20 new events added.',
+        isPro: true
+      },
+      {
+        label: 'MotoPress Appointment Booking',
+        desc: '18 new events added.',
+        isPro: true
+      },
+      {
+        label: 'Salon Booking System',
+        desc: '18 new events added.',
+        isPro: true
+      },
+      {
+        label: 'MotoPress Hotel Booking',
+        desc: '16 new events added.',
+        isPro: true
+      },
+      {
+        label: 'Cart Rebound',
+        desc: '12 new events added.',
+        isPro: true
+      },
+      {
+        label: 'VikRentCar',
+        desc: '11 new events added.',
+        isPro: true
+      },
+      {
+        label: 'TablePress',
+        desc: '10 new events added.',
         isPro: true
       }
     ]
@@ -60,9 +155,14 @@ const changeLog = [
     itemClass: 'feature-list',
     items: [
       {
-        label: 'Sendy',
-        desc: 'Add Subscriber can now map Country, IP Address and Referrer, and has new GDPR and Skip Double Opt-in utilities.',
+        label: 'WooCommerce',
+        desc: 'The log for Create Customer and Create Product now shows a message with the new ID, not only the ID.',
         isPro: false
+      },
+      {
+        label: 'WooCommerce',
+        desc: 'Product Removed from Cart now sends the Product ID, Product Name, Variation ID, Quantity and Cart Total, like Product Added to Cart.',
+        isPro: true
       }
     ]
   },
@@ -78,43 +178,53 @@ const changeLog = [
     itemClass: 'fixes-list',
     items: [
       {
-        label: 'Pipedrive',
-        desc: 'Pipedrive retired its v1 API. Persons, organizations, deals, activities and products are now created through API v2, and the person, organization and stage lists load from v2. Saved flows keep working without changes.',
+        label: 'GetResponse',
+        desc: 'An email with "+" failed the contact lookup and broke the form submission with a server error. A bad API key or rate limit failed the same way. The email is now encoded, and errors are logged.',
         isPro: false
       },
       {
-        label: 'Pipedrive',
-        desc: 'A deal with status "Deleted" or an inactive product could be deleted because of a form value. It is now deleted only when the flow\'s settings ask for it.',
+        label: 'MailPoet',
+        desc: 'An existing subscriber was logged with an empty result. The log now says the subscriber already exists, or that the update succeeded, and an error is logged when MailPoet is not active.',
         isPro: false
       },
       {
-        label: 'Pipedrive',
-        desc: 'Related records are also sent through API v2, and failed requests are now logged as errors.',
+        label: 'Telegram',
+        desc: 'Messages were always sent as legacy Markdown, so italic, underline, strikethrough and links were lost. Messages now use the selected parse mode, and text over 4096 characters is sent as several messages.',
+        isPro: false
+      },
+      {
+        label: 'Telegram',
+        desc: 'More than 10 attachments, or documents and audio mixed with photos, failed to send. Attachments now go out in albums Telegram accepts, with the caption on the first item.',
+        isPro: false
+      },
+      {
+        label: 'Telegram',
+        desc: 'Refreshing the chat list could clear it and remove the saved chat, because Telegram returns only the last 24 hours of updates. Known chats are now kept.',
+        isPro: false
+      },
+      {
+        label: 'Salesforce',
+        desc: 'A failed token refresh showed a "blocked URL" error. The error from Salesforce now shows instead.',
+        isPro: false
+      },
+      {
+        label: 'WooCommerce',
+        desc: 'Product triggers sent 1 as the low stock threshold for every product. They now send the threshold the product uses.',
+        isPro: false
+      },
+      {
+        label: 'WooCommerce',
+        desc: 'Product Status Changed and Restore Product never ran, and Product Removed from Cart ran the flows of Product Added to Cart.',
         isPro: true
       },
       {
-        label: 'Sendy',
-        desc: 'Add Subscriber was logged as successful even when Sendy returned an error. The log now shows the error from Sendy.',
-        isPro: false
+        label: 'The Events Calendar',
+        desc: 'New Attendee did not run for RSVPs on Event Tickets 5.30 or later, which use Tickets Commerce.',
+        isPro: true
       },
       {
-        label: 'Sendy',
-        desc: 'Errors from Sendy, such as "Invalid API key" or "No lists found", now show instead of an empty list. Brand and List are searchable, and changing the brand clears the old list.',
-        isPro: false
-      },
-      {
-        label: 'Asana',
-        desc: 'The project list failed to load on large accounts with "The result is too large". Projects now load for each workspace, and the workspace name shows when the account has more than one.',
-        isPro: false
-      },
-      {
-        label: 'WP User Registration',
-        desc: 'Roles with uppercase letters in their slug were ignored, and new users got the default role.',
-        isPro: false
-      },
-      {
-        label: 'LearnDash',
-        desc: 'Quiz triggers could send the wrong quiz title, and did not run when the quiz was not in a course.',
+        label: 'The Events Calendar',
+        desc: 'User Attends Event sent an empty check-in value, and Tickets Commerce attendees had an empty purchase time.',
         isPro: true
       }
     ]
@@ -123,28 +233,7 @@ const changeLog = [
     label: __('Security', 'bit-integrations'),
     headClass: 'fixes',
     itemClass: 'fixes-list',
-    items: [
-      {
-        label: 'Flows',
-        desc: 'Condition operators are now checked against a fixed list, so a crafted request, such as a Contact Form 7 5.1.8 or 5.1.9 submission, can no longer inject SQL.',
-        isPro: false
-      },
-      {
-        label: 'Contact Form 7',
-        desc: 'The form ID is now validated before the plugin looks for a matching flow.',
-        isPro: false
-      },
-      {
-        label: 'WP User Registration',
-        desc: "The user role saved in a flow is now checked against the site's roles before a user is created.",
-        isPro: false
-      },
-      {
-        label: 'LearnDash',
-        desc: 'The Password field is removed from the user fields that LearnDash triggers send.',
-        isPro: true
-      }
-    ]
+    items: []
   },
   {
     label: __('Compatibility & Compliance', 'bit-integrations'),

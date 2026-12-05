@@ -4,7 +4,7 @@ Tags: automation, automator, google sheets integration, form integration, WooCom
 Requires at least: 5.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.11.2
+Stable tag: 2.11.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -489,6 +489,51 @@ Bit Integrations follows WordPress coding standards and best practices to ensure
 6. All integration list
 
 == Changelog ==
+
+= 2.11.3 =
+_Release Date - 5th December 2026_
+
+- **New Triggers**
+ - DoubleScale CRM: 47 new events added (Pro).
+ - MotoPress Hotel Booking: 23 new events added (Pro).
+ - MotoPress Appointment Booking: 20 new events added (Pro).
+ - WooCommerce: 17 new events added (Pro).
+ - Cart Rebound: 15 new events added (Pro).
+ - Bookit: 13 new events added (Pro).
+ - VikRentCar: 12 new events added (Pro).
+ - Salon Booking System: 11 new events added (Pro).
+ - Easy Appointments: 6 new events added (Pro).
+ - TablePress: 5 new events added (Pro).
+ - NiroHelp: 1 new event added (Pro).
+
+- **New Actions**
+ - WooCommerce: 34 new events added (Pro).
+ - DoubleScale CRM: 33 new events added (Pro).
+ - Maileroo: 23 new events added (Pro).
+ - Bookit: 20 new events added (Pro).
+ - Easy Appointments: 20 new events added (Pro).
+ - MotoPress Appointment Booking: 18 new events added (Pro).
+ - Salon Booking System: 18 new events added (Pro).
+ - MotoPress Hotel Booking: 16 new events added (Pro).
+ - Cart Rebound: 12 new events added (Pro).
+ - VikRentCar: 11 new events added (Pro).
+ - TablePress: 10 new events added (Pro).
+
+- **New Features**
+ - WooCommerce: The log for Create Customer and Create Product now shows a message with the new ID, not only the ID.
+ - WooCommerce: Product Removed from Cart now sends the Product ID, Product Name, Variation ID, Quantity and Cart Total, like Product Added to Cart (Pro).
+
+- **Bug Fixes**
+ - GetResponse: An email with "+" failed the contact lookup and broke the form submission with a server error. A bad API key or rate limit failed the same way. The email is now encoded, and errors are logged.
+ - MailPoet: An existing subscriber was logged with an empty result. The log now says the subscriber already exists, or that the update succeeded, and an error is logged when MailPoet is not active.
+ - Telegram: Messages were always sent as legacy Markdown, so italic, underline, strikethrough and links were lost. Messages now use the selected parse mode, and text over 4096 characters is sent as several messages.
+ - Telegram: More than 10 attachments, or documents and audio mixed with photos, failed to send. Attachments now go out in albums Telegram accepts, with the caption on the first item.
+ - Telegram: Refreshing the chat list could clear it and remove the saved chat, because Telegram returns only the last 24 hours of updates. Known chats are now kept.
+ - Salesforce: A failed token refresh showed a "blocked URL" error. The error from Salesforce now shows instead.
+ - WooCommerce: Product triggers sent 1 as the low stock threshold for every product. They now send the threshold the product uses.
+ - WooCommerce: Product Status Changed and Restore Product never ran, and Product Removed from Cart ran the flows of Product Added to Cart (Pro).
+ - The Events Calendar: New Attendee did not run for RSVPs on Event Tickets 5.30 or later, which use Tickets Commerce (Pro).
+ - The Events Calendar: User Attends Event sent an empty check-in value, and Tickets Commerce attendees had an empty purchase time (Pro).
 
 = 2.11.2 =
 _Release Date - 29th November 2026_

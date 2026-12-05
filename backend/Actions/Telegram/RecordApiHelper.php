@@ -1,12 +1,7 @@
 <?php
 
-/**
- * Telegram Record Api
- */
-
 namespace BitApps\Integrations\Actions\Telegram;
 
-use BitApps\Integrations\Core\Util\Common;
 use BitApps\Integrations\Core\Util\HttpHelper;
 use BitApps\Integrations\Log\LogHandler;
 
@@ -34,67 +29,17 @@ class RecordApiHelper
 
     public function execute($integrationDetails, $fieldValues)
     {
-        $msg = Common::replaceFieldWithValue($integrationDetails->body, $fieldValues);
-        $messagesBody = wp_strip_all_tags(static::htmlToMarkdown($msg));
+        $formats = static::messageFormats($integrationDetails, $fieldValues);
+        $chatId = $integrationDetails->chat_id;
+        $files = static::attachedFiles($integrationDetails, $fieldValues);
 
-        if (!empty($integrationDetails->actions->attachments)) {
-            foreach ($fieldValues as $fieldKey => $fieldValue) {
-                if ($integrationDetails->actions->attachments == $fieldKey) {
-                    $file = $fieldValue;
-                }
-            }
-
-            $file = self::getFiles($file);
-            if (!empty($file) && \is_array($file) && \count($file) > 1) {
-                $data = [
-                    'chat_id' => $integrationDetails->chat_id,
-                    'caption' => $messagesBody,
-                    'media'   => $file
-                ];
-
-                $sendPhotoApiHelper = new FilesApiHelper();
-                $recordApiResponse = $sendPhotoApiHelper->uploadMultipleFiles($this->_apiEndPoint, $data);
-                $recordApiResponse = \is_string($recordApiResponse) ? json_decode($recordApiResponse) : $recordApiResponse;
-
-                if ($recordApiResponse && $recordApiResponse->ok) {
-                    $data = [
-                        'chat_id'    => $integrationDetails->chat_id,
-                        'text'       => $messagesBody,
-                        'parse_mode' => $integrationDetails->parse_mode
-                    ];
-                    $recordApiResponse = $this->sendMessages($data);
-                }
-            } elseif (!empty($file)) {
-                $data = [
-                    'chat_id'    => $integrationDetails->chat_id,
-                    'caption'    => $messagesBody,
-                    'parse_mode' => $integrationDetails->parse_mode,
-                    'photo'      => \is_array($file) ? $file[0] : $file
-                ];
-
-                $sendPhotoApiHelper = new FilesApiHelper();
-                $recordApiResponse = $sendPhotoApiHelper->uploadFiles($this->_apiEndPoint, $data);
-            } else {
-                $data = [
-                    'chat_id'    => $integrationDetails->chat_id,
-                    'text'       => $messagesBody,
-                    'parse_mode' => $integrationDetails->parse_mode
-                ];
-                $recordApiResponse = $this->sendMessages($data);
-            }
-
-            $type = 'insert';
+        if (empty($files)) {
+            $recordApiResponse = $this->sendText($chatId, $formats);
         } else {
-            $data = [
-                'chat_id'    => $integrationDetails->chat_id,
-                'text'       => $messagesBody,
-                'parse_mode' => 'Markdown',
-            ];
-
-            $recordApiResponse = $this->sendMessages($data);
-            $type = 'insert';
+            $recordApiResponse = $this->sendFiles($chatId, $files, $formats);
         }
-        $recordApiResponse = \is_string($recordApiResponse) ? json_decode($recordApiResponse) : $recordApiResponse;
+
+        $type = 'insert';
 
         if (!empty($recordApiResponse) && isset($recordApiResponse->ok) && $recordApiResponse->ok == true) {
             LogHandler::save($this->_integrationID, ['type' => 'record', 'type_name' => $type], 'success', $recordApiResponse);
@@ -105,37 +50,150 @@ class RecordApiHelper
         return $recordApiResponse;
     }
 
-    private static function htmlToMarkdown($html)
+    private static function messageFormats($integrationDetails, $fieldValues)
     {
-        // Regular expressions for matching HTML elements and attributes
-        $patterns = [
-            '/<b>(.*?)<\/b>/s'                                                    => '*$1*',
-            '/<strong>(.*?)<\/strong>/s'                                          => '*$1*',
-            '/<i>(.*?)<\/i>/s'                                                    => '_$1_',
-            '/<ul>(.*?)<\/ul>/s'                                                  => "\n $1\n",
-            '/<ol>(.*?)<\/ol>/s'                                                  => "\n $1\n",
-            '/<li>(.*?)<\/li>/s'                                                  => "• $1\n",
-            '/<a title="(.*)" href="(.*?)" target="(.*)" rel="(.*)">(.*?)<\/a>/s' => '[$1]($2)',
-            '/<a(.*)href="(.*?)"(.*)>(.*?)<\/a>/s'                                => '[$1]($2)',
-            '/<img(.*)src="(.*?)"(.*)alt="(.*?)"(.*)>/s'                          => '$2',
-            '/<code>(.*?)<\/code>/s'                                              => "```\n$1\n```",
-            '/<pre>(.*?)<\/pre>/s'                                                => "```\n$1\n```",
-            '/<h1>(.*?)<\/h1>/s'                                                  => "$1\n",
-            '/<h2>(.*?)<\/h2>/s'                                                  => "$1\n",
-            '/<h3>(.*?)<\/h3>/s'                                                  => "$1\n",
-            '/<h4>(.*?)<\/h4>/s'                                                  => "$1\n",
-            '/<h5>(.*?)<\/h5>/s'                                                  => "$1\n",
-            '/<h6>(.*?)<\/h6>/s'                                                  => "$1\n",
-            '/<p>(.*?)<\/p>/s'                                                    => "$1\n",
-            '/<br>(.*?)<\/br>/s'                                                  => "\n",
-            '/<del>(.*?)<\/del>/s'                                                => '~$1~',
-            '/<s>(.*?)<\/s>/s'                                                    => '~$1~',
+        $legacyMessage = MessageFormatter::legacyMarkdown($integrationDetails->body, $fieldValues);
+        $message = $integrationDetails->parse_mode === 'MarkdownV2'
+            ? ['text' => MessageFormatter::markdownV2($integrationDetails->body, $fieldValues), 'parse_mode' => 'MarkdownV2']
+            : ['text' => MessageFormatter::html($integrationDetails->body, $fieldValues), 'parse_mode' => 'HTML'];
+
+        return [
+            $message,
+            ['text' => $legacyMessage, 'parse_mode' => 'Markdown'],
+            ['text' => $legacyMessage, 'parse_mode' => null],
         ];
+    }
 
-        // Replace HTML elements with their Markdown equivalents
-        $markdown = preg_replace(array_keys($patterns), array_values($patterns), $html);
+    private static function attachedFiles($integrationDetails, $fieldValues)
+    {
+        if (empty($integrationDetails->actions->attachments)) {
+            return [];
+        }
 
-        return str_replace(['**', '\*', '\_', '\|', '\~'], ['*', '*', '_', '|', '~'], $markdown);
+        $file = null;
+
+        foreach ($fieldValues as $fieldKey => $fieldValue) {
+            if ($integrationDetails->actions->attachments == $fieldKey) {
+                $file = $fieldValue;
+            }
+        }
+
+        $file = self::getFiles($file);
+
+        if (empty($file)) {
+            return [];
+        }
+
+        return array_values((array) $file);
+    }
+
+    private function sendText($chatId, array $formats)
+    {
+        [$message] = $formats;
+
+        if (MessageFormatter::visibleLength($message['text'], $message['parse_mode']) <= MessageFormatter::TEXT_LIMIT) {
+            $response = $this->sendWithFallback(
+                $formats,
+                fn ($format) => $this->sendMessages(static::withParseMode(['chat_id' => $chatId, 'text' => $format['text']], $format['parse_mode']))
+            );
+
+            if (!static::isTooLongError($response)) {
+                return $response;
+            }
+        }
+
+        return $this->sendLongText($chatId, $message);
+    }
+
+    private function sendLongText($chatId, array $message)
+    {
+        $response = null;
+
+        foreach (MessageFormatter::split($message['text'], $message['parse_mode']) as $part) {
+            $plainPart = ['text' => MessageFormatter::toPlainText($part['text'], $part['parse_mode']), 'parse_mode' => null];
+            $response = $this->sendWithFallback(
+                [$part, $plainPart],
+                fn ($format) => HttpHelper::post(
+                    $this->_apiEndPoint . '/sendMessage',
+                    static::withParseMode(['chat_id' => $chatId, 'text' => $format['text']], $format['parse_mode']),
+                    $this->_defaultHeader
+                )
+            );
+
+            if (empty($response->ok)) {
+                return $response;
+            }
+        }
+
+        return $response;
+    }
+
+    private function sendFiles($chatId, array $files, array $formats)
+    {
+        [$message] = $formats;
+        $captionFits = MessageFormatter::visibleLength($message['text'], $message['parse_mode']) <= MessageFormatter::CAPTION_LIMIT;
+        $captionFormats = $captionFits ? $formats : [['text' => '', 'parse_mode' => null]];
+        $filesApiHelper = new FilesApiHelper();
+
+        $response = $this->sendWithFallback(
+            $captionFormats,
+            function ($format) use ($filesApiHelper, $chatId, $files) {
+                $data = static::withParseMode(['chat_id' => $chatId, 'caption' => $format['text']], $format['parse_mode']);
+
+                if (\count($files) > 1) {
+                    return $filesApiHelper->uploadMultipleFiles($this->_apiEndPoint, $data + ['media' => $files]);
+                }
+
+                return $filesApiHelper->uploadFiles($this->_apiEndPoint, $data + ['photo' => $files[0]]);
+            }
+        );
+
+        if (!$captionFits && !empty($response->ok)) {
+            return $this->sendText($chatId, $formats);
+        }
+
+        return $response;
+    }
+
+    private function sendWithFallback(array $formats, callable $send)
+    {
+        foreach ($formats as $format) {
+            $response = $send($format);
+            $response = \is_string($response) ? json_decode($response) : $response;
+
+            if (!static::isEntityParseError($response)) {
+                return $response;
+            }
+        }
+
+        return $response;
+    }
+
+    private static function isEntityParseError($response)
+    {
+        return static::hasErrorDescription($response, "can't parse entities");
+    }
+
+    private static function isTooLongError($response)
+    {
+        return static::hasErrorDescription($response, 'is too long');
+    }
+
+    private static function hasErrorDescription($response, $needle)
+    {
+        return \is_object($response)
+            && empty($response->ok)
+            && isset($response->description)
+            && stripos($response->description, $needle) !== false;
+    }
+
+    private static function withParseMode(array $data, $parseMode)
+    {
+        if (!empty($parseMode)) {
+            $data['parse_mode'] = $parseMode;
+        }
+
+        return $data;
     }
 
     private static function getFiles($files)
