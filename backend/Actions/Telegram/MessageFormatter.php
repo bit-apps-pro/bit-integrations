@@ -193,7 +193,7 @@ final class MessageFormatter
         $html = wp_kses($html, self::ALLOWED_HTML);
         $html = preg_replace('/<code\s+class="(?!language-)[^"]*">/i', '<code>', $html);
 
-        return preg_replace_callback('/&([a-z][a-z0-9]*);/i', [static::class, 'toNumericEntity'], $html);
+        return preg_replace_callback('/&([a-z][a-z0-9]*);/i', [static::class, 'decodeNamedEntity'], $html);
     }
 
     private static function convertSpan($text, $attributes)
@@ -213,7 +213,7 @@ final class MessageFormatter
         return $text;
     }
 
-    private static function toNumericEntity($match)
+    private static function decodeNamedEntity($match)
     {
         if (\in_array(strtolower($match[1]), self::HTML_NAMED_ENTITIES, true)) {
             return $match[0];
@@ -221,7 +221,7 @@ final class MessageFormatter
 
         $decoded = html_entity_decode($match[0], ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
-        return $decoded === $match[0] ? '&amp;' . $match[1] . ';' : '&#' . mb_ord($decoded, 'UTF-8') . ';';
+        return $decoded === $match[0] ? '&amp;' . $match[1] . ';' : htmlspecialchars($decoded, ENT_NOQUOTES, 'UTF-8');
     }
 
     private static function utf16Length($text)
