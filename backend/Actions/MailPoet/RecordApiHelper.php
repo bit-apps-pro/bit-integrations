@@ -198,7 +198,13 @@ class RecordApiHelper
 
     private static function getFilteredList($listIds, $subscriptions)
     {
-        $segmentIds = array_column($subscriptions, 'segment_id');
+        $activeSubscriptions = array_filter(
+            $subscriptions,
+            function ($subscription) {
+                return ($subscription['status'] ?? '') === \MailPoet\Entities\SubscriberEntity::STATUS_SUBSCRIBED;
+            }
+        );
+        $segmentIds = array_column($activeSubscriptions, 'segment_id');
 
         return array_filter(
             $listIds,
