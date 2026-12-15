@@ -1,9 +1,5 @@
 <?php
 
-/**
- * Telegram Files Api
- */
-
 namespace BitApps\Integrations\Actions\Telegram;
 
 use BitApps\Integrations\Core\Util\Common;
@@ -12,6 +8,8 @@ use CURLFile;
 
 final class FilesApiHelper
 {
+    private const MEDIA_GROUP_LIMIT = 10;
+
     private $_defaultHeader;
 
     private $_payloadBoundary;
@@ -75,52 +73,91 @@ final class FilesApiHelper
 
     public function uploadMultipleFiles($apiEndPoint, $data)
     {
-        $param = 'media';
-        $uploadMultipleFileEndpoint = $apiEndPoint . '/sendMediaGroup';
-        $postFields = [
-            'chat_id' => $data['chat_id'],
-            'caption' => $data['caption'],
-        ];
+        $caption = $data['caption'] ?? '';
+        $parseMode = $data['parse_mode'] ?? null;
+        $response = false;
 
-        foreach ($data['media'] as $key => $value) {
-            $safePath = Common::safeUploadFilePath($value);
-            if ($safePath === '') {
-                continue;
+        foreach (static::groupMedia($data['media']) as $group) {
+            foreach (array_chunk($group, self::MEDIA_GROUP_LIMIT) as $album) {
+                $response = \count($album) === 1
+                    ? $this->uploadFiles($apiEndPoint, static::captioned(['chat_id' => $data['chat_id'], 'photo' => $album[0]['path']], $caption, $parseMode))
+                    : $this->sendMediaGroup($apiEndPoint, $data['chat_id'], $album, $caption, $parseMode);
+                $response = \is_string($response) ? json_decode($response) : $response;
+                $caption = '';
+
+                if (empty($response->ok)) {
+                    return $response;
+                }
             }
-
-            $mimeType = mime_content_type($safePath);
-            $fileType = explode('/', $mimeType);
-            unset($data['media'][$key]);
-
-            if ($fileType[0] == 'image') {
-                $type = 'photo';
-            } elseif ($fileType[0] == 'application' || $fileType[0] == 'text') {
-                $type = 'document';
-            } else {
-                $type = empty($fileType[0]) ? 'photo' : $fileType[0];
-            }
-
-            $media[] = [
-                'type'       => $type,
-                'media'      => "attach://{$key}.path",
-                'caption'    => $data['caption'],
-                'parse_mode' => 'HTML'
-            ];
-            $nameK = "{$key}.path";
-            $postFields[$nameK] = new CURLFile($safePath);
         }
+
+        return $response;
+    }
+
+    private function sendMediaGroup($apiEndPoint, $chatId, array $album, $caption, $parseMode)
+    {
+        $postFields = ['chat_id' => $chatId];
+        $media = [];
+
+        foreach ($album as $index => $item) {
+            $attachName = "file{$index}";
+            $mediaItem = ['type' => $item['type'], 'media' => "attach://{$attachName}"];
+            $media[] = $index === 0 ? static::captioned($mediaItem, $caption, $parseMode) : $mediaItem;
+            $postFields[$attachName] = new CURLFile($item['path']);
+        }
+
         $postFields['media'] = wp_json_encode($media);
 
-        if ($param != 'media') {
-            unset($data['media']);
-        }
-
         return HttpHelper::post(
-            $uploadMultipleFileEndpoint,
+            $apiEndPoint . '/sendMediaGroup',
             $postFields,
             [
                 'Content-Type' => 'multipart/form-data',
             ]
         );
+    }
+
+    private static function groupMedia(array $files)
+    {
+        $groups = [];
+
+        foreach ($files as $file) {
+            $safePath = Common::safeUploadFilePath($file);
+            if ($safePath === '') {
+                continue;
+            }
+
+            $type = static::mediaType((string) mime_content_type($safePath));
+            $groupKey = \in_array($type, ['photo', 'video'], true) ? 'visual' : $type;
+            $groups[$groupKey][] = ['type' => $type, 'path' => $safePath];
+        }
+
+        return array_values($groups);
+    }
+
+    private static function mediaType($mimeType)
+    {
+        $fileType = explode('/', $mimeType)[0];
+
+        if ($fileType === 'image') {
+            return 'photo';
+        }
+
+        return \in_array($fileType, ['video', 'audio'], true) ? $fileType : 'document';
+    }
+
+    private static function captioned(array $item, $caption, $parseMode)
+    {
+        if ($caption === '') {
+            return $item;
+        }
+
+        $item['caption'] = $caption;
+
+        if (!empty($parseMode)) {
+            $item['parse_mode'] = $parseMode;
+        }
+
+        return $item;
     }
 }

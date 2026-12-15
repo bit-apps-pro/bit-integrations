@@ -43,11 +43,11 @@ class RecordApiHelper
             );
         }
 
-        $apiEndpoints = $this->baseUrl . "contacts?query[email]={$email}";
+        $apiEndpoints = $this->baseUrl . 'contacts?query[email]=' . rawurlencode($email);
 
         $response = HttpHelper::get($apiEndpoints, null, $this->_defaultHeader);
 
-        if (empty($response)) {
+        if (empty($response) || !\is_array($response)) {
             return false;
         }
 
@@ -106,7 +106,7 @@ class RecordApiHelper
             $contactId = $existSubscriber[0]->contactId;
             $apiEndpoints = $this->baseUrl . "contacts/{$contactId}";
 
-            $requestParams['tags'] = $this->getFormattedTags($contactId, $requestParams['tags']);
+            $requestParams['tags'] = $this->getFormattedTags($contactId, $requestParams['tags'] ?? []);
 
             return HttpHelper::post($apiEndpoints, $requestParams, $this->_defaultHeader);
         }
@@ -141,17 +141,21 @@ class RecordApiHelper
     ) {
         $finalData = $this->generateReqDataFromFieldMap($fieldValues, $fieldMap);
         $apiResponse = $this->addContactToCampaign($auth_token, $selectedTag, $finalData, $campaign);
+        $isUpdate = \is_object($apiResponse) && !empty($apiResponse->contactId);
 
-        if ($apiResponse->contactId) {
-            $updatedContactId = $apiResponse->contactId;
-            $apiResponse = null;
+        if ($isUpdate || $apiResponse === '' || $apiResponse === null) {
+            $res = ['success' => true, 'message' => $isUpdate ? 'Contact updated successfully' : 'Contact created successfully'];
+            LogHandler::save($this->_integrationID, wp_json_encode(['type' => 'contact', 'type_name' => $isUpdate ? 'update-contact' : 'add-contact']), 'success', wp_json_encode($res));
+
+            return $res;
         }
-        if ($apiResponse == null) {
-            $res = ['message' => $updatedContactId ? 'Contact updated successfully' : 'Contact created successfully'];
-            LogHandler::save($this->_integrationID, wp_json_encode(['type' => 'contact', 'type_name' => $updatedContactId ? 'update-contact' : 'add-contact']), 'success', wp_json_encode($res));
-        } else {
-            LogHandler::save($this->_integrationID, wp_json_encode(['type' => 'contact', 'type_name' => $apiResponse->code == 1008 ? 'update-contact' : 'add-contact']), 'error', wp_json_encode($apiResponse));
+
+        if (is_wp_error($apiResponse)) {
+            $apiResponse = ['success' => false, 'message' => $apiResponse->get_error_message()];
         }
+
+        $errorCode = \is_object($apiResponse) ? ($apiResponse->code ?? null) : null;
+        LogHandler::save($this->_integrationID, wp_json_encode(['type' => 'contact', 'type_name' => $errorCode == 1008 ? 'update-contact' : 'add-contact']), 'error', wp_json_encode($apiResponse));
 
         return $apiResponse;
     }

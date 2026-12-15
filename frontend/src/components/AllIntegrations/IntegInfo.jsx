@@ -201,7 +201,9 @@ const QuizAndSurveyMasterAuthorization = lazy(
 )
 const ElementsKitAuthorization = lazy(() => import('./ElementsKit/ElementsKitAuthorization'))
 const CharitableAuthorization = lazy(() => import('./Charitable/CharitableAuthorization'))
+const TablePressAuthorization = lazy(() => import('./TablePress/TablePressAuthorization'))
 const WpActivityLogAuthorization = lazy(() => import('./WpActivityLog/WpActivityLogAuthorization'))
+const DoubleScaleCrmAuthorization = lazy(() => import('./DoubleScaleCrm/DoubleScaleCrmAuthorization'))
 const PointicsAuthorization = lazy(() => import('./Pointics/PointicsAuthorization'))
 const SenseiLMSAuthorization = lazy(() => import('./SenseiLMS/SenseiLMSAuthorization'))
 const ConvertForceAuthorization = lazy(() => import('./ConvertForce/ConvertForceAuthorization'))
@@ -220,11 +222,13 @@ const WsmsAuthorization = lazy(() => import('./Wsms/WsmsAuthorization'))
 const MoreConvertWishlistAuthorization = lazy(
   () => import('./MoreConvertWishlist/MoreConvertWishlistAuthorization')
 )
+const VikRentCarAuthorization = lazy(() => import('./VikRentCar/VikRentCarAuthorization'))
 const WebbaBookingAuthorization = lazy(() => import('./WebbaBooking/WebbaBookingAuthorization'))
 const WpSimpleBookingCalendarAuthorization = lazy(
   () => import('./WpSimpleBookingCalendar/WpSimpleBookingCalendarAuthorization')
 )
 const WpHotelBookingAuthorization = lazy(() => import('./WpHotelBooking/WpHotelBookingAuthorization'))
+const BookitAuthorization = lazy(() => import('./Bookit/BookitAuthorization'))
 const HefflCRMAuthorization = lazy(() => import('./HefflCRM/HefflCRMAuthorization'))
 const SecureCustomFieldsAuthorization = lazy(
   () => import('./SecureCustomFields/SecureCustomFieldsAuthorization')
@@ -261,13 +265,27 @@ const BuddyBossAuthorization = lazy(() => import('./BuddyBoss/BuddyBossAuthoriza
 const SliceWpAuthorization = lazy(() => import('./SliceWp/SliceWpAuthorization'))
 const CustomApiAuthorization = lazy(() => import('./CustomApi/CustomApiAuthorization'))
 const BitConnectAuthorization = lazy(() => import('./BitConnect/BitConnectAuthorization'))
-const RoxAppointmentBookingAuthorization = lazy(() =>
-  import('./RoxAppointmentBooking/RoxAppointmentBookingAuthorization')
+const RoxAppointmentBookingAuthorization = lazy(
+  () => import('./RoxAppointmentBooking/RoxAppointmentBookingAuthorization')
+)
+const EasyAppointmentsAuthorization = lazy(
+  () => import('./EasyAppointments/EasyAppointmentsAuthorization')
+)
+const SalonBookingSystemAuthorization = lazy(
+  () => import('./SalonBookingSystem/SalonBookingSystemAuthorization')
 )
 const RestaurantReservationsAuthorization = lazy(
   () => import('./RestaurantReservations/RestaurantReservationsAuthorization')
 )
+const MotoPressAppointmentBookingAuthorization = lazy(
+  () => import('./MotoPressAppointmentBooking/MotoPressAppointmentBookingAuthorization')
+)
+const MotoPressHotelBookingAuthorization = lazy(
+  () => import('./MotoPressHotelBooking/MotoPressHotelBookingAuthorization')
+)
+const CartReboundAuthorization = lazy(() => import('./CartRebound/CartReboundAuthorization'))
 const QuizMakerAuthorization = lazy(() => import('./QuizMaker/QuizMakerAuthorization'))
+const MailerooAuthorization = lazy(() => import('./Maileroo/MailerooAuthorization'))
 const MicrosoftExcelAuthorization = lazy(() => import('./MicrosoftExcel/MicrosoftExcelAuthorization'))
 const NiroHelpAuthorization = lazy(() => import('./NiroHelp/NiroHelpAuthorization'))
 const AmeliaBookingAuthorization = lazy(() => import('./AmeliaBooking/AmeliaBookingAuthorization'))
@@ -745,8 +763,12 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
       return <ElementsKitAuthorization elementsKitConf={integrationConf} step={1} isInfo />
     case 'Charitable':
       return <CharitableAuthorization charitableConf={integrationConf} step={1} isInfo />
+    case 'TablePress':
+      return <TablePressAuthorization tablePressConf={integrationConf} step={1} isInfo />
     case 'WpActivityLog':
       return <WpActivityLogAuthorization wpActivityLogConf={integrationConf} step={1} isInfo />
+    case 'DoubleScaleCrm':
+      return <DoubleScaleCrmAuthorization doubleScaleCrmConf={integrationConf} step={1} isInfo />
     case 'Pointics':
       return <PointicsAuthorization pointicsConf={integrationConf} step={1} isInfo />
     case 'SenseiLMS':
@@ -779,6 +801,8 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
       return <PowerCouponsAuthorization powerCouponsConf={integrationConf} step={1} isInfo />
     case 'Wsms':
       return <WsmsAuthorization wsmsConf={integrationConf} step={1} isInfo />
+    case 'VikRentCar':
+      return <VikRentCarAuthorization vikRentCarConf={integrationConf} step={1} isInfo />
     case 'WebbaBooking':
       return <WebbaBookingAuthorization webbaBookingConf={integrationConf} step={1} isInfo />
     case 'WpSimpleBookingCalendar':
@@ -791,6 +815,8 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
       )
     case 'WpHotelBooking':
       return <WpHotelBookingAuthorization wpHotelBookingConf={integrationConf} step={1} isInfo />
+    case 'Bookit':
+      return <BookitAuthorization bookitConf={integrationConf} step={1} isInfo />
     case 'MoreConvert Wishlist':
       return (
         <MoreConvertWishlistAuthorization moreConvertWishlistConf={integrationConf} step={1} isInfo />
@@ -857,6 +883,24 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
       return <CustomApiAuthorization customApiConf={integrationConf} step={1} isInfo />
     case 'BitConnect':
       return <BitConnectAuthorization bitConnectConf={integrationConf} step={1} isInfo />
+    case 'EasyAppointments':
+      return <EasyAppointmentsAuthorization easyAppointmentsConf={integrationConf} step={1} isInfo />
+    case 'MotoPressAppointmentBooking':
+      return (
+        <MotoPressAppointmentBookingAuthorization
+          motoPressAppointmentBookingConf={integrationConf}
+          step={1}
+          isInfo
+        />
+      )
+    case 'MotoPressHotelBooking':
+      return (
+        <MotoPressHotelBookingAuthorization
+          motoPressHotelBookingConf={integrationConf}
+          step={1}
+          isInfo
+        />
+      )
     case 'RestaurantReservations':
       return (
         <RestaurantReservationsAuthorization
@@ -865,6 +909,8 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
           isInfo
         />
       )
+    case 'CartRebound':
+      return <CartReboundAuthorization cartReboundConf={integrationConf} step={1} isInfo />
     case 'RoxAppointmentBooking':
       return (
         <RoxAppointmentBookingAuthorization
@@ -873,8 +919,18 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
           isInfo
         />
       )
+    case 'SalonBookingSystem':
+      return (
+        <SalonBookingSystemAuthorization
+          salonBookingSystemConf={integrationConf}
+          step={1}
+          isInfo
+        />
+      )
     case 'QuizMaker':
       return <QuizMakerAuthorization quizMakerConf={integrationConf} step={1} isInfo />
+    case 'Maileroo':
+      return <MailerooAuthorization mailerooConf={integrationConf} step={1} isInfo />
     case 'MicrosoftExcel':
       return <MicrosoftExcelAuthorization microsoftExcelConf={integrationConf} step={1} isInfo />
     case 'NiroHelp':
@@ -884,9 +940,8 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
     case 'FollowUpBoss':
       return <FollowUpBossAuthorization followUpBossConf={integrationConf} step={1} isInfo />
     default:
-      // Actions with no authorization UI of their own (site-local ones like Mail
-      // or Post Creation, and anything this build has no component for) used to
-      // render an empty page here.
+      // Actions with no authorization UI of their own: site-local ones like Mail
+      // or Post Creation, and anything this build has no component for.
       return <IntegrationInfoFallback integrationConf={integrationConf} editUrl={editUrl} />
   }
 })

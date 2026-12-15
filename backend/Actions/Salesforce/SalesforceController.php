@@ -11,6 +11,7 @@ use BitApps\Integrations\Config;
 use BitApps\Integrations\Core\Util\HttpHelper;
 use BitApps\Integrations\Core\Util\Hooks;
 use BitApps\Integrations\Flow\FlowController;
+use BitApps\Integrations\Log\LogHandler;
 use WP_Error;
 
 class SalesforceController
@@ -436,14 +437,16 @@ class SalesforceController
             return new WP_Error('REQ_FIELD_EMPTY', __('list are required for zoho desk api', 'bit-integrations'));
         }
 
-        if (self::isTokenExpired($tokenDetails)) {
+        if (!self::usesConnection($integrationDetails) && self::isTokenExpired($tokenDetails)) {
             $newTokenDetails = self::refreshAccessToken((object) [
                 'clientId'     => $integrationDetails->clientId,
                 'clientSecret' => $integrationDetails->clientSecret,
                 'tokenDetails' => $tokenDetails
             ]);
 
-            if ($newTokenDetails) {
+            if (is_wp_error($newTokenDetails)) {
+                LogHandler::save($this->_integrationID, wp_json_encode(['type' => 'token', 'type_name' => 'refresh']), 'error', $newTokenDetails->get_error_message());
+            } else {
                 self::saveRefreshedToken($this->_integrationID, $newTokenDetails);
                 $tokenDetails = $newTokenDetails;
             }
@@ -469,9 +472,17 @@ class SalesforceController
     {
         $response = ['tokenDetails' => $params->tokenDetails];
 
-        if (self::isTokenExpired($params->tokenDetails)) {
-            $response['tokenDetails'] = self::refreshAccessToken($params);
+        if (self::usesConnection($params) || !self::isTokenExpired($params->tokenDetails)) {
+            return $response;
         }
+
+        $tokenDetails = self::refreshAccessToken($params);
+
+        if (is_wp_error($tokenDetails)) {
+            wp_send_json_error($tokenDetails, 400);
+        }
+
+        $response['tokenDetails'] = $tokenDetails;
 
         return $response;
     }
@@ -497,6 +508,11 @@ class SalesforceController
         }
 
         $newDetails = json_decode($selesforceDetails[0]->flow_details);
+
+        if (self::usesConnection($newDetails)) {
+            return;
+        }
+
         $newDetails->tokenDetails = $tokenDetails;
         $flow->update($integrationID, ['flow_details' => wp_json_encode($newDetails)]);
     }
@@ -509,7 +525,7 @@ class SalesforceController
             || empty($apiData->clientSecret)
             || empty($apiData->tokenDetails)
         ) {
-            return false;
+            return new WP_Error(Config::withPrefix('salesforce_token_refresh_failed'), __('Salesforce token refresh failed: client credentials or token details are missing.', 'bit-integrations'));
         }
 
         $tokenDetails = $apiData->tokenDetails;
@@ -527,8 +543,18 @@ class SalesforceController
 
         $apiResponse = HttpHelper::post($apiEndpoint, null);
 
-        if (is_wp_error($apiResponse) || !empty($apiResponse->error)) {
-            return false;
+        if (is_wp_error($apiResponse)) {
+            return $apiResponse;
+        }
+
+        if (empty($apiResponse->access_token)) {
+            $reason = $apiResponse->error_description ?? ($apiResponse->error ?? __('no access token in the response', 'bit-integrations'));
+
+            return new WP_Error(
+                Config::withPrefix('salesforce_token_refresh_failed'),
+                // translators: %s: Error message returned by the Salesforce token endpoint.
+                \sprintf(__('Salesforce token refresh failed: %s', 'bit-integrations'), $reason)
+            );
         }
 
         $generatedAt = time();
@@ -555,6 +581,11 @@ class SalesforceController
         ];
 
         return \in_array($key, $requiredFields[$action] ?? ['Name']);
+    }
+
+    private static function usesConnection($details)
+    {
+        return \is_object($details) && !empty($details->connection_id);
     }
 
     private static function isTokenExpired($tokenDetails)

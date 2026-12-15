@@ -205,10 +205,30 @@ export default function SelectAction() {
       logo: 'restaurantReservations',
       is_pro: true
     },
+    { type: 'EasyAppointments', name: 'Easy Appointments', logo: 'easyAppointments', is_pro: true },
+    {
+      type: 'MotoPressAppointmentBooking',
+      name: 'MotoPress Appointment Booking',
+      logo: 'motoPressAppointmentBooking',
+      is_pro: true
+    },
+    {
+      type: 'MotoPressHotelBooking',
+      name: 'MotoPress Hotel Booking',
+      logo: 'motoPressHotelBooking',
+      is_pro: true
+    },
+    { type: 'CartRebound', name: 'Cart Rebound', logo: 'cartRebound', is_pro: true },
     {
       type: 'RoxAppointmentBooking',
       name: 'Rox Appointment Booking',
       logo: 'roxAppointmentBooking',
+      is_pro: true
+    },
+    {
+      type: 'SalonBookingSystem',
+      name: 'Salon Booking System',
+      logo: 'salonBookingSystem',
       is_pro: true
     },
     {
@@ -219,7 +239,9 @@ export default function SelectAction() {
     },
     { type: 'ElementsKit', logo: 'elementsKit', is_pro: true },
     { type: 'Charitable', is_pro: true },
+    { type: 'TablePress', logo: 'tablePress', is_pro: true },
     { type: 'WpActivityLog', name: 'WP Activity Log', logo: 'wpActivityLog', is_pro: true },
+    { type: 'DoubleScaleCrm', name: 'DoubleScale CRM', logo: 'doubleScaleCrm', is_pro: true },
     { type: 'Pointics', is_pro: true },
     { type: 'SenseiLMS', logo: 'senseiLMS', is_pro: true },
     { type: 'ConvertForce', is_pro: true },
@@ -256,12 +278,15 @@ export default function SelectAction() {
     { type: 'Wsms', name: 'WSMS (WP SMS)', is_pro: true },
     { type: 'B2BKing', is_pro: true },
     { type: 'User Registration & Membership', logo: 'userRegistrationMembership', is_pro: true },
+    { type: 'VikRentCar', is_pro: true },
     { type: 'WebbaBooking', is_pro: true },
     { type: 'WpSimpleBookingCalendar', is_pro: true },
     { type: 'WpHotelBooking', name: 'WP Hotel Booking', is_pro: true },
+    { type: 'Bookit', is_pro: true },
     { type: 'Sender', is_pro: true },
     { type: 'MainWP', is_pro: true },
     { type: 'QuizMaker', name: 'Quiz Maker', is_pro: true },
+    { type: 'Maileroo', is_pro: true },
     { type: 'MicrosoftExcel', name: 'Microsoft Excel', is_pro: true },
     { type: 'NiroHelp', name: 'NiroHelp', is_pro: true },
     { type: 'FollowUpBoss', name: 'Follow Up Boss', is_pro: true },
@@ -297,8 +322,7 @@ export default function SelectAction() {
     const { value } = e.target
     const search = value.toLowerCase()
     const filtered = integs.filter(
-      integ =>
-        integ.type.toLowerCase().includes(search) || integ.name?.toLowerCase().includes(search)
+      integ => integ.type.toLowerCase().includes(search) || integ.name?.toLowerCase().includes(search)
     )
     setAvailableIntegs(sortFeaturedProducts(filtered))
   }
