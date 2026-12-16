@@ -154,6 +154,7 @@ export default function RedirectionIntegLayout({
           onChange={val => setConfValue(confKey, val)}
           singleSelect
           closeOnSelect
+          clearable={!required}
         />
         {refresh && (
           <button
