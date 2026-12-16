@@ -144,6 +144,7 @@ final class AllTriggersName
             'QuillForms'                            => ['name' => 'Quill Forms',  'isPro' => true, 'is_active' => false],
             'QuizAndSurveyMaster'                   => ['name' => 'Quiz And Survey Master (QSM)',  'isPro' => true, 'is_active' => false],
             'QuizMaker'                             => ['name' => 'Quiz Maker',  'isPro' => true, 'is_active' => false],
+            'Redirection'                           => ['name' => 'Redirection',  'isPro' => true, 'is_active' => false],
             'Rafflepress'                           => ['name' => 'Rafflepress',  'isPro' => true, 'is_active' => false],
             'PeepSo'                                => ['name' => 'PeepSo',  'isPro' => true, 'is_active' => false],
             'Registration'                          => ['name' => 'WP User Registration',  'isPro' => true, 'is_active' => false],
