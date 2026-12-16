@@ -46,6 +46,18 @@ export default function AutomateNexusCrmIntegLayout({
     }
   }, [])
 
+  const actionOptions = [...new Set(modules.map(({ group }) => group))].map(group => ({
+    childs: modules
+      .filter(module => module.group === group)
+      .map(module => ({
+        disabled: !checkIsPro(isPro, module.is_pro),
+        label: checkIsPro(isPro, module.is_pro) ? module.label : getProLabel(module.label),
+        value: module.name
+      })),
+    title: group,
+    type: 'group'
+  }))
+
   const handleMainAction = value => {
     const nextConf = create(automateNexusCrmConf, draftConf => {
       draftConf.mainAction = value
@@ -60,11 +72,18 @@ export default function AutomateNexusCrmIntegLayout({
     fetchActionSources(nextConf, setAutomateNexusCrmConf, setIsLoading)
   }
 
+  const findParent = (select, value) =>
+    automateNexusCrmConf?.default?.[select.source]?.find(({ id }) => String(id) === value)?.parent
+
   const handleSelect = (select, value) => {
     setAutomateNexusCrmConf(prevConf => {
       const nextConf = create(prevConf, draftConf => {
         if (value) {
           draftConf[select.key] = value
+
+          if (select.parent && !draftConf[select.parent]) {
+            draftConf[select.parent] = findParent(select, value)
+          }
         } else {
           delete draftConf[select.key]
         }
@@ -92,7 +111,7 @@ export default function AutomateNexusCrmIntegLayout({
 
     return items.map(({ id, name }) => ({
       label: items.filter(item => item.name === name).length > 1 ? `${name} (#${id})` : name,
-      value: select.valueKey === 'name' ? name : String(id)
+      value: String(id)
     }))
   }
 
@@ -106,11 +125,7 @@ export default function AutomateNexusCrmIntegLayout({
           defaultValue={action ?? null}
           className="mt-2 w-5"
           onChange={value => handleMainAction(value)}
-          options={modules?.map(module => ({
-            disabled: !checkIsPro(isPro, module.is_pro),
-            label: checkIsPro(isPro, module.is_pro) ? module.label : getProLabel(module.label),
-            value: module.name
-          }))}
+          options={actionOptions}
           singleSelect
           closeOnSelect
         />

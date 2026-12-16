@@ -7,7 +7,7 @@ import SnackMsg from '../../Utilities/SnackMsg'
 import { saveActionConf } from '../IntegrationHelpers/IntegrationHelpers'
 import IntegrationStepThree from '../IntegrationHelpers/IntegrationStepThree'
 import SetEditIntegComponents from '../IntegrationHelpers/SetEditIntegComponents'
-import { checkMappedFields, handleInput } from './AutomateNexusCrmCommonFunc'
+import { getMappingError, handleInput } from './AutomateNexusCrmCommonFunc'
 import AutomateNexusCrmIntegLayout from './AutomateNexusCrmIntegLayout'
 
 function EditAutomateNexusCrm({ allIntegURL }) {
@@ -19,11 +19,10 @@ function EditAutomateNexusCrm({ allIntegURL }) {
   const formField = useRecoilValue($formFields)
 
   const saveConfig = () => {
-    if (!checkMappedFields(automateNexusCrmConf)) {
-      setSnackbar({
-        show: true,
-        msg: __('Please fill the required options and fields', 'bit-integrations')
-      })
+    const mappingError = getMappingError(automateNexusCrmConf)
+
+    if (mappingError) {
+      setSnackbar({ show: true, msg: mappingError })
 
       return
     }

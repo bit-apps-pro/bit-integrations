@@ -1,57 +1,106 @@
 import { __ } from '../../../Utils/i18nwrap'
 
-const action = (name, label) => ({ name, label, is_pro: true })
+const groups = {
+  contacts: __('Contacts', 'bit-integrations'),
+  customers: __('Customers', 'bit-integrations'),
+  billingContacts: __('Billing Contacts', 'bit-integrations'),
+  companies: __('Companies', 'bit-integrations'),
+  deals: __('Deals', 'bit-integrations'),
+  notes: __('Notes', 'bit-integrations'),
+  tags: __('Tags', 'bit-integrations'),
+  tasks: __('Tasks', 'bit-integrations'),
+  checklists: __('Task Checklists', 'bit-integrations'),
+  tickets: __('Tickets', 'bit-integrations')
+}
+
+const action = (group, name, label) => ({ group, name, label, is_pro: true })
 
 export const modules = [
-  action('create_contact', __('Create Contact', 'bit-integrations')),
-  action('create_or_update_contact', __('Create or Update Contact', 'bit-integrations')),
-  action('update_contact', __('Update Contact', 'bit-integrations')),
-  action('delete_contact', __('Delete Contact', 'bit-integrations')),
-  action('add_contact_to_company', __('Add Contact to Company', 'bit-integrations')),
-  action('update_contact_company_role', __('Update Contact Company Role', 'bit-integrations')),
-  action('remove_contact_from_company', __('Remove Contact from Company', 'bit-integrations')),
-  action('create_customer', __('Create Customer', 'bit-integrations')),
-  action('update_customer', __('Update Customer', 'bit-integrations')),
-  action('delete_customer', __('Delete Customer', 'bit-integrations')),
-  action('add_customer_to_company', __('Add Customer to Company', 'bit-integrations')),
-  action('update_customer_company_role', __('Update Customer Company Role', 'bit-integrations')),
-  action('remove_customer_from_company', __('Remove Customer from Company', 'bit-integrations')),
-  action('add_billing_contact', __('Add Billing Contact', 'bit-integrations')),
-  action('update_billing_contact', __('Update Billing Contact', 'bit-integrations')),
-  action('remove_billing_contact', __('Remove Billing Contact', 'bit-integrations')),
-  action('create_company', __('Create Company', 'bit-integrations')),
-  action('create_or_update_company', __('Create or Update Company', 'bit-integrations')),
-  action('update_company', __('Update Company', 'bit-integrations')),
-  action('delete_company', __('Delete Company', 'bit-integrations')),
-  action('create_deal', __('Create Deal', 'bit-integrations')),
-  action('create_or_update_deal', __('Create or Update Deal', 'bit-integrations')),
-  action('update_deal', __('Update Deal', 'bit-integrations')),
-  action('delete_deal', __('Delete Deal', 'bit-integrations')),
-  action('create_note', __('Create Note', 'bit-integrations')),
-  action('update_note', __('Update Note', 'bit-integrations')),
-  action('delete_note', __('Delete Note', 'bit-integrations')),
-  action('create_tag', __('Create Tag', 'bit-integrations')),
-  action('update_tag', __('Update Tag', 'bit-integrations')),
-  action('delete_tag', __('Delete Tag', 'bit-integrations')),
-  action('update_record_tags', __('Add or Remove Tags on Records', 'bit-integrations')),
-  action('create_task', __('Create Task', 'bit-integrations')),
-  action('update_task', __('Update Task', 'bit-integrations')),
-  action('delete_task', __('Delete Task', 'bit-integrations')),
-  action('add_task_comment', __('Add Task Comment', 'bit-integrations')),
-  action('delete_task_comment', __('Delete Task Comment', 'bit-integrations')),
-  action('link_tasks', __('Link Tasks', 'bit-integrations')),
-  action('remove_task_link', __('Remove Task Link', 'bit-integrations')),
-  action('add_checklist', __('Add Checklist', 'bit-integrations')),
-  action('update_checklist', __('Update Checklist', 'bit-integrations')),
-  action('delete_checklist', __('Delete Checklist', 'bit-integrations')),
-  action('add_checklist_item', __('Add Checklist Item', 'bit-integrations')),
-  action('update_checklist_item', __('Update Checklist Item', 'bit-integrations')),
-  action('delete_checklist_item', __('Delete Checklist Item', 'bit-integrations')),
-  action('convert_checklist_item', __('Convert Checklist Item to Subtask', 'bit-integrations')),
-  action('create_ticket', __('Create Ticket', 'bit-integrations')),
-  action('update_ticket', __('Update Ticket', 'bit-integrations')),
-  action('add_ticket_comment', __('Add Ticket Comment', 'bit-integrations')),
-  action('add_ticket_attachment', __('Add Ticket Attachment', 'bit-integrations'))
+  action(groups.contacts, 'create_contact', __('Create Contact', 'bit-integrations')),
+  action(
+    groups.contacts,
+    'create_or_update_contact',
+    __('Create or Update Contact', 'bit-integrations')
+  ),
+  action(groups.contacts, 'update_contact', __('Update Contact', 'bit-integrations')),
+  action(groups.contacts, 'delete_contact', __('Delete Contact', 'bit-integrations')),
+  action(groups.contacts, 'add_contact_to_company', __('Add Contact to Company', 'bit-integrations')),
+  action(
+    groups.contacts,
+    'update_contact_company_role',
+    __('Update Contact Company Role', 'bit-integrations')
+  ),
+  action(
+    groups.contacts,
+    'remove_contact_from_company',
+    __('Remove Contact from Company', 'bit-integrations')
+  ),
+  action(groups.customers, 'create_customer', __('Create Customer', 'bit-integrations')),
+  action(groups.customers, 'update_customer', __('Update Customer', 'bit-integrations')),
+  action(groups.customers, 'delete_customer', __('Delete Customer', 'bit-integrations')),
+  action(groups.customers, 'add_customer_to_company', __('Add Customer to Company', 'bit-integrations')),
+  action(
+    groups.customers,
+    'update_customer_company_role',
+    __('Update Customer Company Role', 'bit-integrations')
+  ),
+  action(
+    groups.customers,
+    'remove_customer_from_company',
+    __('Remove Customer from Company', 'bit-integrations')
+  ),
+  action(groups.billingContacts, 'add_billing_contact', __('Add Billing Contact', 'bit-integrations')),
+  action(
+    groups.billingContacts,
+    'update_billing_contact',
+    __('Update Billing Contact', 'bit-integrations')
+  ),
+  action(
+    groups.billingContacts,
+    'remove_billing_contact',
+    __('Remove Billing Contact', 'bit-integrations')
+  ),
+  action(groups.companies, 'create_company', __('Create Company', 'bit-integrations')),
+  action(
+    groups.companies,
+    'create_or_update_company',
+    __('Create or Update Company', 'bit-integrations')
+  ),
+  action(groups.companies, 'update_company', __('Update Company', 'bit-integrations')),
+  action(groups.companies, 'delete_company', __('Delete Company', 'bit-integrations')),
+  action(groups.deals, 'create_deal', __('Create Deal', 'bit-integrations')),
+  action(groups.deals, 'create_or_update_deal', __('Create or Update Deal', 'bit-integrations')),
+  action(groups.deals, 'update_deal', __('Update Deal', 'bit-integrations')),
+  action(groups.deals, 'delete_deal', __('Delete Deal', 'bit-integrations')),
+  action(groups.notes, 'create_note', __('Create Note', 'bit-integrations')),
+  action(groups.notes, 'update_note', __('Update Note', 'bit-integrations')),
+  action(groups.notes, 'delete_note', __('Delete Note', 'bit-integrations')),
+  action(groups.tags, 'create_tag', __('Create Tag', 'bit-integrations')),
+  action(groups.tags, 'update_tag', __('Update Tag', 'bit-integrations')),
+  action(groups.tags, 'delete_tag', __('Delete Tag', 'bit-integrations')),
+  action(groups.tags, 'update_record_tags', __('Add or Remove Tags on Records', 'bit-integrations')),
+  action(groups.tasks, 'create_task', __('Create Task', 'bit-integrations')),
+  action(groups.tasks, 'update_task', __('Update Task', 'bit-integrations')),
+  action(groups.tasks, 'delete_task', __('Delete Task', 'bit-integrations')),
+  action(groups.tasks, 'add_task_comment', __('Add Task Comment', 'bit-integrations')),
+  action(groups.tasks, 'delete_task_comment', __('Delete Task Comment', 'bit-integrations')),
+  action(groups.tasks, 'link_tasks', __('Link Tasks', 'bit-integrations')),
+  action(groups.tasks, 'remove_task_link', __('Remove Task Link', 'bit-integrations')),
+  action(groups.checklists, 'add_checklist', __('Add Checklist', 'bit-integrations')),
+  action(groups.checklists, 'update_checklist', __('Update Checklist', 'bit-integrations')),
+  action(groups.checklists, 'delete_checklist', __('Delete Checklist', 'bit-integrations')),
+  action(groups.checklists, 'add_checklist_item', __('Add Checklist Item', 'bit-integrations')),
+  action(groups.checklists, 'update_checklist_item', __('Update Checklist Item', 'bit-integrations')),
+  action(groups.checklists, 'delete_checklist_item', __('Delete Checklist Item', 'bit-integrations')),
+  action(
+    groups.checklists,
+    'convert_checklist_item',
+    __('Convert Checklist Item to Subtask', 'bit-integrations')
+  ),
+  action(groups.tickets, 'create_ticket', __('Create Ticket', 'bit-integrations')),
+  action(groups.tickets, 'update_ticket', __('Update Ticket', 'bit-integrations')),
+  action(groups.tickets, 'add_ticket_comment', __('Add Ticket Comment', 'bit-integrations')),
+  action(groups.tickets, 'add_ticket_attachment', __('Add Ticket Attachment', 'bit-integrations'))
 ]
 
 const field = (key, label, required = false, when = null) => ({ key, label, required, when })
@@ -156,8 +205,8 @@ const taskFields = [
   field('parent_task_id', __('Parent Task (ID or Title)', 'bit-integrations')),
   field('start_date', __('Start Date', 'bit-integrations')),
   field('due_date', __('Due Date', 'bit-integrations')),
-  field('estimated_hours', __('Estimated Hours', 'bit-integrations')),
-  field('actual_hours', __('Actual Hours', 'bit-integrations'))
+  field('estimated_hours', __('Estimated Hours (whole number)', 'bit-integrations')),
+  field('actual_hours', __('Actual Hours (whole number)', 'bit-integrations'))
 ]
 
 const ticketFields = [
@@ -327,7 +376,7 @@ const dealSelects = [
 ]
 const taskSelects = [
   select('assignee_ids', __('Assignees:', 'bit-integrations'), { multi: true, source: 'users' }),
-  select('tags', __('Tags:', 'bit-integrations'), { multi: true, source: 'tags', valueKey: 'name' })
+  select('tags', __('Tags:', 'bit-integrations'), { multi: true, source: 'tags' })
 ]
 const ticketSelects = [userSelect('assigned_to', __('Assigned To:', 'bit-integrations'))]
 const itemSelects = [userSelect('assignee_id', __('Assignee:', 'bit-integrations'))]
@@ -518,7 +567,7 @@ const contactUtilities = [
   selectUtility(
     'lifecycle_stage',
     __('Lifecycle Stage', 'bit-integrations'),
-    __('Set the lifecycle stage. AutomateNexus CRM then sets the status from it', 'bit-integrations'),
+    __('Set the lifecycle stage. It also sets the status', 'bit-integrations'),
     lifecycleStageOptions
   ),
   selectUtility(
@@ -606,6 +655,25 @@ export const utilitiesByAction = {
   ]
 }
 
+export const requiredChoiceByAction = {
+  add_billing_contact: {
+    keys: ['contact_id', 'email'],
+    message: __('Map a contact or an email.', 'bit-integrations')
+  },
+  create_note: {
+    keys: ['title', 'body_text'],
+    message: __('Map a title or a body.', 'bit-integrations')
+  },
+  create_task: {
+    keys: ['project_id', 'parent_task_id'],
+    message: __('Select a project or map a parent task.', 'bit-integrations')
+  },
+  update_record_tags: {
+    keys: ['add_tags', 'remove_tags'],
+    message: __('Select a tag to add or remove.', 'bit-integrations')
+  }
+}
+
 const keepValuesNote = __(
   'Map only the values to change. AutomateNexus CRM keeps the other values.',
   'bit-integrations'
@@ -651,7 +719,7 @@ export const notesByAction = {
   delete_note: uniqueTitleNote,
   update_tag: keepValuesNote,
   update_record_tags: __(
-    'Map up to 200 records. Use IDs or emails for contacts. Use IDs, domains or names for companies. Select at least one tag.',
+    'Map up to 200 record IDs, or up to 50 emails of contacts, or domains or names of companies. Select at least one tag.',
     'bit-integrations'
   ),
   create_task: __('Select a project. To create a subtask, map a parent task.', 'bit-integrations'),

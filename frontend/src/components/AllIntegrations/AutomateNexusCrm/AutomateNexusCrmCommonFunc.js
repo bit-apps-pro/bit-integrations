@@ -1,10 +1,17 @@
 import { create } from 'mutative'
 import toast from 'react-hot-toast'
 import bitsFetch from '../../../Utils/bitsFetch'
-import { __ } from '../../../Utils/i18nwrap'
-import { customFieldEntityByAction, fieldsByAction, selectsByAction } from './staticData'
+import { __, sprintf } from '../../../Utils/i18nwrap'
+import {
+  customFieldEntityByAction,
+  fieldsByAction,
+  requiredChoiceByAction,
+  selectsByAction
+} from './staticData'
 
 export const CUSTOM_FIELDS_SOURCE = 'customFields'
+
+const customFieldsKey = action => `${CUSTOM_FIELDS_SOURCE}_${customFieldEntityByAction[action]}`
 
 const CUSTOM_FIELD_PREFIX = 'custom_fields.'
 
@@ -50,7 +57,11 @@ export const fetchSource = (source, conf, setConf, setIsLoading, silent = false)
     setIsLoading(false)
 
     if (result?.success) {
-      setSourceOptions(setConf, source, result.data || [])
+      setSourceOptions(
+        setConf,
+        source === CUSTOM_FIELDS_SOURCE ? customFieldsKey(conf?.mainAction) : source,
+        result.data || []
+      )
       return __('Options refreshed', 'bit-integrations')
     }
 
@@ -101,10 +112,12 @@ export const getActionFields = automateNexusCrmConf =>
 
 export const getCustomFields = automateNexusCrmConf =>
   customFieldEntityByAction[automateNexusCrmConf?.mainAction]
-    ? (automateNexusCrmConf?.default?.[CUSTOM_FIELDS_SOURCE] || []).map(({ id, name }) => ({
-        key: `${CUSTOM_FIELD_PREFIX}${id}`,
-        label: name
-      }))
+    ? (automateNexusCrmConf?.default?.[customFieldsKey(automateNexusCrmConf.mainAction)] || []).map(
+        ({ id, name }) => ({
+          key: `${CUSTOM_FIELD_PREFIX}${id}`,
+          label: name
+        })
+      )
     : []
 
 export const syncMappedFields = automateNexusCrmConf => {
@@ -140,29 +153,61 @@ export const syncMappedFields = automateNexusCrmConf => {
 export const generateMappedField = automateNexusCrmConf =>
   syncMappedFields({ ...automateNexusCrmConf, field_map: [] })
 
-export const checkMappedFields = automateNexusCrmConf => {
-  if (!automateNexusCrmConf?.mainAction) return false
+export const getMappingError = automateNexusCrmConf => {
+  const action = automateNexusCrmConf?.mainAction
 
-  const missingSelect = (selectsByAction[automateNexusCrmConf.mainAction] || []).some(
+  if (!action) return __('Select an action.', 'bit-integrations')
+
+  const actionSelects = selectsByAction[action] || []
+  const missingSelect = actionSelects.find(
     select => select.required && !automateNexusCrmConf[select.key]?.length
   )
 
-  if (missingSelect) return false
+  if (missingSelect) {
+    return sprintf(
+      __('Select a value for "%s".', 'bit-integrations'),
+      missingSelect.label.replace(/:$/, '')
+    )
+  }
 
   const fieldMap = automateNexusCrmConf.field_map || []
+  const hasIncompleteRow = fieldMap.some(
+    row =>
+      !row.formField || !row.automateNexusCrmField || (row.formField === 'custom' && !row.customValue)
+  )
   const mappedKeys = fieldMap.map(row => row.automateNexusCrmField)
-  const missingRequired = getActionFields(automateNexusCrmConf).some(
+  const hasMissingField = getActionFields(automateNexusCrmConf).some(
     fld => fld.required && !mappedKeys.includes(fld.key)
   )
 
-  if (missingRequired) return false
+  if (hasIncompleteRow || hasMissingField) {
+    return __('Complete or delete the empty rows under Map Fields.', 'bit-integrations')
+  }
 
-  const incompleteRows = fieldMap.filter(
-    mappedField =>
-      !mappedField.formField ||
-      !mappedField.automateNexusCrmField ||
-      (mappedField.formField === 'custom' && !mappedField.customValue)
-  )
+  const filledKeys = [
+    ...mappedKeys,
+    ...actionSelects.map(({ key }) => key).filter(key => automateNexusCrmConf[key]?.length)
+  ]
+  const requiredChoice = requiredChoiceByAction[action]
 
-  return incompleteRows.length === 0
+  if (requiredChoice && !requiredChoice.keys.some(key => filledKeys.includes(key))) {
+    return requiredChoice.message
+  }
+
+  if (mappedKeys.includes('source_system') !== mappedKeys.includes('source_id')) {
+    return __('Map Source System and Source ID together.', 'bit-integrations')
+  }
+
+  const requiredKeys = getActionFields(automateNexusCrmConf)
+    .filter(fld => fld.required)
+    .map(fld => fld.key)
+  const hasChange =
+    filledKeys.some(key => !requiredKeys.includes(key)) ||
+    Object.keys(automateNexusCrmConf.utilities || {}).length > 0
+
+  if (action.startsWith('update_') && !requiredChoice && !hasChange) {
+    return __('Map a field or select an option to update.', 'bit-integrations')
+  }
+
+  return ''
 }

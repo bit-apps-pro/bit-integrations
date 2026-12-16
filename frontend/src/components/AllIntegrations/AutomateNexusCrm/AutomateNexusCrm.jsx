@@ -7,7 +7,7 @@ import Steps from '../../Utilities/Steps'
 import { saveIntegConfig } from '../IntegrationHelpers/IntegrationHelpers'
 import IntegrationStepThree from '../IntegrationHelpers/IntegrationStepThree'
 import AutomateNexusCrmAuthorization from './AutomateNexusCrmAuthorization'
-import { checkMappedFields } from './AutomateNexusCrmCommonFunc'
+import { getMappingError } from './AutomateNexusCrmCommonFunc'
 import AutomateNexusCrmIntegLayout from './AutomateNexusCrmIntegLayout'
 import 'react-multiple-select-dropdown-lite/dist/index.css'
 
@@ -51,10 +51,10 @@ function AutomateNexusCrm({ formFields, setFlow, flow, allIntegURL }) {
       document.getElementById('btcd-settings-wrp').scrollTop = 0
     }, 300)
 
-    if (!checkMappedFields(automateNexusCrmConf)) {
-      toast.error(
-        __('Please select an action and fill the required options and fields', 'bit-integrations')
-      )
+    const mappingError = getMappingError(automateNexusCrmConf)
+
+    if (mappingError) {
+      toast.error(mappingError)
 
       return
     }
