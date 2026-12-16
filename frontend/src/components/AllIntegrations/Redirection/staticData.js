@@ -339,10 +339,18 @@ export const actionNotes = {
   ],
   delete_redirect_logs: [
     __('This action permanently deletes log entries.', 'bit-integrations'),
-    __('If a mapped filter has no value, the action stops and deletes nothing.', 'bit-integrations')
+    __('If a mapped filter has no value, the action stops and deletes nothing.', 'bit-integrations'),
+    __(
+      'Filters also find a part of a value. For example, example.com also finds shop.example.com.',
+      'bit-integrations'
+    )
   ],
   delete_404_logs: [
     __('This action permanently deletes log entries.', 'bit-integrations'),
-    __('If a mapped filter has no value, the action stops and deletes nothing.', 'bit-integrations')
+    __('If a mapped filter has no value, the action stops and deletes nothing.', 'bit-integrations'),
+    __(
+      'Filters also find a part of a value. For example, example.com also finds shop.example.com.',
+      'bit-integrations'
+    )
   ]
 }
