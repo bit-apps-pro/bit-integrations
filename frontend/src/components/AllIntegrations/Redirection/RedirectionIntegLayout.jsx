@@ -301,9 +301,7 @@ export default function RedirectionIntegLayout({
 
           {redirectionConf?.field_map?.map((itm, i) => (
             <RedirectionFieldMap
-              key={
-                i < requiredCount ? `redirection-${itm.redirectionField}` : `redirection-optional-${i}`
-              }
+              key={i < requiredCount ? itm.redirectionField : `${i}-${itm.redirectionField}`}
               i={i}
               field={itm}
               redirectionConf={redirectionConf}
