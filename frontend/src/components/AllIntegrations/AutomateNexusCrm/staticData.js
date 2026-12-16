@@ -263,7 +263,12 @@ export const fieldsByAction = {
   delete_deal: [dealId],
   create_note: [
     ...noteFields,
-    field('target_id', __('Record (see the note below)', 'bit-integrations'), true, 'target_type')
+    field(
+      'target_id',
+      __('Record (ID, Email, Domain or Title)', 'bit-integrations'),
+      true,
+      'target_type'
+    )
   ],
   update_note: [noteId, ...noteFields],
   delete_note: [noteId],
@@ -691,8 +696,20 @@ const matchNote = __(
   'bit-integrations'
 )
 
+const linkNote = __(
+  'A contact, customer or company that you map must already be in AutomateNexus CRM.',
+  'bit-integrations'
+)
+
 export const notesByAction = {
-  create_or_update_contact: matchNote,
+  create_contact: `${linkNote}<br/>${__(
+    'Company Name saves only the name on the contact. It does not create a company.',
+    'bit-integrations'
+  )}`,
+  create_company: linkNote,
+  create_deal: linkNote,
+  create_ticket: linkNote,
+  create_or_update_contact: `${matchNote}<br/>${linkNote}`,
   update_contact: keepValuesNote,
   delete_contact: restoreNote,
   update_customer: keepValuesNote,
@@ -702,7 +719,7 @@ export const notesByAction = {
     'You can change the name and email only if the billing contact is not a CRM contact.',
     'bit-integrations'
   ),
-  create_or_update_company: matchNote,
+  create_or_update_company: `${matchNote}<br/>${linkNote}`,
   update_company: keepValuesNote,
   delete_company: restoreNote,
   create_or_update_deal: __(
