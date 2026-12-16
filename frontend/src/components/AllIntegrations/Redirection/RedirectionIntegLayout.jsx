@@ -114,6 +114,10 @@ export default function RedirectionIntegLayout({
         if (key === 'selectedMatchType') {
           delete draftConf.selectedRole
 
+          if (value !== 'role') {
+            delete draftConf.allRoles
+          }
+
           if (!regexMatchTypes.includes(value)) {
             delete draftConf.utilities?.selected_match_is_regex
           }
