@@ -12,6 +12,8 @@ use WP_Error;
 
 class AutomateNexusCrmController
 {
+    private const MAX_PROJECT_PAGES = 10;
+
     private const CUSTOM_FIELD_ENTITIES = ['contact', 'company', 'deal', 'task'];
 
     public static array $authConfig = [
@@ -53,12 +55,22 @@ class AutomateNexusCrmController
 
     public function getProjects($queryParams)
     {
-        self::sendOptions($queryParams, '/projects?limit=100');
+        wp_send_json_success(self::toOptions(self::fetchProjects(self::requireClient($queryParams))), 200);
     }
 
     public function getTaskLists($queryParams)
     {
-        self::sendOptions($queryParams, '/task-lists', 'id', 'name', 'project_id');
+        $client = self::requireClient($queryParams);
+        $projectNames = array_column(self::toOptions(self::fetchProjects($client)), 'name', 'id');
+        $taskLists = self::toOptions(self::fetch($client, '/task-lists'), 'id', 'name', 'project_id');
+
+        foreach ($taskLists as $taskList) {
+            if (isset($projectNames[$taskList->parent])) {
+                $taskList->name .= ' (' . $projectNames[$taskList->parent] . ')';
+            }
+        }
+
+        wp_send_json_success($taskLists, 200);
     }
 
     public function getTags($queryParams)
@@ -132,9 +144,14 @@ class AutomateNexusCrmController
 
     private static function sendOptions($queryParams, string $path, string $idKey = 'id', string $nameKey = 'name', string $parentKey = '')
     {
+        wp_send_json_success(self::toOptions(self::fetch(self::requireClient($queryParams), $path), $idKey, $nameKey, $parentKey), 200);
+    }
+
+    private static function toOptions(array $records, string $idKey = 'id', string $nameKey = 'name', string $parentKey = ''): array
+    {
         $options = [];
 
-        foreach (self::fetch(self::requireClient($queryParams), $path) as $record) {
+        foreach ($records as $record) {
             $option = [
                 'id'   => (string) ApiResponse::getValue($record, $idKey),
                 'name' => (string) ApiResponse::getValue($record, $nameKey),
@@ -147,7 +164,23 @@ class AutomateNexusCrmController
             $options[] = (object) $option;
         }
 
-        wp_send_json_success($options, 200);
+        return $options;
+    }
+
+    private static function fetchProjects(ApiClient $client): array
+    {
+        $projects = [];
+
+        for ($page = 0; $page < self::MAX_PROJECT_PAGES; $page++) {
+            $records = self::fetch($client, '/projects?limit=200&offset=' . ($page * 200));
+            $projects = array_merge($projects, $records);
+
+            if (\count($records) < 200) {
+                break;
+            }
+        }
+
+        return $projects;
     }
 
     private static function fetch(ApiClient $client, string $path): array
