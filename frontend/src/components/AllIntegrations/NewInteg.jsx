@@ -195,6 +195,7 @@ const Charitable = lazy(() => import('./Charitable/Charitable'))
 const TablePress = lazy(() => import('./TablePress/TablePress'))
 const WpActivityLog = lazy(() => import('./WpActivityLog/WpActivityLog'))
 const DoubleScaleCrm = lazy(() => import('./DoubleScaleCrm/DoubleScaleCrm'))
+const AutomateNexusCrm = lazy(() => import('./AutomateNexusCrm/AutomateNexusCrm'))
 const Pointics = lazy(() => import('./Pointics/Pointics'))
 const SenseiLMS = lazy(() => import('./SenseiLMS/SenseiLMS'))
 const ConvertForce = lazy(() => import('./ConvertForce/ConvertForce'))
@@ -1918,6 +1919,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'AutomateNexusCrm':
+      return (
+        <AutomateNexusCrm
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'DoubleScaleCrm':
       return (
         <DoubleScaleCrm
@@ -2453,6 +2463,9 @@ export default function NewInteg({ allIntegURL }) {
       break
     case 'WpActivityLog':
       integrationName = 'WP Activity Log'
+      break
+    case 'AutomateNexusCrm':
+      integrationName = 'AutomateNexus CRM'
       break
     case 'DoubleScaleCrm':
       integrationName = 'DoubleScale CRM'
