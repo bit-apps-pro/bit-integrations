@@ -2,9 +2,9 @@
 Contributors: bitpressadmin
 Tags: automation, automator, google sheets integration, form integration, WooCommerce Integration
 Requires at least: 5.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.11.3
+Stable tag: 2.11.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -489,6 +489,15 @@ Bit Integrations follows WordPress coding standards and best practices to ensure
 6. All integration list
 
 == Changelog ==
+
+= 2.11.4 =
+_Release Date - 17th December 2026_
+
+- **Improvements**
+ - Tested with WordPress 7.2.
+
+- **Bug Fixes**
+ - MailPoet: A subscriber who never confirmed and signed up again was not put back on the list, so MailPoet sent no new confirmation email. Unconfirmed subscribers are now re-added to all selected lists and get a new confirmation email. Confirmed subscribers work as before.
 
 = 2.11.3 =
 _Release Date - 5th December 2026_
