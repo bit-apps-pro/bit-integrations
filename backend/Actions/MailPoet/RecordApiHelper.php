@@ -62,7 +62,9 @@ class RecordApiHelper
                     ];
                 }
 
-                $newLists = static::getFilteredList($lists, $existingSubscriber['subscriptions']);
+                $newLists = static::isUnconfirmed($existingSubscriber)
+                    ? $lists
+                    : static::getFilteredList($lists, $existingSubscriber['subscriptions']);
                 if (!empty($newLists)) {
                     return static::addSubscribeToLists($existingSubscriber['id'], $newLists, $options);
                 }
@@ -72,6 +74,10 @@ class RecordApiHelper
                     'id'      => $existingSubscriber['id'],
                     'message' => __('Subscriber updated.', 'bit-integrations'),
                 ];
+            }
+
+            if (static::isUnconfirmed($existingSubscriber) && !empty($lists)) {
+                return static::addSubscribeToLists($existingSubscriber['id'], $lists, $options);
             }
 
             return [
@@ -183,6 +189,11 @@ class RecordApiHelper
                 'message' => $e->getMessage(),
             ];
         }
+    }
+
+    private static function isUnconfirmed($subscriber)
+    {
+        return ($subscriber['status'] ?? '') === \MailPoet\Entities\SubscriberEntity::STATUS_UNCONFIRMED;
     }
 
     private static function getFilteredList($listIds, $subscriptions)
