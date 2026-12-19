@@ -107,7 +107,7 @@ class RecordApiHelper
             default:
                 $response = [
                     'success' => false,
-                    'message' => __('Invalid action', 'bit-integrations')
+                    'message' => __('The action is not valid. Select an action in the integration settings.', 'bit-integrations')
                 ];
 
                 break;

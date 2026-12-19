@@ -50,7 +50,9 @@ export default function CodeSnippetsFieldMap({
                 </option>
               ))}
             </optgroup>
-            <option value="custom">{__('Custom...', 'bit-integrations')}</option>
+            {field.codeSnippetsField !== 'code' && (
+              <option value="custom">{__('Custom...', 'bit-integrations')}</option>
+            )}
             <optgroup
               label={sprintf(
                 __('General Smart Codes %s', 'bit-integrations'),

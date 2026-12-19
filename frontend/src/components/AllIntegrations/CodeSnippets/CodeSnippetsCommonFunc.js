@@ -101,6 +101,11 @@ export const checkMappedFields = codeSnippetsConf => {
   )
 }
 
+const hasCustomCode = codeSnippetsConf =>
+  (codeSnippetsConf?.field_map || []).some(
+    mappedField => mappedField.formField === 'custom' && mappedField.codeSnippetsField === 'code'
+  )
+
 const hasUpdateChange = codeSnippetsConf =>
   getActionFields(codeSnippetsConf).some(
     ({ key }) => key !== 'snippet_id' && isMapped(codeSnippetsConf, key)
@@ -124,8 +129,15 @@ export const getConfError = codeSnippetsConf => {
     return __('Map all required fields to continue.', 'bit-integrations')
   }
 
+  if (hasCustomCode(codeSnippetsConf)) {
+    return __(
+      'Map the Code field to a trigger field. A custom value cannot hold code.',
+      'bit-integrations'
+    )
+  }
+
   if (mainAction === 'update_snippet' && !hasUpdateChange(codeSnippetsConf)) {
-    return __('Set one or more details to change to continue.', 'bit-integrations')
+    return __('Map a field or select a setting to change.', 'bit-integrations')
   }
 
   return ''

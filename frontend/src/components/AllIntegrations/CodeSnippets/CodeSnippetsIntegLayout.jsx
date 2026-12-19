@@ -66,7 +66,7 @@ export default function CodeSnippetsIntegLayout({
           delete draftConf[key]
         }
 
-        if (key === 'selectedScope' && value !== 'content' && isCreate) {
+        if (key === 'selectedScope' && value && value !== 'content') {
           delete draftConf.selectedRunPhp
           delete draftConf.selectedProcessShortcodes
         }

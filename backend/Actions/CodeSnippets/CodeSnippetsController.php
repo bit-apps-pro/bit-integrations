@@ -39,7 +39,7 @@ class CodeSnippetsController
         $fieldMap = $integrationDetails->field_map ?? [];
 
         if (empty($fieldMap)) {
-            return new WP_Error('field_map_empty', __('Field map is empty', 'bit-integrations'));
+            return new WP_Error('field_map_empty', __('The field map is empty. Map one or more fields.', 'bit-integrations'));
         }
 
         $recordApiHelper = new RecordApiHelper($integrationDetails, $integId);
@@ -49,13 +49,13 @@ class CodeSnippetsController
 
     public static function getPluginError()
     {
-        if (!\defined('CODE_SNIPPETS_VERSION') || !\function_exists('\Code_Snippets\save_snippet')) {
-            return __('Code Snippets is not installed or activated', 'bit-integrations');
-        }
-
-        if (version_compare(CODE_SNIPPETS_VERSION, self::MINIMUM_VERSION, '<')) {
+        if (
+            !\defined('CODE_SNIPPETS_VERSION')
+            || !\function_exists('\Code_Snippets\save_snippet')
+            || version_compare(CODE_SNIPPETS_VERSION, self::MINIMUM_VERSION, '<')
+        ) {
             // translators: %s: Minimum version of the Code Snippets plugin
-            return \sprintf(__('Code Snippets %s or later is not active. Install and activate it.', 'bit-integrations'), self::MINIMUM_VERSION);
+            return \sprintf(__('Code Snippets is not active. Install and activate Code Snippets %s or later.', 'bit-integrations'), self::MINIMUM_VERSION);
         }
 
         return '';

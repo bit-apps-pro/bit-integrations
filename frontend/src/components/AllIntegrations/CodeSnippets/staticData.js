@@ -92,14 +92,22 @@ export const yesNoOptions = [
 const securityNote = [
   __('Security: This code runs on your site.', 'bit-integrations'),
   __('Do not map values that visitors can change, such as form fields.', 'bit-integrations'),
-  __('Mapped form fields can add harmful code to your site.', 'bit-integrations')
+  __('Mapped form fields can add harmful code to your site.', 'bit-integrations'),
+  __(
+    'Do not use a custom value for Code. Bit Integrations removes tags and line breaks from custom values.',
+    'bit-integrations'
+  )
 ]
 
 export const actionNotes = {
   create_snippet: securityNote,
-  update_snippet: [...securityNote, __('Empty fields do not change the snippet.', 'bit-integrations')],
+  update_snippet: [
+    ...securityNote,
+    __('Empty fields do not change the snippet.', 'bit-integrations'),
+    __('Map the Code field when the new location has a different code type.', 'bit-integrations')
+  ],
   delete_snippet: [
-    __('This action deletes the snippet at once and cannot be undone.', 'bit-integrations'),
-    __('A locked snippet is not deleted.', 'bit-integrations')
+    __('This action deletes the snippet permanently. You cannot undo this action.', 'bit-integrations'),
+    __('This action does not delete a locked snippet. Unlock the snippet first.', 'bit-integrations')
   ]
 }
