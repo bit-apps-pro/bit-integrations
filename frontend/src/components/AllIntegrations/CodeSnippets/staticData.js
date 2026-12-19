@@ -125,6 +125,7 @@ export const actionNotes = {
       'bit-integrations'
     ),
     __('Map the Code field when the new location has a different code type.', 'bit-integrations'),
+    __('The Evaluate settings apply only to content snippets.', 'bit-integrations'),
     __('Unlock a locked snippet before you change the name or the code.', 'bit-integrations'),
     tagsNote,
     priorityNote
