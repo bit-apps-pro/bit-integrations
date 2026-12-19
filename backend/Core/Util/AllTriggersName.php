@@ -146,6 +146,7 @@ final class AllTriggersName
             'QuizMaker'                             => ['name' => 'Quiz Maker',  'isPro' => true, 'is_active' => false],
             'Rafflepress'                           => ['name' => 'Rafflepress',  'isPro' => true, 'is_active' => false],
             'PeepSo'                                => ['name' => 'PeepSo',  'isPro' => true, 'is_active' => false],
+            'PrettyLinks'                           => ['name' => 'Pretty Links',  'isPro' => true, 'is_active' => false],
             'Registration'                          => ['name' => 'WP User Registration',  'isPro' => true, 'is_active' => false],
             'RestaurantReservations'                => ['name' => 'Five Star Restaurant Reservations',  'isPro' => true, 'is_active' => false],
             'RestrictContent'                       => ['name' => 'Restrict Content',  'isPro' => true, 'is_active' => false],
