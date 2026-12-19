@@ -880,6 +880,10 @@ const tutorialLinks = {
   tablePress: {
     youTubeLink: '',
     docLink: ''
+  },
+  prettyLinks: {
+    youTubeLink: '',
+    docLink: ''
   }
 }
 export default tutorialLinks
