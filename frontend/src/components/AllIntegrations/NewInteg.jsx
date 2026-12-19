@@ -2491,6 +2491,9 @@ export default function NewInteg({ allIntegURL }) {
     case 'CartRebound':
       integrationName = 'Cart Rebound'
       break
+    case 'CodeSnippets':
+      integrationName = 'Code Snippets'
+      break
 
     default:
       integrationName = integUrlName
