@@ -36,8 +36,8 @@ class PrettyLinksController
 
     public static function getPluginError()
     {
-        if (!\defined('PRLI_FILE') || !class_exists(Links::class) || !method_exists(Links::class, 'save')) {
-            return __('Pretty Links is not active or is not up to date. Install the latest version and activate it.', 'bit-integrations');
+        if (!\defined('PRLI_FILE') || !method_exists(Links::class, 'save') || !\is_callable([Assets::class, 'redirectTypes'])) {
+            return __('Pretty Links 4.0.19 or later is not active. Install or update Pretty Links, then activate it.', 'bit-integrations');
         }
 
         return '';
