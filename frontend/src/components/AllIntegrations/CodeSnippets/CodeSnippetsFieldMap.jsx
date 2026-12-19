@@ -26,6 +26,11 @@ export default function CodeSnippetsFieldMap({
   }
 
   const handleFieldChange = ({ target: { name, value } }) => {
+    if (name === 'codeSnippetsField' && value === 'code' && field.formField === 'custom') {
+      updateRow({ [name]: value, formField: '', customValue: '' })
+      return
+    }
+
     updateRow(value === 'custom' ? { [name]: value, customValue: '' } : { [name]: value })
   }
 
