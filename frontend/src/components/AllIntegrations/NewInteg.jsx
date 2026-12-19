@@ -193,6 +193,7 @@ const QuizAndSurveyMaster = lazy(() => import('./QuizAndSurveyMaster/QuizAndSurv
 const ElementsKit = lazy(() => import('./ElementsKit/ElementsKit'))
 const Charitable = lazy(() => import('./Charitable/Charitable'))
 const TablePress = lazy(() => import('./TablePress/TablePress'))
+const PrettyLinks = lazy(() => import('./PrettyLinks/PrettyLinks'))
 const WpActivityLog = lazy(() => import('./WpActivityLog/WpActivityLog'))
 const DoubleScaleCrm = lazy(() => import('./DoubleScaleCrm/DoubleScaleCrm'))
 const Pointics = lazy(() => import('./Pointics/Pointics'))
@@ -1909,6 +1910,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'PrettyLinks':
+      return (
+        <PrettyLinks
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'WpActivityLog':
       return (
         <WpActivityLog
@@ -2480,6 +2490,9 @@ export default function NewInteg({ allIntegURL }) {
       break
     case 'CartRebound':
       integrationName = 'Cart Rebound'
+      break
+    case 'PrettyLinks':
+      integrationName = 'Pretty Links'
       break
 
     default:
