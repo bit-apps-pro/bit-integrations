@@ -20,6 +20,8 @@ export default function EditPrettyLinks({ allIntegURL }) {
   const [isLoading, setIsLoading] = useState(false)
   const [snack, setSnackbar] = useState({ show: false })
 
+  const confError = getConfError(prettyLinksConf)
+
   return (
     <div style={{ width: 900 }}>
       <SnackMsg snack={snack} setSnackbar={setSnackbar} />
@@ -49,6 +51,12 @@ export default function EditPrettyLinks({ allIntegURL }) {
         isLoading={isLoading}
       />
 
+      {confError && (
+        <div className="txt-center w-9 mt-3" style={{ color: '#b32d2e' }} role="alert">
+          {confError}
+        </div>
+      )}
+
       <IntegrationStepThree
         edit
         saveConfig={() =>
@@ -64,7 +72,7 @@ export default function EditPrettyLinks({ allIntegURL }) {
             setSnackbar
           })
         }
-        disabled={!!getConfError(prettyLinksConf)}
+        disabled={!!confError}
         isLoading={isLoading}
         dataConf={prettyLinksConf}
         setDataConf={setPrettyLinksConf}

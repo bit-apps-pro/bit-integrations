@@ -49,14 +49,31 @@ export const yesNoOptions = [
 ]
 
 export const yesNoSettings = [
-  { confKey: 'selectedNofollow', label: __('Nofollow', 'bit-integrations') },
-  { confKey: 'selectedSponsored', label: __('Sponsored', 'bit-integrations') },
-  { confKey: 'selectedTracking', label: __('Tracking', 'bit-integrations') },
+  {
+    confKey: 'selectedNofollow',
+    label: __('Nofollow', 'bit-integrations'),
+    hint: __('Tells search engines not to follow this link.', 'bit-integrations')
+  },
+  {
+    confKey: 'selectedSponsored',
+    label: __('Sponsored', 'bit-integrations'),
+    hint: __('Tells search engines that this is a paid link or an affiliate link.', 'bit-integrations')
+  },
+  {
+    confKey: 'selectedTracking',
+    label: __('Tracking', 'bit-integrations'),
+    hint: __('Records each click on this link.', 'bit-integrations')
+  },
   {
     confKey: 'selectedParamForwarding',
-    label: __('Forward Query Parameters', 'bit-integrations')
+    label: __('Forward Query Parameters', 'bit-integrations'),
+    hint: __('Adds the query parameters of the short URL to the target URL.', 'bit-integrations')
   },
-  { confKey: 'selectedNewWindow', label: __('Open in New Tab', 'bit-integrations') }
+  {
+    confKey: 'selectedNewWindow',
+    label: __('Open in New Tab', 'bit-integrations'),
+    hint: __('Applies when you add this link to a post or a page.', 'bit-integrations')
+  }
 ]
 
 export const selectedKeys = ['selectedRedirectType', ...yesNoSettings.map(({ confKey }) => confKey)]

@@ -27,7 +27,7 @@ export default function PrettyLinksAuthorization({
       }}
       noteDetails={{
         note: __(
-          'To use this integration, install the latest version of Pretty Links on your site and activate it.',
+          'To use this integration, install Pretty Links 4.0.19 or later on your site and activate it.',
           'bit-integrations'
         )
       }}

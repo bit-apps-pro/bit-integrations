@@ -20,7 +20,9 @@ export default function PrettyLinksFieldMap({
   const updateRow = changes => {
     setPrettyLinksConf(prevConf =>
       create(prevConf, draftConf => {
-        Object.assign(draftConf.field_map[i], changes)
+        if (draftConf.field_map[i]) {
+          Object.assign(draftConf.field_map[i], changes)
+        }
       })
     )
   }

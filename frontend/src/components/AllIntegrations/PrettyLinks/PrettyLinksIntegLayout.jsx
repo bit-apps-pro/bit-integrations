@@ -67,7 +67,7 @@ export default function PrettyLinksIntegLayout({
   const requiredCount = actionFields.filter(field => field.required).length
   const hasOptionalFields = actionFields.length > requiredCount
 
-  const selectRow = ({ confKey, label, options, refresh, refreshLabel }) => (
+  const selectRow = ({ confKey, label, hint, options, refresh, refreshLabel }) => (
     <Fragment key={confKey}>
       <br />
       <div className="flx">
@@ -97,6 +97,7 @@ export default function PrettyLinksIntegLayout({
           </button>
         )}
       </div>
+      <small style={{ marginLeft: 200 }}>{hint}</small>
     </Fragment>
   )
 
@@ -125,6 +126,10 @@ export default function PrettyLinksIntegLayout({
           {selectRow({
             confKey: 'selectedRedirectType',
             label: __('Redirect Type', 'bit-integrations'),
+            hint: __(
+              'Use 302 if the target URL can change later. Use 301 for a permanent redirect.',
+              'bit-integrations'
+            ),
             options: prettyLinksConf?.allRedirectTypes || [],
             refresh: refreshPrettyLinksRedirectTypes,
             refreshLabel: __('Refresh Redirect Types', 'bit-integrations')

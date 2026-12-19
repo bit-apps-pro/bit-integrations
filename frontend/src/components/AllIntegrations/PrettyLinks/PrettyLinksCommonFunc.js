@@ -88,6 +88,12 @@ const hasRequiredFields = prettyLinksConf =>
     .filter(field => field.required)
     .every(field => isMapped(prettyLinksConf, field.key))
 
+const hasEncodedCustomUrl = prettyLinksConf =>
+  (prettyLinksConf?.field_map || []).some(
+    ({ formField, prettyLinksField, customValue }) =>
+      formField === 'custom' && prettyLinksField === 'url' && /%[0-9a-f]{2}/i.test(customValue)
+  )
+
 const hasUpdateChange = prettyLinksConf =>
   getActionFields(prettyLinksConf).some(
     ({ key }) => key !== 'link_id' && isMapped(prettyLinksConf, key)
@@ -106,6 +112,13 @@ export const getConfError = prettyLinksConf => {
 
   if (hasIncompleteRow(prettyLinksConf)) {
     return __('A field row is not complete. Complete the row or remove it.', 'bit-integrations')
+  }
+
+  if (hasEncodedCustomUrl(prettyLinksConf)) {
+    return __(
+      'The custom Target URL has codes such as %20. Bit Integrations cannot save them. Map a trigger field or use a URL without these codes.',
+      'bit-integrations'
+    )
   }
 
   if (mainAction === 'update_link' && !hasUpdateChange(prettyLinksConf)) {
