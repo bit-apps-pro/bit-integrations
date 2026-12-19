@@ -92,22 +92,78 @@ export const yesNoOptions = [
 const securityNote = [
   __('Security: This code runs on your site.', 'bit-integrations'),
   __('Do not map values that visitors can change, such as form fields.', 'bit-integrations'),
-  __('Mapped form fields can add harmful code to your site.', 'bit-integrations'),
   __(
-    'Do not use a custom value for Code. Bit Integrations removes tags and line breaks from custom values.',
+    'The Code field has no Custom option. Bit Integrations removes tags and line breaks from custom values.',
     'bit-integrations'
   )
 ]
 
+const snippetIdNote = __(
+  'You can find the snippet ID in the address of the snippet edit page. To use one fixed snippet, select Custom and type the ID.',
+  'bit-integrations'
+)
+
+const tagsNote = __('Use commas between tags, for example: header, seo.', 'bit-integrations')
+
+const priorityNote = __(
+  'Priority is a number from 0 to 32767. Code Snippets runs lower numbers first.',
+  'bit-integrations'
+)
+
+const lockedNote = __(
+  'This action does not change a locked snippet. Unlock the snippet first.',
+  'bit-integrations'
+)
+
 export const actionNotes = {
-  create_snippet: securityNote,
+  create_snippet: [...securityNote, tagsNote, priorityNote],
   update_snippet: [
     ...securityNote,
-    __('Empty fields do not change the snippet.', 'bit-integrations'),
-    __('Map the Code field when the new location has a different code type.', 'bit-integrations')
+    snippetIdNote,
+    __(
+      'Empty fields do not change the snippet. Mapped tags replace all current tags.',
+      'bit-integrations'
+    ),
+    __('Map the Code field when the new location has a different code type.', 'bit-integrations'),
+    __('Unlock a locked snippet before you change the name or the code.', 'bit-integrations'),
+    tagsNote,
+    priorityNote
+  ],
+  duplicate_snippet: [
+    snippetIdNote,
+    __(
+      'The copy is inactive. Without a new name, Code Snippets adds [CLONE] to the current name.',
+      'bit-integrations'
+    )
+  ],
+  activate_snippet: [
+    snippetIdNote,
+    __('Code Snippets does not activate a snippet that has a code error.', 'bit-integrations')
+  ],
+  deactivate_snippet: [snippetIdNote],
+  lock_snippet: [
+    snippetIdNote,
+    __('You cannot change the code of a locked snippet or delete it.', 'bit-integrations')
+  ],
+  unlock_snippet: [snippetIdNote],
+  trash_snippet: [snippetIdNote, lockedNote],
+  restore_snippet: [
+    snippetIdNote,
+    __('The snippet must be in the trash. A restored snippet is inactive.', 'bit-integrations')
   ],
   delete_snippet: [
     __('This action deletes the snippet permanently. You cannot undo this action.', 'bit-integrations'),
-    __('This action does not delete a locked snippet. Unlock the snippet first.', 'bit-integrations')
+    __('This action does not delete a locked snippet. Unlock the snippet first.', 'bit-integrations'),
+    snippetIdNote
+  ],
+  add_tags: [
+    snippetIdNote,
+    tagsNote,
+    __('This action keeps the current tags. It does not add a tag two times.', 'bit-integrations')
+  ],
+  remove_tags: [
+    snippetIdNote,
+    tagsNote,
+    __('This action removes only the tags that you map.', 'bit-integrations')
   ]
 }

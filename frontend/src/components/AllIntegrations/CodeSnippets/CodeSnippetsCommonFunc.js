@@ -84,8 +84,8 @@ const isMapped = (codeSnippetsConf, key) =>
     mappedField => mappedField.codeSnippetsField === key && mappedField.formField
   )
 
-export const checkMappedFields = codeSnippetsConf => {
-  const hasInvalidRow = (codeSnippetsConf?.field_map || []).some(
+const hasIncompleteRow = codeSnippetsConf =>
+  (codeSnippetsConf?.field_map || []).some(
     mappedField =>
       !isBlankRow(mappedField) &&
       (!mappedField.formField ||
@@ -93,13 +93,10 @@ export const checkMappedFields = codeSnippetsConf => {
         (mappedField.formField === 'custom' && !mappedField.customValue))
   )
 
-  return (
-    !hasInvalidRow &&
-    getActionFields(codeSnippetsConf)
-      .filter(field => field.required)
-      .every(field => isMapped(codeSnippetsConf, field.key))
-  )
-}
+const hasRequiredFields = codeSnippetsConf =>
+  getActionFields(codeSnippetsConf)
+    .filter(field => field.required)
+    .every(field => isMapped(codeSnippetsConf, field.key))
 
 const hasCustomCode = codeSnippetsConf =>
   (codeSnippetsConf?.field_map || []).some(
@@ -125,8 +122,12 @@ export const getConfError = codeSnippetsConf => {
     return __('Select a location to continue.', 'bit-integrations')
   }
 
-  if (!checkMappedFields(codeSnippetsConf)) {
+  if (!hasRequiredFields(codeSnippetsConf)) {
     return __('Map all required fields to continue.', 'bit-integrations')
+  }
+
+  if (hasIncompleteRow(codeSnippetsConf)) {
+    return __('A field row is not complete. Complete the row or remove it.', 'bit-integrations')
   }
 
   if (hasCustomCode(codeSnippetsConf)) {
