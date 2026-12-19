@@ -97,7 +97,7 @@ export default function PrettyLinksIntegLayout({
           </button>
         )}
       </div>
-      <small style={{ marginLeft: 200 }}>{hint}</small>
+      <div style={{ margin: '4px 0 0 200px', fontSize: 13, color: '#57606a' }}>{hint}</div>
     </Fragment>
   )
 
