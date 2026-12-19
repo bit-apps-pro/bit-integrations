@@ -193,6 +193,7 @@ const QuizAndSurveyMaster = lazy(() => import('./QuizAndSurveyMaster/QuizAndSurv
 const ElementsKit = lazy(() => import('./ElementsKit/ElementsKit'))
 const Charitable = lazy(() => import('./Charitable/Charitable'))
 const TablePress = lazy(() => import('./TablePress/TablePress'))
+const CodeSnippets = lazy(() => import('./CodeSnippets/CodeSnippets'))
 const WpActivityLog = lazy(() => import('./WpActivityLog/WpActivityLog'))
 const DoubleScaleCrm = lazy(() => import('./DoubleScaleCrm/DoubleScaleCrm'))
 const Pointics = lazy(() => import('./Pointics/Pointics'))
@@ -1903,6 +1904,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
     case 'TablePress':
       return (
         <TablePress
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'CodeSnippets':
+      return (
+        <CodeSnippets
           allIntegURL={allIntegURL}
           formFields={flow?.triggerData?.fields}
           flow={flow}
