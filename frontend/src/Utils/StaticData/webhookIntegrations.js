@@ -133,6 +133,7 @@ export const customFormIntegrations = [
   'BookingsAndAppointmentsForWoocommerce',
   'Charitable',
   'TablePress',
+  'CodeSnippets',
   'ConvertForce',
   'ElementsKit',
   'EventsManager',
