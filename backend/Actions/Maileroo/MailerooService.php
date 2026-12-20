@@ -8,7 +8,7 @@ use BitApps\Integrations\Core\Util\Common;
 use BitApps\Integrations\Core\Util\Hooks;
 use BitApps\Integrations\Log\LogHandler;
 
-class RecordApiHelper
+class MailerooService
 {
     private const SETTING_KEYS = [
         'domain_id',

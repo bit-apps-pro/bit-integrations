@@ -3,21 +3,12 @@
 namespace BitApps\Integrations\Actions\Maileroo;
 
 use BitApps\Integrations\Authorization\AuthorizationFactory;
-use BitApps\Integrations\Authorization\AuthorizationType;
 use BitApps\Integrations\Core\Database\ConnectionModel;
 use BitApps\Integrations\Core\Http\ApiClient;
 use BitApps\Integrations\Core\Http\ApiResponse;
-use BitApps\Integrations\Log\LogHandler;
-use WP_Error;
 
-class MailerooController
+class MailerooHelper
 {
-    public static array $authConfig = [
-        'authType' => AuthorizationType::BEARER_TOKEN,
-        'slug'     => 'Maileroo',
-        'fields'   => [],
-    ];
-
     public function getDomains($queryParams)
     {
         $data = self::fetch(self::requireClient($queryParams), '/domains?per_page=100');
@@ -62,23 +53,7 @@ class MailerooController
         wp_send_json_success($ipAddresses, 200);
     }
 
-    public function execute($integrationData, $fieldValues)
-    {
-        $integrationDetails = $integrationData->flow_details;
-        $integId = $integrationData->id;
-        $client = self::client($integrationDetails->connection_id ?? 0);
-
-        if ($client === null) {
-            $error = new WP_Error('REQ_FIELD_EMPTY', __('A Maileroo connection is required. Select a connection with an Account API key.', 'bit-integrations'));
-            LogHandler::save($integId, 'record', 'validation', $error);
-
-            return $error;
-        }
-
-        return (new RecordApiHelper($integrationDetails, $integId, $client))->execute($fieldValues, $integrationDetails->field_map ?? []);
-    }
-
-    private static function client($connectionId): ?ApiClient
+    public static function client($connectionId): ?ApiClient
     {
         if (!self::isMailerooConnection($connectionId)) {
             return null;
