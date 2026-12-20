@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * @deprecated 2.11.0 Use SalesforceHelper. Kept permanently: Bit Integrations Pro 2.6.11 to 2.8.5 resolves this class by name.
+ * @deprecated Use SalesforceHelper. Kept permanently: Bit Integrations Pro 2.6.11 to 2.9.0 resolves this class by name.
  */
 class SalesforceController extends SalesforceHelper
 {

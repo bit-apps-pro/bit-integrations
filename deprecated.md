@@ -650,9 +650,10 @@ flow value stay the same, so saved flows and bound filters keep working.
 - Dispatch goes through `Core\Integration\ActionResolver`, which tries `<Name>Action` first and
   still falls back to `<Name>Controller`, so an add-on that ships its own `<Name>Controller`
   keeps working.
-- Kept permanently for Bit Integrations Pro 2.6.11–2.8.5, which resolve them by name:
-  `Actions\Salesforce\SalesforceController` (now an empty subclass of `SalesforceHelper`) and
-  `Actions\Moosend\MoosendHelper::formatPhoneNumber()`.
+- Kept permanently for released Bit Integrations Pro versions (2.6.11–2.9.0), which resolve them
+  by name: `Actions\Salesforce\SalesforceController` (now an empty subclass of `SalesforceHelper`),
+  `Actions\PipeDrive\RecordApiHelper` (an empty subclass of `PipeDriveService`, used by Pro 2.8.10
+  and 2.9.0) and `Actions\Moosend\MoosendHelper::formatPhoneNumber()`.
 - Code that calls a free action class directly should resolve the new name first, e.g.
   `bit_integrations_get_class('Actions\\<Name>\\<Name>Helper')`, then fall back to the old one.
 
