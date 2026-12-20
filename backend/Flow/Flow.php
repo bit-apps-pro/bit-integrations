@@ -388,6 +388,10 @@ final class Flow
             return false;
         }
 
+        if (\func_num_args() > 1 && empty($triggered_entity_id)) {
+            return false;
+        }
+
         $conditions = [
             'triggered_entity' => $triggered_entity,
             'status'           => 1,
