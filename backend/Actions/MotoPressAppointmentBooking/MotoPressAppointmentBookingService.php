@@ -7,7 +7,7 @@ use BitApps\Integrations\Core\Util\Common;
 use BitApps\Integrations\Core\Util\Hooks;
 use BitApps\Integrations\Log\LogHandler;
 
-class RecordApiHelper
+class MotoPressAppointmentBookingService
 {
     private $_integrationID;
 
@@ -21,7 +21,7 @@ class RecordApiHelper
 
     public function execute($fieldValues, $fieldMap, $utilities)
     {
-        if (!MotoPressAppointmentBookingController::isPluginActive()) {
+        if (!MotoPressAppointmentBookingHelper::isPluginActive()) {
             $response = [
                 'success' => false,
                 'message' => __('MotoPress Appointment Booking is not installed or activated', 'bit-integrations')
