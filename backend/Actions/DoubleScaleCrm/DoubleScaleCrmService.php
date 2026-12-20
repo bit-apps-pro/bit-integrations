@@ -7,7 +7,7 @@ use BitApps\Integrations\Core\Util\Common;
 use BitApps\Integrations\Core\Util\Hooks;
 use BitApps\Integrations\Log\LogHandler;
 
-class RecordApiHelper
+class DoubleScaleCrmService
 {
     private const SETTING_KEYS = [
         'owner_id',
@@ -30,7 +30,7 @@ class RecordApiHelper
 
     public function execute($fieldValues, $fieldMap)
     {
-        if (!DoubleScaleCrmController::isPluginActive()) {
+        if (!DoubleScaleCrmHelper::isPluginActive()) {
             $response = [
                 'success' => false,
                 'message' => __('DoubleScale CRM is not installed or activated', 'bit-integrations')
