@@ -7,7 +7,7 @@ use BitApps\Integrations\Core\Util\Common;
 use BitApps\Integrations\Core\Util\Hooks;
 use BitApps\Integrations\Log\LogHandler;
 
-class RecordApiHelper
+class EasyAppointmentsService
 {
     private $_integrationID;
 
@@ -21,7 +21,7 @@ class RecordApiHelper
 
     public function execute($fieldValues, $fieldMap, $utilities)
     {
-        if (!EasyAppointmentsController::isPluginActive()) {
+        if (!EasyAppointmentsHelper::isPluginActive()) {
             $response = [
                 'success' => false,
                 'message' => __('Easy Appointments is not installed or activated', 'bit-integrations')
