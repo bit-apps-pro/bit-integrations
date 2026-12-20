@@ -14,13 +14,6 @@ class GoogleSheetHelper
 
     private const MAX_PAGES = 20;
 
-    /**
-     * Process ajax request for generate_token
-     *
-     * @param object $requestsParams
-     *
-     * @return JSON zoho crm api response and status
-     */
     public static function generateTokens($requestsParams)
     {
         if (empty($requestsParams->clientId)
@@ -236,15 +229,6 @@ class GoogleSheetHelper
         return $tokenDetails;
     }
 
-    /**
-     * Save updated access_token to avoid unnecessary token generation
-     *
-     * @param int        $integrationID ID of Google Sheet Integration
-     * @param Obeject    $tokenDetails  refreshed token info
-     * @param null|mixed $others
-     *
-     * @return null
-     */
     public static function saveRefreshedToken($integrationID, $tokenDetails, $others = null)
     {
         if (empty($integrationID)) {
@@ -286,14 +270,6 @@ class GoogleSheetHelper
         return $token;
     }
 
-    /**
-     * Helps to refresh zoho crm access_token
-     *
-     * @param array $apiData  Contains required data for refresh access token
-     * @param mixed $response
-     *
-     * @return JSON $tokenDetails API token details
-     */
     /**
      * Read the message out of a Google api error.
      *

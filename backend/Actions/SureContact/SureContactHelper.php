@@ -36,11 +36,6 @@ class SureContactHelper
         wp_send_json_success($tags, 200);
     }
 
-    /**
-     * Null when the response is good, otherwise the reason to surface in the log.
-     *
-     * @param mixed $response
-     */
     public static function failureReason($response): ?string
     {
         if (!$response->success()) {
@@ -72,12 +67,6 @@ class SureContactHelper
         return $apiClient;
     }
 
-    /**
-     * SureContact returns a validation envelope as `{ message, errors }`; the message is
-     * the only human-readable part.
-     *
-     * @param mixed $response
-     */
     private static function bodyMessage($response): ?string
     {
         $message = $response->getBodyValue('message');
@@ -85,14 +74,6 @@ class SureContactHelper
         return \is_string($message) && $message !== '' ? $message : null;
     }
 
-    /**
-     * Every SureContact collection returns its rows under `data`.
-     *
-     * @param mixed $queryParams
-     * @param mixed $path
-     *
-     * @return array<int, mixed>
-     */
     private static function fetchList($queryParams, $path)
     {
         $client = self::client($queryParams->connection_id ?? 0);
@@ -101,7 +82,6 @@ class SureContactHelper
             wp_send_json_error(__('Select a connection with an API Key first', 'bit-integrations'), 400);
         }
 
-        // A GET payload is sent as a body, not a query string, so the limit goes on the url.
         $response = $client->get($path . '?per_page=100');
         $failure = self::failureReason($response);
 

@@ -6,7 +6,6 @@ use BitApps\Integrations\Core\Util\Post;
 
 class TheEventsCalendarHelper
 {
-    // TEC changes event queries to hide past events and to return occurrence IDs; these flags turn that off.
     private const EVENT_QUERY_ARGS = ['tec_events_ignore' => true, 'tribe_suppress_query_filters' => true];
 
     private const LISTED_POST_STATUSES = ['publish', 'future', 'draft', 'pending', 'private'];

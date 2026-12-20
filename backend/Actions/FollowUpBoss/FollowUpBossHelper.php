@@ -128,11 +128,6 @@ class FollowUpBossHelper
         wp_send_json_success($options, 200);
     }
 
-    /**
-     * @param mixed $connectionId
-     *
-     * @return ApiClient|string
-     */
     public static function client($connectionId)
     {
         $connection = AuthorizationFactory::getConnectionHandler($connectionId);

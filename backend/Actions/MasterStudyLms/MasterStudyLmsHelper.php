@@ -69,7 +69,6 @@ class MasterStudyLmsHelper
             }
             wp_send_json_success($courseList, 200);
         }
-        // translators: %s: Plugin name
         // translators: %s: Placeholder value
         wp_send_json_error(wp_sprintf(__('%s must be activated!', 'bit-integrations'), 'MasterStudyLms'));
     }
@@ -81,7 +80,6 @@ class MasterStudyLmsHelper
             $allLesson = MasterStudyLmsHelper::getLessonByCourse($courseId);
             wp_send_json_success($allLesson, 200);
         }
-        // translators: %s: Plugin name
         // translators: %s: Placeholder value
         wp_send_json_error(wp_sprintf(__('%s must be activated!', 'bit-integrations'), 'MasterStudyLms'));
     }
@@ -93,7 +91,6 @@ class MasterStudyLmsHelper
             $allQuiz = MasterStudyLmsHelper::getQuizByCourse($courseId);
             wp_send_json_success($allQuiz, 200);
         }
-        // translators: %s: Plugin name
         // translators: %s: Placeholder value
         wp_send_json_error(wp_sprintf(__('%s must be activated!', 'bit-integrations'), 'MasterStudyLms'));
     }

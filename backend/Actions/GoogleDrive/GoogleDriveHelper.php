@@ -84,8 +84,6 @@ class GoogleDriveHelper
 
         if ($generatedOn > 0 && ($generatedOn + (55 * 60)) < time()) {
             $refreshToken = self::refreshToken($token->refresh_token, $clientId, $clientSecret);
-            // refreshToken() returns false on failure, and is_wp_error(false) is false while
-            // false->error reads as null — so a bool used to pass this guard.
             if (!\is_object($refreshToken) || is_wp_error($refreshToken) || !empty($refreshToken->error)) {
                 return false;
             }
@@ -96,9 +94,6 @@ class GoogleDriveHelper
                 $token->generates_on = $refreshToken->generates_on;
                 $token->generated_at = $refreshToken->generated_at;
 
-                // Google returns refresh_token ONLY on the initial authorization_code
-                // exchange, never on a refresh_token grant — overwriting it unconditionally
-                // wiped the stored one and the next refresh had nothing to send.
                 if (!empty($refreshToken->refresh_token)) {
                     $token->refresh_token = $refreshToken->refresh_token;
                 }

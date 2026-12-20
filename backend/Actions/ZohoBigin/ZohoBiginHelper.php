@@ -320,13 +320,6 @@ class ZohoBiginHelper
         wp_send_json_success($response, 200);
     }
 
-    /**
-     * Helps to refresh zoho bigin access_token
-     *
-     * @param array $apiData Contains required data for refresh access token
-     *
-     * @return JSON $tokenDetails API token details
-     */
     public static function _refreshAccessToken($apiData)
     {
         if (
@@ -359,15 +352,6 @@ class ZohoBiginHelper
         return $tokenDetails;
     }
 
-    /**
-     * Save updated access_token to avoid unnecessary token generation
-     *
-     * @param int        $integrationID ID of Zoho bigin Integration
-     * @param Obeject    $tokenDetails  refreshed token info
-     * @param null|mixed $others
-     *
-     * @return null
-     */
     public static function saveRefreshedToken($integrationID, $tokenDetails, $others = null)
     {
         if (empty($integrationID)) {

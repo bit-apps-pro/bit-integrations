@@ -4,12 +4,6 @@ namespace BitApps\Integrations\Actions\MailPoet;
 
 class MailPoetHelper
 {
-    /**
-     * Validate if Mail Poet plugin exists or not. If not exits then terminate
-     * request and send an error response.
-     *
-     * @return void
-     */
     public static function isExists()
     {
         if (!MailPoetService::isMailPoetLoaded()) {

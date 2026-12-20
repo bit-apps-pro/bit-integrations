@@ -48,7 +48,6 @@ class MemberpressHelper
             }
             wp_send_json_success($allMembership, 200);
         }
-        // translators: %s: Plugin name
         // translators: %s: Placeholder value
         wp_send_json_error(wp_sprintf(__('%s must be activated!', 'bit-integrations'), 'Memberpress'));
     }
@@ -56,7 +55,6 @@ class MemberpressHelper
     public static function allPaymentGateway()
     {
         if (!self::pluginActive()) {
-            // translators: %s: Plugin name
             // translators: %s: Placeholder value
             wp_send_json_error(wp_sprintf(__('%s must be activated!', 'bit-integrations'), 'Memberpress'));
         }

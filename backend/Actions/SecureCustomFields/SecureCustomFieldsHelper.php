@@ -18,8 +18,6 @@ class SecureCustomFieldsHelper
             return true;
         }
 
-        // Fallback: ACF_BASENAME can be claimed by ACF/ACF Pro when loaded first, and a
-        // non-standard install dir would miss the constant check, so verify by plugin file.
         if (!\function_exists('is_plugin_active')) {
             require_once ABSPATH . 'wp-admin/includes/plugin.php';
         }

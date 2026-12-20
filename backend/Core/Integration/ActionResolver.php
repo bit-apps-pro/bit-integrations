@@ -19,11 +19,6 @@ final class ActionResolver
         ['BitApps\\IntegrationsPro\\Actions\\', 'Controller'],
     ];
 
-    /**
-     * @param mixed $name Action folder name
-     *
-     * @return false|string
-     */
     public static function resolve($name)
     {
         if (!\is_string($name) || !preg_match('/^[A-Za-z0-9_]+$/', $name)) {

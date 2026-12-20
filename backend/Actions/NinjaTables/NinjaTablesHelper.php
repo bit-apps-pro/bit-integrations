@@ -93,13 +93,6 @@ class NinjaTablesHelper
         return $tables ?? [];
     }
 
-    /**
-     * Format tables data for response
-     *
-     * @param array $tables Raw table data
-     *
-     * @return array
-     */
     private function formatTables(array $tables)
     {
         return array_map([$this, 'formatTableItem'], $tables);
@@ -154,13 +147,6 @@ class NinjaTablesHelper
         return $rows;
     }
 
-    /**
-     * Format rows data for response
-     *
-     * @param array $rows Raw rows data
-     *
-     * @return array
-     */
     private function formatRows(array $rows)
     {
         return array_map([$this, 'formatRowItem'], $rows);
@@ -179,13 +165,6 @@ class NinjaTablesHelper
         return get_users(['fields' => ['ID', 'display_name', 'user_email']]) ?? [];
     }
 
-    /**
-     * Format users data for response
-     *
-     * @param array $users Raw users data
-     *
-     * @return array
-     */
     private function formatUsers(array $users)
     {
         return array_map([$this, 'formatUserItem'], $users);
@@ -221,13 +200,6 @@ class NinjaTablesHelper
         return $columns;
     }
 
-    /**
-     * Format columns data for response
-     *
-     * @param array $columns Raw columns data
-     *
-     * @return array
-     */
     private function formatColumns(array $columns)
     {
         return array_map([$this, 'formatColumnItem'], $columns);

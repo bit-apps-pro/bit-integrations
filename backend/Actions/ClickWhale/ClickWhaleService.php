@@ -30,8 +30,6 @@ class ClickWhaleService
 
         $fieldData = static::generateReqDataFromFieldMap($fieldMap, $fieldValues);
 
-        // No fallback action: every action writes, so a flow that lost its mainAction
-        // should fail through the default branch rather than pick one.
         $mainAction = $this->_integrationDetails->mainAction ?? '';
 
         $defaultResponse = [
@@ -42,8 +40,6 @@ class ClickWhaleService
 
         switch ($mainAction) {
             case 'create_link':
-                // Also passes the config: the link owner is a per-flow dropdown choice
-                // (selectedAuthor), not a field-map row.
                 $response = Hooks::apply(Config::withPrefix('clickwhale_create_link'), $defaultResponse, $fieldData, $utilities, $this->_integrationDetails);
                 $type = 'link';
                 $actionType = 'create_link';

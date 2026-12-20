@@ -254,7 +254,6 @@ class LearnDashService
         return learndash_process_mark_complete($user_id, $course_id);
     }
 
-    // action 6 and 1st part
     public static function courseLessonComplete(
         $courseIds,
         $lessonId,

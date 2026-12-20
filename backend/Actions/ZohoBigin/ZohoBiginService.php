@@ -139,7 +139,6 @@ class ZohoBiginService
             $response = Hooks::apply('btcbi_zbigin_add_tags_to_records', $response, $module, $actions->selectedTags, $this->_apiDomain, $this->_defaultHeader);
 
             if ($response === $recordID) {
-                // translators: %s: Plugin name
                 // translators: %s: Placeholder value
                 LogHandler::save($this->_integID, ['type' => 'tags', 'type_name' => $module], 'error', wp_sprintf(__('%s plugin is not installed or activate', 'bit-integrations'), 'Bit Integrations Pro'));
             } elseif (\is_object($response) && isset($response->status) && $response->status === 'error') {

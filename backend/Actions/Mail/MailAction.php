@@ -11,14 +11,6 @@ use BitApps\Integrations\Log\LogHandler;
 
 final class MailAction
 {
-    /**
-     * Helps to execute integration flow for Mail action
-     *
-     * @param object $integrationData Details of flow
-     * @param array  $fieldValues     Data to use in send mail
-     *
-     * @return null
-     */
     public function execute($integrationData, $fieldValues)
     {
         $flow = $integrationData->flow_details;
@@ -106,7 +98,6 @@ final class MailAction
                 $email = Common::replaceFieldWithValue($email, $fieldValues);
             }
 
-            // A single mapped field may resolve to a comma-separated list.
             foreach (explode(',', (string) $email) as $candidate) {
                 $candidate = sanitize_email(trim($candidate));
 
@@ -124,8 +115,6 @@ final class MailAction
         $headers = [];
 
         foreach ($this->validateAddresses($address, $fields) as $validAddress) {
-            // The local part becomes the header display name, so it must be sanitized too —
-            // it is submitter-controlled and lands in a raw header string.
             $displayName = sanitize_text_field(explode('@', $validAddress)[0]);
             $headers[] = "{$type}: {$displayName}<{$validAddress}>";
         }

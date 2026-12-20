@@ -78,7 +78,6 @@ class ZoomService
             $triggerValue = $value->formField;
             $actionValue = $value->zoomField;
 
-            // WP 5.1 compat: strpos() === 0 in place of str_starts_with() (WP 5.9)
             if (strpos($actionValue, 'custom_questions_') === 0 && $triggerValue === 'custom') {
                 $dataFinal['custom_questions'][] = self::setCustomFieldMap(str_replace('custom_questions_', '', $value->zoomField), Common::replaceFieldWithValue($value->customValue, $data));
             } elseif (strpos($actionValue, 'custom_questions_') === 0) {
@@ -135,7 +134,6 @@ class ZoomService
             return new WP_Error(Config::withPrefix('zoom_user_not_found'), wp_sprintf(__('No Zoom user found with email %s', 'bit-integrations'), $email));
         }
 
-        // Pending (invited) users come back with an empty id; Zoom accepts the email as userId instead.
         $userId = empty($user->id) ? $user->email : $user->id;
         $response = HttpHelper::request('https://api.zoom.us/v2/users/' . rawurlencode($userId), 'DELETE', null, self::authHeader($tokenDetails));
 

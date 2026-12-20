@@ -41,8 +41,6 @@ class WpSimpleBookingCalendarHelper
         $calendarNames = [];
         $legendItems = [];
 
-        // The plugin's list helper builds broken SQL without a calendar id, so
-        // the "all" listing walks calendars one by one.
         $calendarIds = $calendarId > 0
             ? [$calendarId]
             : array_map(static fn ($calendar) => (int) $calendar->get('id'), (array) wpsbc_get_calendars());

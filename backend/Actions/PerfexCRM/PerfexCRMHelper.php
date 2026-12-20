@@ -144,7 +144,6 @@ class PerfexCRMHelper
         do {
             $response = HttpHelper::get(add_query_arg(['page' => $page, 'per_page' => 100], $apiEndpoint), null, $headers);
 
-            // Some PerfexCRM API versions and endpoints return a plain array instead of a paginated {data, meta} object
             if (!isset($response->data, $response->meta) || !\is_array($response->data)) {
                 return $response;
             }

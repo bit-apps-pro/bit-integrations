@@ -431,22 +431,10 @@ class BitCrmService
         return $dataFinal;
     }
 
-    /**
-     * Merge the selects and pickers the layout renders, plus the Utilities
-     * (conf.utilities.*), into the field-map data, keyed by the CRM field the
-     * action handler reads. Only non-empty values overwrite, so an unset select
-     * never clobbers a mapping.
-     *
-     * @param array  $fieldData
-     * @param string $mainAction
-     *
-     * @return array
-     */
     private function mergeConfiguredValues($fieldData, $mainAction)
     {
         $conf = $this->_integrationDetails;
 
-        // conf select/dropdown key => CRM field key
         $map = [
             'selectedCurrency'  => 'currency',
             'selectedStage'     => 'stage',
@@ -464,9 +452,6 @@ class BitCrmService
             'capabilities'      => 'capabilities',
         ];
 
-        // Both of these write `status`, so only the key the chosen action renders
-        // may do it — a leftover `activityStatus` would otherwise win over
-        // `invoiceStatus` on a later save, because it is merged first.
         $exclusive = [
             'activityStatus' => ['update_task_status', 'update_meeting_status', 'update_call_status'],
             'invoiceStatus'  => ['update_invoice', 'update_invoice_status'],
@@ -482,7 +467,6 @@ class BitCrmService
             }
         }
 
-        // Fields built from Bit CRM's own definition already carry its field key.
         if (isset($conf->fieldValues)) {
             foreach ((array) $conf->fieldValues as $crmKey => $value) {
                 if ($value === '' || $value === null || $value === []) {

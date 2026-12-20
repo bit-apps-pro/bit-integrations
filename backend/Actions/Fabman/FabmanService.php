@@ -229,7 +229,6 @@ class FabmanService
             return new WP_Error('MISSING_SPACE_ID', __('Please select a space to update.', 'bit-integrations'));
         }
 
-        // lockVersion is required for update operations
         if (empty($this->lockVersion) || !is_numeric($this->lockVersion)) {
             return new WP_Error('MISSING_LOCK_VERSION', __('Lock version is required for updating space.', 'bit-integrations'));
         }

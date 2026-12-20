@@ -4,12 +4,6 @@ namespace BitApps\Integrations\Actions\MailerPress;
 
 class MailerPressHelper
 {
-    /**
-     * Validate if MailerPress plugin exists or not. If not exists then terminate
-     * request and send an error response.
-     *
-     * @return void
-     */
     public static function isExists()
     {
         if (!class_exists('\MailerPress\Core\Kernel')) {

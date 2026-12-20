@@ -180,13 +180,6 @@ class WebbaBookingHelper
         wp_send_json_success(['coupons' => $coupons], 200);
     }
 
-    /**
-     * Resolve a Webba table name by suffix and confirm it exists.
-     *
-     * @param string $suffix table suffix, e.g. 'wbk_appointments'
-     *
-     * @return null|string full table name when the table exists, null otherwise
-     */
     private static function resolveTable($suffix)
     {
         $cacheKey = Config::withPrefix('webba_table_' . $suffix);

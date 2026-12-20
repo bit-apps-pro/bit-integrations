@@ -20,11 +20,6 @@ final class ZohoCRMTagService
         $this->_module = $module;
     }
 
-    /**
-     * Helps to get Tags List of zcrm module
-     *
-     * @return array|object|WP_Error $tags Tags List
-     */
     public function getTagList()
     {
         $getTagsEndpoint = "{$this->_apiDomain}/settings/tags";

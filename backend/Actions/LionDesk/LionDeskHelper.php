@@ -123,13 +123,6 @@ class LionDeskHelper
         );
     }
 
-    /**
-     * Helps to refresh LionDesk access_token
-     *
-     * @param object $apiData Contains required data for refresh access token
-     *
-     * @return object|false $tokenDetails API token details
-     */
     public static function _refreshAccessToken($apiData)
     {
         if (empty($apiData->clientId)

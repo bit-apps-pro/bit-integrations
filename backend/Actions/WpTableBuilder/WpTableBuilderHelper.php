@@ -8,10 +8,6 @@ use DOMXPath;
 
 class WpTableBuilderHelper
 {
-    /**
-     * Tables are a custom post type, and the table body lives in a single post meta.
-     * Mirrors WP Table Builder's Cpt::POST_TYPE.
-     */
     public const POST_TYPE = 'wptb-tables';
 
     public const CONTENT_META_KEY = '_wptb_content_';
@@ -65,12 +61,6 @@ class WpTableBuilderHelper
         wp_send_json_success($response);
     }
 
-    /**
-     * Read a table's column labels from its header row so the field map can be built
-     * with real names instead of positional placeholders.
-     *
-     * @param mixed $requestParams
-     */
     public static function refreshColumns($requestParams)
     {
         self::isExists();
@@ -115,8 +105,6 @@ class WpTableBuilderHelper
 
         $dom = new DOMDocument();
         $previous = libxml_use_internal_errors(true);
-        // The stored markup is a fragment, and it is authored content that routinely
-        // trips libxml — parse errors here are expected and must not surface.
         $dom->loadHTML(
             '<?xml encoding="utf-8" ?>' . $content,
             LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD

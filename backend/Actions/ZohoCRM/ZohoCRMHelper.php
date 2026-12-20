@@ -401,13 +401,6 @@ final class ZohoCRMHelper
         wp_send_json_success($response, 200);
     }
 
-    /**
-     * Helps to refresh zoho crm access_token
-     *
-     * @param object $apiData Contains required data for refresh access token
-     *
-     * @return JSON $tokenDetails API token details
-     */
     public static function _refreshAccessToken($apiData)
     {
         if (
@@ -439,15 +432,6 @@ final class ZohoCRMHelper
         return $tokenDetails;
     }
 
-    /**
-     * Save updated access_token to avoid unnecessary token generation
-     *
-     * @param int        $integrationID ID of Zoho crm Integration
-     * @param object     $tokenDetails  refreshed token info
-     * @param null|mixed $others
-     *
-     * @return null
-     */
     public static function _saveRefreshedToken($integrationID, $tokenDetails, $others = null)
     {
         if (empty($integrationID)) {

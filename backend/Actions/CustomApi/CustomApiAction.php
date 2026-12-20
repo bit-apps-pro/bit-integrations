@@ -83,16 +83,6 @@ class CustomApiAction
         return $response;
     }
 
-    /**
-     * Rebuilds the api endpoint, resolving smart tags in the query string and in
-     * the url path (dynamic route parameters).
-     *
-     * @param string       $url
-     * @param array        $fieldValues Trigger data
-     * @param array|object $pathParams  Placeholder => value map, e.g. [{key: 'id', value: '${post_id}'}]
-     *
-     * @return string|WP_Error
-     */
     private static function urlParserWrapper($url, $fieldValues = [], $pathParams = [])
     {
         if (empty($url)) {
@@ -109,7 +99,6 @@ class CustomApiAction
         $Query = isset($parsedURL['query']) ? $parsedURL['query'] : null;
         $Pass = ($Pass || $Usr) ? "{$Pass}@" : null;
 
-        // resolved after parsing, so a dynamic value can never rewrite scheme/host/port
         $Path = self::resolvePathParams($Path, $pathParams, $fieldValues);
         if (is_wp_error($Path)) {
             return $Path;

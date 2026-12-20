@@ -65,13 +65,6 @@ class NextCrmHelper
         wp_send_json_success($response, 200);
     }
 
-    /**
-     * NextCRM returns its dropdown sources as `[value => label]` maps.
-     *
-     * @param array $map
-     *
-     * @return array
-     */
     private static function toOptions($map)
     {
         $options = [];

@@ -48,7 +48,6 @@ class MailMintHelper
             }
             wp_send_json_success($allFields, 200);
         }
-        // translators: %s: Plugin name
         // translators: %s: Placeholder value
         wp_send_json_error(wp_sprintf(__('%s must be activated!', 'bit-integrations'), 'Mail Mint'));
     }

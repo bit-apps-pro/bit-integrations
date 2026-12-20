@@ -41,7 +41,6 @@ class ZohoCampaignsService
                 }
             }
             if (empty($fieldData[$fieldPair->zohoFormField]) && \in_array($fieldPair->zohoFormField, $required)) {
-                // translators: %s: Field name
                 // translators: %s: Placeholder value
                 $error = new WP_Error('REQ_FIELD_EMPTY', wp_sprintf(__('%s is required for zoho campaigns', 'bit-integrations'), $fieldPair->zohoFormField));
 

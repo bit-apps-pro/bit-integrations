@@ -56,8 +56,6 @@ class BrilliantDirectoriesHelper
     public static function failureReason($response): ?string
     {
         if (!$response->success()) {
-            // ApiClient leaves the error null on a non-2xx, so the reason BD sent in the
-            // body is the only one there is.
             return $response->getError()
                 ?: self::bodyMessage($response)
                 ?: __('Could not reach Brilliant Directories', 'bit-integrations');

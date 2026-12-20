@@ -21,10 +21,6 @@ class ElementsKitHelper
         }
     }
 
-    /**
-     * Dynamic content items, used to pick an optional parent for a new/updated item.
-     * A read-only fetch — it stays in Free and fires no Pro hook.
-     */
     public function refreshDynamicContents()
     {
         self::isExists();

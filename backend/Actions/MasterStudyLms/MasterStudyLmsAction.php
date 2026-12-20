@@ -15,7 +15,6 @@ class MasterStudyLmsAction
             empty($integId)
             || empty($mainAction)
         ) {
-            // translators: %s: Integration name
             // translators: %s: Placeholder value
             return new WP_Error('REQ_FIELD_EMPTY', wp_sprintf(__('Some important info are missing those are required for %s', 'bit-integrations'), 'MasterStudyLms'));
         }

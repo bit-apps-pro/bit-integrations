@@ -58,17 +58,6 @@ class WebHooksAction
         return $response;
     }
 
-    /**
-     * Rebuilds the webhook url, resolving smart tags in the query string and in
-     * the url path (dynamic route parameters).
-     *
-     * @param string       $url
-     * @param array        $fieldValues Trigger data
-     * @param array|object $pathParams  Placeholder => value map, e.g. [{key: 'id', value: '${post_id}'}]
-     * @param bool         $isTest      Test Webhook run, no trigger data available
-     *
-     * @return string|WP_Error
-     */
     private static function urlParserWrapper($url, $fieldValues = [], $pathParams = [], $isTest = false)
     {
         if (empty($url)) {
@@ -85,7 +74,6 @@ class WebHooksAction
         $Query = isset($parsedURL['query']) ? $parsedURL['query'] : null;
         $Pass = ($Pass || $Usr) ? "{$Pass}@" : null;
 
-        // resolved after parsing, so a dynamic value can never rewrite scheme/host/port
         $Path = self::resolvePathParams($Path, $pathParams, $fieldValues, $isTest);
         if (is_wp_error($Path)) {
             return $Path;
