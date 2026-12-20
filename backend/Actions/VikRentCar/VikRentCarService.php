@@ -7,7 +7,7 @@ use BitApps\Integrations\Core\Util\Common;
 use BitApps\Integrations\Core\Util\Hooks;
 use BitApps\Integrations\Log\LogHandler;
 
-class RecordApiHelper
+class VikRentCarService
 {
     private $_integrationID;
 
@@ -23,7 +23,7 @@ class RecordApiHelper
     {
         $mainAction = $this->_integrationDetails->mainAction ?? '';
 
-        if (!VikRentCarController::isPluginActive()) {
+        if (!VikRentCarHelper::isPluginActive()) {
             $response = [
                 'success' => false,
                 'message' => __('VikRentCar is not active. Install and activate VikRentCar.', 'bit-integrations')
