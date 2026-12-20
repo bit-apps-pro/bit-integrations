@@ -7,7 +7,7 @@ use BitApps\Integrations\Core\Util\Common;
 use BitApps\Integrations\Core\Util\Hooks;
 use BitApps\Integrations\Log\LogHandler;
 
-class RecordApiHelper
+class BookitService
 {
     private $_integrationID;
 
@@ -23,7 +23,7 @@ class RecordApiHelper
     {
         $mainAction = $this->_integrationDetails->mainAction ?? '';
 
-        if (!BookitController::isPluginActive()) {
+        if (!BookitHelper::isPluginActive()) {
             $response = [
                 'success' => false,
                 'message' => __('Bookit is not active. Install and activate Bookit.', 'bit-integrations')

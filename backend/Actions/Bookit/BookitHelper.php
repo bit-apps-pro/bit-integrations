@@ -9,9 +9,8 @@ use Bookit\Classes\Database\Customers;
 use Bookit\Classes\Database\Payments;
 use Bookit\Classes\Database\Services;
 use Bookit\Classes\Database\Staff;
-use WP_Error;
 
-class BookitController
+class BookitHelper
 {
     public static function isExists()
     {
@@ -117,22 +116,6 @@ class BookitController
         self::isExists();
 
         wp_send_json_success(['staffWpUsers' => self::getUserOptions(['role__not_in' => ['administrator']])], 200);
-    }
-
-    public function execute($integrationData, $fieldValues)
-    {
-        $integrationDetails = $integrationData->flow_details;
-        $integId = $integrationData->id;
-        $fieldMap = $integrationDetails->field_map ?? [];
-        $utilities = isset($integrationDetails->utilities) ? $integrationDetails->utilities : [];
-
-        if (empty($fieldMap)) {
-            return new WP_Error('field_map_empty', __('Field map is empty', 'bit-integrations'));
-        }
-
-        $recordApiHelper = new RecordApiHelper($integrationDetails, $integId);
-
-        return $recordApiHelper->execute($fieldValues, $fieldMap, $utilities);
     }
 
     public static function isPluginActive()
