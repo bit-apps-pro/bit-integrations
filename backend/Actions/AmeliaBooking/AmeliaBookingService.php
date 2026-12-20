@@ -7,7 +7,7 @@ use BitApps\Integrations\Core\Util\Common;
 use BitApps\Integrations\Core\Util\Hooks;
 use BitApps\Integrations\Log\LogHandler;
 
-class RecordApiHelper
+class AmeliaBookingService
 {
     private $_integrationID;
 
@@ -33,7 +33,7 @@ class RecordApiHelper
 
         $type = 'amelia_booking';
 
-        switch (AmeliaBookingController::isPluginActive() ? $mainAction : 'amelia_inactive') {
+        switch (AmeliaBookingHelper::isPluginActive() ? $mainAction : 'amelia_inactive') {
             case 'amelia_inactive':
                 $response = [
                     'success' => false,

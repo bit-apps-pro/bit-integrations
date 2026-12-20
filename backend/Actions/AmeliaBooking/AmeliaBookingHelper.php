@@ -2,9 +2,7 @@
 
 namespace BitApps\Integrations\Actions\AmeliaBooking;
 
-use WP_Error;
-
-class AmeliaBookingController
+class AmeliaBookingHelper
 {
     public static function isPluginActive()
     {
@@ -76,21 +74,6 @@ class AmeliaBookingController
         $rows = $wpdb->get_results("SELECT id, name FROM {$wpdb->prefix}amelia_events ORDER BY id DESC");
 
         wp_send_json_success(['events' => self::toOptions($rows)], 200);
-    }
-
-    public function execute($integrationData, $fieldValues)
-    {
-        $integrationDetails = $integrationData->flow_details;
-        $integId = $integrationData->id;
-        $fieldMap = $integrationDetails->field_map ?? [];
-
-        if (empty($fieldMap)) {
-            return new WP_Error('field_map_empty', __('Field map is empty', 'bit-integrations'));
-        }
-
-        $recordApiHelper = new RecordApiHelper($integrationDetails, $integId);
-
-        return $recordApiHelper->execute($fieldValues, $fieldMap);
     }
 
     private static function toOptions($rows)
