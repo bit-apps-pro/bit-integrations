@@ -2,10 +2,9 @@
 
 namespace BitApps\Integrations\Actions\TablePress;
 
-use TablePress;
 use WP_Error;
 
-class TablePressController
+class TablePressAction
 {
     public function execute($integrationData, $fieldValues)
     {
@@ -17,13 +16,8 @@ class TablePressController
             return new WP_Error('field_map_empty', __('Field map is empty', 'bit-integrations'));
         }
 
-        $recordApiHelper = new RecordApiHelper($integrationDetails, $integId);
+        $recordApiHelper = new TablePressService($integrationDetails, $integId);
 
         return $recordApiHelper->execute($fieldValues, $fieldMap);
-    }
-
-    public static function isPluginActive()
-    {
-        return class_exists('TablePress') && isset(TablePress::$model_table);
     }
 }

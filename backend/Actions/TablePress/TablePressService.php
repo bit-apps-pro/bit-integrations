@@ -7,7 +7,7 @@ use BitApps\Integrations\Core\Util\Common;
 use BitApps\Integrations\Core\Util\Hooks;
 use BitApps\Integrations\Log\LogHandler;
 
-class RecordApiHelper
+class TablePressService
 {
     private $_integrationID;
 
@@ -21,7 +21,7 @@ class RecordApiHelper
 
     public function execute($fieldValues, $fieldMap)
     {
-        if (!TablePressController::isPluginActive()) {
+        if (!TablePressHelper::isPluginActive()) {
             $response = [
                 'success' => false,
                 'message' => __('TablePress is not installed or activated', 'bit-integrations')
