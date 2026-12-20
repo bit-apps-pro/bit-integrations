@@ -732,194 +732,663 @@ export const selectKeys = [
   ...new Set(Object.values(selectsByAction).flatMap(selects => selects.map(({ key }) => key)))
 ]
 
+const noteList = (...items) => `<ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>`
+
+const fieldTip = (label, tip) => `<b>${label}</b>: ${tip}`
+
 export const notesByAction = {
-  create_person: __(
-    '<ul><li><b>Email</b>: Separate more than one email with commas. The first email is the primary email.</li><li><b>Phone</b>: Separate more than one phone number with commas. The first number is the primary number.</li><li><b>Source</b>: Enter the name of the lead source. You can set it only when you create the person.</li><li><b>Price</b>: Enter the property price as a whole number.</li><li><b>Tags</b>: Separate more than one tag with commas.</li><li><b>Assigned User</b> and <b>Assigned Pond</b>: Select only one of them. A pond assigns the person to its own agent.</li><li><b>Assigned Lender</b>: Only users with the Lender role show here.</li><li><b>Created At</b>: Enter a date and time to add a historical lead, for example 2026-01-15T10:00:00Z.</li></ul>',
-    'bit-integrations'
+  create_person: noteList(
+    fieldTip(
+      __('Email', 'bit-integrations'),
+      __(
+        'Separate more than one email with commas. The first email is the primary email.',
+        'bit-integrations'
+      )
+    ),
+    fieldTip(
+      __('Phone', 'bit-integrations'),
+      __(
+        'Separate more than one phone number with commas. The first number is the primary number.',
+        'bit-integrations'
+      )
+    ),
+    fieldTip(
+      __('Source', 'bit-integrations'),
+      __(
+        'Enter the name of the lead source. You can set it only when you create the person.',
+        'bit-integrations'
+      )
+    ),
+    fieldTip(
+      __('Price', 'bit-integrations'),
+      __('Enter the property price as a whole number.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Tags', 'bit-integrations'),
+      __('Separate more than one tag with commas.', 'bit-integrations')
+    ),
+    __(
+      '<b>Assigned User</b> and <b>Assigned Pond</b>: Select only one of them. A pond assigns the person to its own agent.',
+      'bit-integrations'
+    ),
+    fieldTip(
+      __('Assigned Lender', 'bit-integrations'),
+      __('Only users with the Lender role show here.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Created At', 'bit-integrations'),
+      __(
+        'Enter a date and time to add a historical lead, for example 2026-01-15T10:00:00Z.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_person: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li>Emails, phone numbers and addresses that you enter replace the current values.</li><li><b>Email</b>: Separate more than one email with commas. The first email is the primary email.</li><li><b>Phone</b>: Separate more than one phone number with commas. The first number is the primary number.</li><li><b>Price</b>: Enter the property price as a whole number.</li><li><b>Tags</b>: Separate more than one tag with commas.</li><li><b>Assigned User</b> and <b>Assigned Pond</b>: Select only one of them. A pond assigns the person to its own agent.</li><li><b>Assigned Lender</b>: Only users with the Lender role show here.</li></ul>',
-    'bit-integrations'
+  update_person: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    __(
+      'Emails, phone numbers and addresses that you enter replace the current values.',
+      'bit-integrations'
+    ),
+    fieldTip(
+      __('Email', 'bit-integrations'),
+      __(
+        'Separate more than one email with commas. The first email is the primary email.',
+        'bit-integrations'
+      )
+    ),
+    fieldTip(
+      __('Phone', 'bit-integrations'),
+      __(
+        'Separate more than one phone number with commas. The first number is the primary number.',
+        'bit-integrations'
+      )
+    ),
+    fieldTip(
+      __('Price', 'bit-integrations'),
+      __('Enter the property price as a whole number.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Tags', 'bit-integrations'),
+      __('Separate more than one tag with commas.', 'bit-integrations')
+    ),
+    __(
+      '<b>Assigned User</b> and <b>Assigned Pond</b>: Select only one of them. A pond assigns the person to its own agent.',
+      'bit-integrations'
+    ),
+    fieldTip(
+      __('Assigned Lender', 'bit-integrations'),
+      __('Only users with the Lender role show here.', 'bit-integrations')
+    )
   ),
-  create_event: __(
-    '<ul><li><b>Source</b>: Enter the name of the lead source, for example your website name.</li><li><b>System</b>: Enter the name of the system that sends the lead.</li><li><b>Message</b>: Enter the message from the person about this inquiry.</li><li><b>Occurred At</b>: Enter a date older than one day to add a historical event. Historical events do not start action plans.</li><li><b>Person Email</b>: Follow Up Boss uses the email or phone to find a person that already exists.</li><li><b>Person Tags</b>: Separate more than one tag with commas.</li><li><b>Property Type</b>: Enter the property type, for example Single-Family Home.</li><li><b>Property Area</b>: Enter the area in square feet.</li><li><b>Property Lot Size</b>: Enter the lot size in acres.</li><li><b>Page Title</b>: Use this field with the Viewed Page event type.</li><li><b>Page URL</b>: Use this field with the Viewed Page event type.</li><li><b>Page Referrer</b>: Use this field with the Viewed Page event type.</li><li><b>Page Duration</b>: Enter the time on the page in seconds.</li></ul>',
-    'bit-integrations'
+  create_event: noteList(
+    fieldTip(
+      __('Source', 'bit-integrations'),
+      __('Enter the name of the lead source, for example your website name.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('System', 'bit-integrations'),
+      __('Enter the name of the system that sends the lead.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Message', 'bit-integrations'),
+      __('Enter the message from the person about this inquiry.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Occurred At', 'bit-integrations'),
+      __(
+        'Enter a date older than one day to add a historical event. Historical events do not start action plans.',
+        'bit-integrations'
+      )
+    ),
+    fieldTip(
+      __('Person Email', 'bit-integrations'),
+      __(
+        'Follow Up Boss uses the email or phone to find a person that already exists.',
+        'bit-integrations'
+      )
+    ),
+    fieldTip(
+      __('Person Tags', 'bit-integrations'),
+      __('Separate more than one tag with commas.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Property Type', 'bit-integrations'),
+      __('Enter the property type, for example Single-Family Home.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Property Area', 'bit-integrations'),
+      __('Enter the area in square feet.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Property Lot Size', 'bit-integrations'),
+      __('Enter the lot size in acres.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Page Title', 'bit-integrations'),
+      __('Use this field with the Viewed Page event type.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Page URL', 'bit-integrations'),
+      __('Use this field with the Viewed Page event type.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Page Referrer', 'bit-integrations'),
+      __('Use this field with the Viewed Page event type.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Page Duration', 'bit-integrations'),
+      __('Enter the time on the page in seconds.', 'bit-integrations')
+    )
   ),
-  create_relationship: __(
-    '<ul><li><b>Relationship Type</b>: Enter the relationship type, for example Spouse or Partner.</li><li><b>Email</b>: Separate more than one email with commas. The first email is the primary email.</li><li><b>Phone</b>: Separate more than one phone number with commas. The first number is the primary number.</li></ul>',
-    'bit-integrations'
+  create_relationship: noteList(
+    fieldTip(
+      __('Relationship Type', 'bit-integrations'),
+      __('Enter the relationship type, for example Spouse or Partner.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Email', 'bit-integrations'),
+      __(
+        'Separate more than one email with commas. The first email is the primary email.',
+        'bit-integrations'
+      )
+    ),
+    fieldTip(
+      __('Phone', 'bit-integrations'),
+      __(
+        'Separate more than one phone number with commas. The first number is the primary number.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_relationship: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li>Emails, phone numbers and addresses that you enter replace the current values.</li><li><b>Relationship Type</b>: Enter the relationship type, for example Spouse or Partner.</li><li><b>Email</b>: Separate more than one email with commas. The first email is the primary email.</li><li><b>Phone</b>: Separate more than one phone number with commas. The first number is the primary number.</li></ul>',
-    'bit-integrations'
+  update_relationship: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    __(
+      'Emails, phone numbers and addresses that you enter replace the current values.',
+      'bit-integrations'
+    ),
+    fieldTip(
+      __('Relationship Type', 'bit-integrations'),
+      __('Enter the relationship type, for example Spouse or Partner.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Email', 'bit-integrations'),
+      __(
+        'Separate more than one email with commas. The first email is the primary email.',
+        'bit-integrations'
+      )
+    ),
+    fieldTip(
+      __('Phone', 'bit-integrations'),
+      __(
+        'Separate more than one phone number with commas. The first number is the primary number.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_note: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li></ul>',
-    'bit-integrations'
+  update_note: noteList(__('Fields that you leave empty keep their current value.', 'bit-integrations')),
+  log_call: noteList(
+    fieldTip(
+      __('Phone', 'bit-integrations'),
+      __('Enter the phone number of the person.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Duration', 'bit-integrations'),
+      __('Enter the length of the call in seconds.', 'bit-integrations')
+    )
   ),
-  log_call: __(
-    '<ul><li><b>Phone</b>: Enter the phone number of the person.</li><li><b>Duration</b>: Enter the length of the call in seconds.</li></ul>',
-    'bit-integrations'
+  update_call: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    __('You can only update calls that this connection created.', 'bit-integrations'),
+    fieldTip(
+      __('Phone', 'bit-integrations'),
+      __('Enter the phone number of the person.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Duration', 'bit-integrations'),
+      __('Enter the length of the call in seconds.', 'bit-integrations')
+    )
   ),
-  update_call: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li>You can only update calls that this connection created.</li><li><b>Phone</b>: Enter the phone number of the person.</li><li><b>Duration</b>: Enter the length of the call in seconds.</li></ul>',
-    'bit-integrations'
+  delete_user: noteList(
+    __(
+      'Use the API key of the account owner or an admin. Follow Up Boss refuses this action for other users.',
+      'bit-integrations'
+    )
   ),
-  delete_user: __(
-    '<ul><li>Use the API key of the account owner or an admin. Follow Up Boss refuses this action for other users.</li></ul>',
-    'bit-integrations'
+  update_action_plan_status: noteList(
+    fieldTip(
+      __('Applied Action Plan ID', 'bit-integrations'),
+      __(
+        'Map the ID that Apply Action Plan returns. It is not the ID of the action plan.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_action_plan_status: __(
-    '<ul><li><b>Applied Action Plan ID</b>: Map the ID that Apply Action Plan returns. It is not the ID of the action plan.</li></ul>',
-    'bit-integrations'
+  create_email_template: noteList(
+    fieldTip(
+      __('Body', 'bit-integrations'),
+      __(
+        'Enter the HTML body. You can use merge fields, for example %contact_name%.',
+        'bit-integrations'
+      )
+    )
   ),
-  create_email_template: __(
-    '<ul><li><b>Body</b>: Enter the HTML body. You can use merge fields, for example %contact_name%.</li></ul>',
-    'bit-integrations'
+  update_email_template: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    fieldTip(
+      __('Body', 'bit-integrations'),
+      __(
+        'Enter the HTML body. You can use merge fields, for example %contact_name%.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_email_template: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li><b>Body</b>: Enter the HTML body. You can use merge fields, for example %contact_name%.</li></ul>',
-    'bit-integrations'
+  create_text_message_template: noteList(
+    fieldTip(
+      __('Message', 'bit-integrations'),
+      __('You can use merge fields, for example %contact_first_name%.', 'bit-integrations')
+    )
   ),
-  create_text_message_template: __(
-    '<ul><li><b>Message</b>: You can use merge fields, for example %contact_first_name%.</li></ul>',
-    'bit-integrations'
+  update_text_message_template: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    fieldTip(
+      __('Message', 'bit-integrations'),
+      __('You can use merge fields, for example %contact_first_name%.', 'bit-integrations')
+    )
   ),
-  update_text_message_template: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li><b>Message</b>: You can use merge fields, for example %contact_first_name%.</li></ul>',
-    'bit-integrations'
+  log_email_marketing_event: noteList(
+    fieldTip(
+      __('Recipient Email', 'bit-integrations'),
+      __('Enter the email address that got the marketing email.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Occurred At', 'bit-integrations'),
+      __('Enter the date and time of the event, for example 2026-01-15T10:00:00Z.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Clicked URL', 'bit-integrations'),
+      __('Enter the link that the person clicked. Use it with the Click type.', 'bit-integrations')
+    )
   ),
-  log_email_marketing_event: __(
-    '<ul><li><b>Recipient Email</b>: Enter the email address that got the marketing email.</li><li><b>Occurred At</b>: Enter the date and time of the event, for example 2026-01-15T10:00:00Z.</li><li><b>Clicked URL</b>: Enter the link that the person clicked. Use it with the Click type.</li></ul>',
-    'bit-integrations'
+  create_email_campaign: noteList(
+    fieldTip(
+      __('Source System', 'bit-integrations'),
+      __('Enter the name of the email marketing system that sends the campaign.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Source System Campaign ID', 'bit-integrations'),
+      __('Enter the ID of the campaign in the email marketing system.', 'bit-integrations')
+    ),
+    fieldTip(__('Body', 'bit-integrations'), __('Enter the HTML body of the email.', 'bit-integrations'))
   ),
-  create_email_campaign: __(
-    '<ul><li><b>Source System</b>: Enter the name of the email marketing system that sends the campaign.</li><li><b>Source System Campaign ID</b>: Enter the ID of the campaign in the email marketing system.</li><li><b>Body</b>: Enter the HTML body of the email.</li></ul>',
-    'bit-integrations'
+  update_email_campaign: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    fieldTip(__('Body', 'bit-integrations'), __('Enter the HTML body of the email.', 'bit-integrations'))
   ),
-  update_email_campaign: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li><b>Body</b>: Enter the HTML body of the email.</li></ul>',
-    'bit-integrations'
+  create_custom_field: noteList(
+    fieldTip(
+      __('Label', 'bit-integrations'),
+      __('Enter the name of the custom field, for example Anniversary.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Choices', 'bit-integrations'),
+      __('Separate the choices with commas. Use this field with the Dropdown type.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  create_custom_field: __(
-    '<ul><li><b>Label</b>: Enter the name of the custom field, for example Anniversary.</li><li><b>Choices</b>: Separate the choices with commas. Use this field with the Dropdown type.</li><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  update_custom_field: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    fieldTip(
+      __('Label', 'bit-integrations'),
+      __('Enter the name of the custom field, for example Anniversary.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Choices', 'bit-integrations'),
+      __('Separate the choices with commas. Use this field with the Dropdown type.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_custom_field: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li><b>Label</b>: Enter the name of the custom field, for example Anniversary.</li><li><b>Choices</b>: Separate the choices with commas. Use this field with the Dropdown type.</li><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  delete_custom_field: noteList(
+    __(
+      'Only the account owner can delete custom fields. Use the API key of the account owner.',
+      'bit-integrations'
+    )
   ),
-  delete_custom_field: __(
-    '<ul><li>Only the account owner can delete custom fields. Use the API key of the account owner.</li></ul>',
-    'bit-integrations'
+  create_stage: noteList(
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  create_stage: __(
-    '<ul><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  update_stage: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_stage: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  delete_stage: noteList(
+    fieldTip(
+      __('Stage for Action Plans', 'bit-integrations'),
+      __(
+        'Select the stage that the action plans of the deleted stage use after the delete.',
+        'bit-integrations'
+      )
+    ),
+    __(
+      'Use the API key of the account owner or an admin. Follow Up Boss refuses this action for other users.',
+      'bit-integrations'
+    )
   ),
-  delete_stage: __(
-    '<ul><li><b>Stage for Action Plans</b>: Select the stage that the action plans of the deleted stage use after the delete.</li><li>Use the API key of the account owner or an admin. Follow Up Boss refuses this action for other users.</li></ul>',
-    'bit-integrations'
+  create_task: noteList(
+    fieldTip(
+      __('Due Date', 'bit-integrations'),
+      __('Enter the due date in YYYY-MM-DD format.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Due Date and Time', 'bit-integrations'),
+      __('Enter the due date and time, for example 2026-01-15T10:00:00-05:00.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Reminder', 'bit-integrations'),
+      __(
+        'Enter the number of seconds before the due time to send a reminder. Use it with Due Date and Time.',
+        'bit-integrations'
+      )
+    )
   ),
-  create_task: __(
-    '<ul><li><b>Due Date</b>: Enter the due date in YYYY-MM-DD format.</li><li><b>Due Date and Time</b>: Enter the due date and time, for example 2026-01-15T10:00:00-05:00.</li><li><b>Reminder</b>: Enter the number of seconds before the due time to send a reminder. Use it with Due Date and Time.</li></ul>',
-    'bit-integrations'
+  update_task: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    fieldTip(
+      __('Due Date', 'bit-integrations'),
+      __('Enter the due date in YYYY-MM-DD format.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Due Date and Time', 'bit-integrations'),
+      __('Enter the due date and time, for example 2026-01-15T10:00:00-05:00.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Reminder', 'bit-integrations'),
+      __(
+        'Enter the number of seconds before the due time to send a reminder. Use it with Due Date and Time.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_task: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li><b>Due Date</b>: Enter the due date in YYYY-MM-DD format.</li><li><b>Due Date and Time</b>: Enter the due date and time, for example 2026-01-15T10:00:00-05:00.</li><li><b>Reminder</b>: Enter the number of seconds before the due time to send a reminder. Use it with Due Date and Time.</li></ul>',
-    'bit-integrations'
+  create_appointment: noteList(
+    fieldTip(
+      __('Start', 'bit-integrations'),
+      __('Enter the start date and time in UTC, for example 2026-01-15T10:00:00Z.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('End', 'bit-integrations'),
+      __('Enter the end date and time in UTC, for example 2026-01-15T11:00:00Z.', 'bit-integrations')
+    )
   ),
-  create_appointment: __(
-    '<ul><li><b>Start</b>: Enter the start date and time in UTC, for example 2026-01-15T10:00:00Z.</li><li><b>End</b>: Enter the end date and time in UTC, for example 2026-01-15T11:00:00Z.</li></ul>',
-    'bit-integrations'
+  update_appointment: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    __('Invited users and people that you select replace all current invitees.', 'bit-integrations'),
+    fieldTip(
+      __('Start', 'bit-integrations'),
+      __('Enter the start date and time in UTC, for example 2026-01-15T10:00:00Z.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('End', 'bit-integrations'),
+      __('Enter the end date and time in UTC, for example 2026-01-15T11:00:00Z.', 'bit-integrations')
+    )
   ),
-  update_appointment: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li>Invited users and people that you select replace all current invitees.</li><li><b>Start</b>: Enter the start date and time in UTC, for example 2026-01-15T10:00:00Z.</li><li><b>End</b>: Enter the end date and time in UTC, for example 2026-01-15T11:00:00Z.</li></ul>',
-    'bit-integrations'
+  create_appointment_type: noteList(
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  create_appointment_type: __(
-    '<ul><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  update_appointment_type: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_appointment_type: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  delete_appointment_type: noteList(
+    __(
+      'Use the API key of the account owner or an admin. Follow Up Boss refuses this action for other users.',
+      'bit-integrations'
+    )
   ),
-  delete_appointment_type: __(
-    '<ul><li>Use the API key of the account owner or an admin. Follow Up Boss refuses this action for other users.</li></ul>',
-    'bit-integrations'
+  create_appointment_outcome: noteList(
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  create_appointment_outcome: __(
-    '<ul><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  update_appointment_outcome: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_appointment_outcome: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  delete_appointment_outcome: noteList(
+    __(
+      'Use the API key of the account owner or an admin. Follow Up Boss refuses this action for other users.',
+      'bit-integrations'
+    )
   ),
-  delete_appointment_outcome: __(
-    '<ul><li>Use the API key of the account owner or an admin. Follow Up Boss refuses this action for other users.</li></ul>',
-    'bit-integrations'
+  create_pipeline: noteList(
+    fieldTip(
+      __('Stages', 'bit-integrations'),
+      __(
+        'Separate the stage names with commas, in pipeline order. The last stage is the closed stage.',
+        'bit-integrations'
+      )
+    ),
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  create_pipeline: __(
-    '<ul><li><b>Stages</b>: Separate the stage names with commas, in pipeline order. The last stage is the closed stage.</li><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  update_pipeline: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_pipeline: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  create_deal: noteList(
+    fieldTip(
+      __('Price', 'bit-integrations'),
+      __('Enter the price as a whole number.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Projected Close Date', 'bit-integrations'),
+      __('Enter a date, for example 2026-01-15.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Commission Value', 'bit-integrations'),
+      __('Enter the amount as a whole number.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Agent Commission', 'bit-integrations'),
+      __('Enter the amount as a whole number.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Team Commission', 'bit-integrations'),
+      __('Enter the amount as a whole number.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  create_deal: __(
-    '<ul><li><b>Price</b>: Enter the price as a whole number.</li><li><b>Projected Close Date</b>: Enter a date, for example 2026-01-15.</li><li><b>Commission Value</b>: Enter the amount as a whole number.</li><li><b>Agent Commission</b>: Enter the amount as a whole number.</li><li><b>Team Commission</b>: Enter the amount as a whole number.</li><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  update_deal: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    __('People and users that you select replace the current values.', 'bit-integrations'),
+    fieldTip(
+      __('Price', 'bit-integrations'),
+      __('Enter the price as a whole number.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Projected Close Date', 'bit-integrations'),
+      __('Enter a date, for example 2026-01-15.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Commission Value', 'bit-integrations'),
+      __('Enter the amount as a whole number.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Agent Commission', 'bit-integrations'),
+      __('Enter the amount as a whole number.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Team Commission', 'bit-integrations'),
+      __('Enter the amount as a whole number.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_deal: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li>People and users that you select replace the current values.</li><li><b>Price</b>: Enter the price as a whole number.</li><li><b>Projected Close Date</b>: Enter a date, for example 2026-01-15.</li><li><b>Commission Value</b>: Enter the amount as a whole number.</li><li><b>Agent Commission</b>: Enter the amount as a whole number.</li><li><b>Team Commission</b>: Enter the amount as a whole number.</li><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  create_deal_custom_field: noteList(
+    __(
+      'Only the account owner can change deal custom fields. Use the API key of the account owner.',
+      'bit-integrations'
+    ),
+    fieldTip(
+      __('Label', 'bit-integrations'),
+      __('Enter the name of the custom field, for example Anniversary.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Choices', 'bit-integrations'),
+      __('Separate the choices with commas. Use this field with the Dropdown type.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  create_deal_custom_field: __(
-    '<ul><li>Only the account owner can change deal custom fields. Use the API key of the account owner.</li><li><b>Label</b>: Enter the name of the custom field, for example Anniversary.</li><li><b>Choices</b>: Separate the choices with commas. Use this field with the Dropdown type.</li><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  update_deal_custom_field: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    __(
+      'Only the account owner can change deal custom fields. Use the API key of the account owner.',
+      'bit-integrations'
+    ),
+    fieldTip(
+      __('Label', 'bit-integrations'),
+      __('Enter the name of the custom field, for example Anniversary.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Choices', 'bit-integrations'),
+      __('Separate the choices with commas. Use this field with the Dropdown type.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Sort Order', 'bit-integrations'),
+      __(
+        'Enter a number to set the position in the list. A lower number shows first.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_deal_custom_field: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li>Only the account owner can change deal custom fields. Use the API key of the account owner.</li><li><b>Label</b>: Enter the name of the custom field, for example Anniversary.</li><li><b>Choices</b>: Separate the choices with commas. Use this field with the Dropdown type.</li><li><b>Sort Order</b>: Enter a number to set the position in the list. A lower number shows first.</li></ul>',
-    'bit-integrations'
+  delete_deal_custom_field: noteList(
+    __(
+      'Only the account owner can change deal custom fields. Use the API key of the account owner.',
+      'bit-integrations'
+    )
   ),
-  delete_deal_custom_field: __(
-    '<ul><li>Only the account owner can change deal custom fields. Use the API key of the account owner.</li></ul>',
-    'bit-integrations'
+  create_group: noteList(
+    fieldTip(
+      __('Claim Window', 'bit-integrations'),
+      __(
+        'Enter the seconds that members have to claim a lead, from 60 to 1800. The default is 1800.',
+        'bit-integrations'
+      )
+    )
   ),
-  create_group: __(
-    '<ul><li><b>Claim Window</b>: Enter the seconds that members have to claim a lead, from 60 to 1800. The default is 1800.</li></ul>',
-    'bit-integrations'
+  update_group: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    __('Users that you select replace the current members.', 'bit-integrations'),
+    fieldTip(
+      __('Claim Window', 'bit-integrations'),
+      __(
+        'Enter the seconds that members have to claim a lead, from 60 to 1800. The default is 1800.',
+        'bit-integrations'
+      )
+    )
   ),
-  update_group: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li>Users that you select replace the current members.</li><li><b>Claim Window</b>: Enter the seconds that members have to claim a lead, from 60 to 1800. The default is 1800.</li></ul>',
-    'bit-integrations'
+  delete_group: noteList(
+    __(
+      'Use the API key of the account owner or an admin. Follow Up Boss refuses this action for other users.',
+      'bit-integrations'
+    )
   ),
-  delete_group: __(
-    '<ul><li>Use the API key of the account owner or an admin. Follow Up Boss refuses this action for other users.</li></ul>',
-    'bit-integrations'
+  update_team: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    __('Users that you select replace the current members and leaders.', 'bit-integrations')
   ),
-  update_team: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li>Users that you select replace the current members and leaders.</li></ul>',
-    'bit-integrations'
+  update_pond: noteList(
+    __('Fields that you leave empty keep their current value.', 'bit-integrations'),
+    __('Users that you select replace the current members.', 'bit-integrations')
   ),
-  update_pond: __(
-    '<ul><li>Fields that you leave empty keep their current value.</li><li>Users that you select replace the current members.</li></ul>',
-    'bit-integrations'
+  add_reaction: noteList(
+    fieldTip(
+      __('Note, Call or Reply ID', 'bit-integrations'),
+      __('Enter or map the ID of the note, call or threaded reply.', 'bit-integrations')
+    ),
+    fieldTip(__('Emoji', 'bit-integrations'), __('Enter one emoji, for example 👍.', 'bit-integrations'))
   ),
-  add_reaction: __(
-    '<ul><li><b>Note, Call or Reply ID</b>: Enter or map the ID of the note, call or threaded reply.</li><li><b>Emoji</b>: Enter one emoji, for example 👍.</li></ul>',
-    'bit-integrations'
-  ),
-  remove_reaction: __(
-    '<ul><li><b>Note, Call or Reply ID</b>: Enter or map the ID of the note, call or threaded reply.</li><li><b>Emoji</b>: Enter the emoji to remove, for example 👍.</li></ul>',
-    'bit-integrations'
+  remove_reaction: noteList(
+    fieldTip(
+      __('Note, Call or Reply ID', 'bit-integrations'),
+      __('Enter or map the ID of the note, call or threaded reply.', 'bit-integrations')
+    ),
+    fieldTip(
+      __('Emoji', 'bit-integrations'),
+      __('Enter the emoji to remove, for example 👍.', 'bit-integrations')
+    )
   )
 }
 

@@ -3,6 +3,7 @@
 namespace BitApps\Integrations\Actions\Salesforce;
 
 use BitApps\Integrations\Authorization\AuthorizationType;
+use BitApps\Integrations\Log\LogHandler;
 use WP_Error;
 
 class SalesforceAction
@@ -31,14 +32,16 @@ class SalesforceAction
             return new WP_Error('REQ_FIELD_EMPTY', __('list are required for zoho desk api', 'bit-integrations'));
         }
 
-        if (SalesforceHelper::isTokenExpired($tokenDetails)) {
+        if (!SalesforceHelper::usesConnection($integrationDetails) && SalesforceHelper::isTokenExpired($tokenDetails)) {
             $newTokenDetails = SalesforceHelper::refreshAccessToken((object) [
                 'clientId'     => $integrationDetails->clientId,
                 'clientSecret' => $integrationDetails->clientSecret,
                 'tokenDetails' => $tokenDetails
             ]);
 
-            if ($newTokenDetails) {
+            if (is_wp_error($newTokenDetails)) {
+                LogHandler::save($this->_integrationID, wp_json_encode(['type' => 'token', 'type_name' => 'refresh']), 'error', $newTokenDetails->get_error_message());
+            } else {
                 SalesforceHelper::saveRefreshedToken($this->_integrationID, $newTokenDetails);
                 $tokenDetails = $newTokenDetails;
             }

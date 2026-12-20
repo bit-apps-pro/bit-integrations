@@ -228,6 +228,56 @@ class WooCommerceHelper
         wp_send_json_success($response, 200);
     }
 
+    public static function refreshOptions($queryParams)
+    {
+        if (!class_exists('WooCommerce')) {
+            wp_send_json_error(__('WooCommerce is not installed or activated', 'bit-integrations'), 400);
+        }
+
+        $type = $queryParams->type ?? '';
+
+        if ($type === 'products') {
+            global $wpdb;
+
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            $products = (array) $wpdb->get_results(
+                "SELECT ID, post_title FROM {$wpdb->posts}
+                WHERE post_type = 'product' AND post_status IN ('publish', 'private', 'draft', 'pending')
+                ORDER BY post_title ASC"
+            );
+
+            wp_send_json_success(
+                array_map(
+                    function ($product) {
+                        return ['value' => (string) $product->ID, 'label' => \sprintf('%1$s (#%2$d)', $product->post_title, $product->ID)];
+                    },
+                    $products
+                ),
+                200
+            );
+        }
+
+        if (!\in_array($type, ['product_cat', 'product_tag', 'product_brand', 'product_shipping_class'], true)) {
+            wp_send_json_error(__('Requested parameter is empty', 'bit-integrations'), 400);
+        }
+
+        $terms = get_terms(['taxonomy' => $type, 'hide_empty' => false, 'orderby' => 'name']);
+
+        if (is_wp_error($terms)) {
+            wp_send_json_success([], 200);
+        }
+
+        wp_send_json_success(
+            array_map(
+                function ($term) {
+                    return ['value' => (string) $term->term_id, 'label' => $term->name];
+                },
+                $terms
+            ),
+            200
+        );
+    }
+
     public function searchProjects($queryParams)
     {
         include_once \dirname(WC_PLUGIN_FILE) . '/includes/class-wc-product-functions.php';
