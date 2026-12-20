@@ -384,6 +384,10 @@ final class Flow
      */
     public static function exists($triggered_entity, $triggered_entity_id = '')
     {
+        if (!\is_null($triggered_entity_id) && !\is_scalar($triggered_entity_id)) {
+            return false;
+        }
+
         $conditions = [
             'triggered_entity' => $triggered_entity,
             'status'           => 1,
