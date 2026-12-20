@@ -7,7 +7,7 @@ use BitApps\Integrations\Core\Util\Common;
 use BitApps\Integrations\Core\Util\Hooks;
 use BitApps\Integrations\Log\LogHandler;
 
-class RecordApiHelper
+class SalonBookingSystemService
 {
     private $_integrationID;
 
@@ -21,7 +21,7 @@ class RecordApiHelper
 
     public function execute($fieldValues, $fieldMap, $utilities)
     {
-        if (!SalonBookingSystemController::isPluginActive()) {
+        if (!SalonBookingSystemHelper::isPluginActive()) {
             $response = [
                 'success' => false,
                 'message' => __('Salon Booking System is not installed or activated', 'bit-integrations')
