@@ -384,8 +384,6 @@ final class Flow
      */
     public static function exists($triggered_entity, $triggered_entity_id = '')
     {
-        $flowController = new FlowController();
-
         $conditions = [
             'triggered_entity' => $triggered_entity,
             'status'           => 1,
@@ -395,20 +393,22 @@ final class Flow
             $conditions['triggered_entity_id'] = $triggered_entity_id;
         }
 
-        $flows = $flowController->get(
-            $conditions,
-            [
-                'id',
-                'name',
-                'triggered_entity_id',
-                'flow_details',
-            ]
-        );
-        if (is_wp_error($flows)) {
+        return self::findFlows($conditions);
+    }
+
+    public static function existsAny($triggered_entity, array $triggered_entity_ids)
+    {
+        $entityIds = array_values(array_filter($triggered_entity_ids, 'is_scalar'));
+
+        if (empty($entityIds)) {
             return false;
         }
 
-        return $flows;
+        return self::findFlows([
+            'triggered_entity'    => $triggered_entity,
+            'status'              => 1,
+            'triggered_entity_id' => $entityIds,
+        ]);
     }
 
     /**
@@ -592,6 +592,26 @@ final class Flow
         }
 
         return false;
+    }
+
+    private static function findFlows(array $conditions)
+    {
+        $flowController = new FlowController();
+
+        $flows = $flowController->get(
+            $conditions,
+            [
+                'id',
+                'name',
+                'triggered_entity_id',
+                'flow_details',
+            ]
+        );
+        if (is_wp_error($flows)) {
+            return false;
+        }
+
+        return $flows;
     }
 
     private static function updateFlowTrigger($saveStatus)
