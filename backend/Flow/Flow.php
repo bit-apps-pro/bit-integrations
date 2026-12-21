@@ -372,8 +372,6 @@ final class Flow
     }
 
     /**
-     * This function helps to execute Integration
-     *
      * @param string       $triggered_entity    Trigger name.
      * @param string|array $triggered_entity_id Entity(form) ID of Triggered app.
      * @param bool         $allowList           Accept a list of IDs. Never enable it for IDs taken from a request.
@@ -542,8 +540,6 @@ final class Flow
                 }
 
                 if (!\is_null($integrationName) && $integration = static::isActionExists($integrationName)) {
-                    // inject() is total — it swallows credential-resolution failures
-                    // internally and skips injection, so it can never abort Flow::execute.
                     CredentialInjector::inject($flowData->flow_details, $integration);
 
                     $handler = new $integration($flowData->id);
@@ -551,7 +547,6 @@ final class Flow
                         $sptagData = self::specialTagMappingValue($flowData->flow_details->field_map);
                         $data = $data + $sptagData;
                     }
-                    // Execute through the wrapper so field data is captured for re-execution.
                     IntegrationHandler::executeWithCapture($flowData, $data, $handler);
                 } elseif (!empty($integrationName) && isset($flowData->id)) {
                     self::logUnresolvedAction($flowData->id, $integrationName, $data);

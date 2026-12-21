@@ -17,7 +17,6 @@
 
 use BitApps\Integrations\Config;
 
-// If try to direct access  plugin folder it will Exit
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -27,7 +26,6 @@ if (!defined('ABSPATH')) {
 global $btcbi_db_version;
 $btcbi_db_version = '1.2';
 
-// Define most essential constants.
 /**
  * deprecated since version 2.7.8.
  *

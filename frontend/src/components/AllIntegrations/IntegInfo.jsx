@@ -934,8 +934,6 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
     case 'FollowUpBoss':
       return <FollowUpBossAuthorization followUpBossConf={integrationConf} step={1} isInfo />
     default:
-      // Actions with no authorization UI of their own: site-local ones like Mail
-      // or Post Creation, and anything this build has no component for.
       return <IntegrationInfoFallback integrationConf={integrationConf} editUrl={editUrl} />
   }
 })

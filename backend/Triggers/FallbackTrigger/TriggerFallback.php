@@ -1837,7 +1837,6 @@ final class TriggerFallback
             $posted_data['post_id'] = $postID;
         }
 
-        // array to string conversion for radio and Select Fields
         $data = [];
         foreach ($posted_data as $key => $value) {
             if (\is_array($value) && \count($value) == 1) {
@@ -2773,7 +2772,6 @@ final class TriggerFallback
         $img = str_replace(' ', '+', $img);
         $decoded = base64_decode($img);
 
-        // Reject content that isn't a valid PNG (magic bytes \x89PNG).
         if (substr($decoded, 0, 4) !== "\x89PNG") {
             return $base64_img;
         }
@@ -4875,7 +4873,6 @@ final class TriggerFallback
         }
     }
 
-    // main function was empty in the orginal file
     public static function handleThemifySubmit()
     {
     }
@@ -4908,7 +4905,6 @@ final class TriggerFallback
         }
     }
 
-    // main function was unavailable in the orginal file
     public static function thriveApprenticeHandleLessonComplete()
     {
     }
