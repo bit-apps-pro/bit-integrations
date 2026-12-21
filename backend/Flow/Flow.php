@@ -374,18 +374,17 @@ final class Flow
     /**
      * This function helps to execute Integration
      *
-     * @param string $triggered_entity    Trigger name.
-     * @param string $triggered_entity_id Entity(form) ID of Triggered app.
+     * @param string       $triggered_entity    Trigger name.
+     * @param string|array $triggered_entity_id Entity(form) ID of Triggered app.
+     * @param bool         $allowList           Accept a list of IDs. Never enable it for IDs taken from a request.
      *
      * @return bool|array Returns existings flows or false
      */
-    public static function exists($triggered_entity, $triggered_entity_id = '')
+    public static function exists($triggered_entity, $triggered_entity_id = '', $allowList = false)
     {
-        if (!\is_null($triggered_entity_id) && !\is_scalar($triggered_entity_id)) {
-            return false;
-        }
+        $isAllowedType = \is_scalar($triggered_entity_id) || ($allowList && \is_array($triggered_entity_id));
 
-        if (\func_num_args() > 1 && empty($triggered_entity_id)) {
+        if (\func_num_args() > 1 && (empty($triggered_entity_id) || !$isAllowedType)) {
             return false;
         }
 
@@ -398,22 +397,22 @@ final class Flow
             $conditions['triggered_entity_id'] = $triggered_entity_id;
         }
 
-        return self::findFlows($conditions);
-    }
+        $flowController = new FlowController();
 
-    public static function existsAny($triggered_entity, array $triggered_entity_ids)
-    {
-        $entityIds = array_values(array_filter($triggered_entity_ids, 'is_scalar'));
-
-        if (empty($entityIds)) {
+        $flows = $flowController->get(
+            $conditions,
+            [
+                'id',
+                'name',
+                'triggered_entity_id',
+                'flow_details',
+            ]
+        );
+        if (is_wp_error($flows)) {
             return false;
         }
 
-        return self::findFlows([
-            'triggered_entity'    => $triggered_entity,
-            'status'              => 1,
-            'triggered_entity_id' => $entityIds,
-        ]);
+        return $flows;
     }
 
     /**
@@ -584,26 +583,6 @@ final class Flow
         }
 
         return false;
-    }
-
-    private static function findFlows(array $conditions)
-    {
-        $flowController = new FlowController();
-
-        $flows = $flowController->get(
-            $conditions,
-            [
-                'id',
-                'name',
-                'triggered_entity_id',
-                'flow_details',
-            ]
-        );
-        if (is_wp_error($flows)) {
-            return false;
-        }
-
-        return $flows;
     }
 
     private static function logUnresolvedAction($flowId, $integrationName, $data)
