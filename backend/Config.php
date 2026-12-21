@@ -24,7 +24,7 @@ class Config
 
     public const VAR_PREFIX = 'bit_integrations_';
 
-    public const VERSION = '2.11.4';
+    public const VERSION = '2.11.5';
 
     public const DB_VERSION = '1.2';
 

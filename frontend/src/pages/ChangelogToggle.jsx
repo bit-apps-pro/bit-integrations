@@ -8,7 +8,7 @@ import ExternalLinkIcn from '../Icons/ExternalLinkIcn'
 import bitsFetch from '../Utils/bitsFetch'
 import { __, sprintf } from '../Utils/i18nwrap'
 
-const releaseDate = '5th December 2026'
+const releaseDate = '21st December 2026'
 
 // Example for items:
 // items: [
@@ -29,148 +29,31 @@ const changeLog = [
     label: __('New Triggers', 'bit-integrations'),
     headClass: 'new-trigger',
     itemClass: 'integration-list',
-    items: [
-      {
-        label: 'DoubleScale CRM',
-        desc: '47 new events added.',
-        isPro: true
-      },
-      {
-        label: 'MotoPress Hotel Booking',
-        desc: '23 new events added.',
-        isPro: true
-      },
-      {
-        label: 'MotoPress Appointment Booking',
-        desc: '20 new events added.',
-        isPro: true
-      },
-      {
-        label: 'WooCommerce',
-        desc: '17 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Cart Rebound',
-        desc: '15 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Bookit',
-        desc: '13 new events added.',
-        isPro: true
-      },
-      {
-        label: 'VikRentCar',
-        desc: '12 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Salon Booking System',
-        desc: '11 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Easy Appointments',
-        desc: '6 new events added.',
-        isPro: true
-      },
-      {
-        label: 'TablePress',
-        desc: '5 new events added.',
-        isPro: true
-      },
-      {
-        label: 'NiroHelp',
-        desc: '1 new event added.',
-        isPro: true
-      }
-    ]
+    items: []
   },
   {
     label: __('New Actions', 'bit-integrations'),
     headClass: 'new-integration',
     itemClass: 'integration-list',
-    items: [
-      {
-        label: 'WooCommerce',
-        desc: '34 new events added.',
-        isPro: true
-      },
-      {
-        label: 'DoubleScale CRM',
-        desc: '33 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Maileroo',
-        desc: '23 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Bookit',
-        desc: '20 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Easy Appointments',
-        desc: '20 new events added.',
-        isPro: true
-      },
-      {
-        label: 'MotoPress Appointment Booking',
-        desc: '18 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Salon Booking System',
-        desc: '18 new events added.',
-        isPro: true
-      },
-      {
-        label: 'MotoPress Hotel Booking',
-        desc: '16 new events added.',
-        isPro: true
-      },
-      {
-        label: 'Cart Rebound',
-        desc: '12 new events added.',
-        isPro: true
-      },
-      {
-        label: 'VikRentCar',
-        desc: '11 new events added.',
-        isPro: true
-      },
-      {
-        label: 'TablePress',
-        desc: '10 new events added.',
-        isPro: true
-      }
-    ]
+    items: []
   },
   {
     label: __('New Features', 'bit-integrations'),
     headClass: 'new-feature',
     itemClass: 'feature-list',
-    items: [
-      {
-        label: 'WooCommerce',
-        desc: 'The log for Create Customer and Create Product now shows a message with the new ID, not only the ID.',
-        isPro: false
-      },
-      {
-        label: 'WooCommerce',
-        desc: 'Product Removed from Cart now sends the Product ID, Product Name, Variation ID, Quantity and Cart Total, like Product Added to Cart.',
-        isPro: true
-      }
-    ]
+    items: []
   },
   {
     label: __('Improvements', 'bit-integrations'),
     headClass: 'new-improvement',
     itemClass: 'feature-list',
-    items: []
+    items: [
+      {
+        label: 'Timeline logs',
+        desc: 'If an integration cannot run because its action is missing, you will now see an error in the log. Before, nothing was shown.',
+        isPro: false
+      }
+    ]
   },
   {
     label: __('Bug Fixes', 'bit-integrations'),
@@ -178,53 +61,58 @@ const changeLog = [
     itemClass: 'fixes-list',
     items: [
       {
-        label: 'GetResponse',
-        desc: 'An email with "+" failed the contact lookup and broke the form submission with a server error. A bad API key or rate limit failed the same way. The email is now encoded, and errors are logged.',
+        label: 'LearnDash',
+        desc: 'Fixed an error when marking a lesson complete if the lesson had quizzes.',
         isPro: false
       },
       {
-        label: 'MailPoet',
-        desc: 'An existing subscriber was logged with an empty result. The log now says the subscriber already exists, or that the update succeeded, and an error is logged when MailPoet is not active.',
-        isPro: false
-      },
-      {
-        label: 'Telegram',
-        desc: 'Messages were always sent as legacy Markdown, so italic, underline, strikethrough and links were lost. Messages now use the selected parse mode, and text over 4096 characters is sent as several messages.',
-        isPro: false
-      },
-      {
-        label: 'Telegram',
-        desc: 'More than 10 attachments, or documents and audio mixed with photos, failed to send. Attachments now go out in albums Telegram accepts, with the caption on the first item.',
-        isPro: false
-      },
-      {
-        label: 'Telegram',
-        desc: 'Refreshing the chat list could clear it and remove the saved chat, because Telegram returns only the last 24 hours of updates. Known chats are now kept.',
-        isPro: false
-      },
-      {
-        label: 'Salesforce',
-        desc: 'A failed token refresh showed a "blocked URL" error. The error from Salesforce now shows instead.',
-        isPro: false
-      },
-      {
-        label: 'WooCommerce',
-        desc: 'Product triggers sent 1 as the low stock threshold for every product. They now send the threshold the product uses.',
-        isPro: false
-      },
-      {
-        label: 'WooCommerce',
-        desc: 'Product Status Changed and Restore Product never ran, and Product Removed from Cart ran the flows of Product Added to Cart.',
+        label: 'LearnDash',
+        desc: "Fixed an error when resetting a user's course progress.",
         isPro: true
       },
       {
-        label: 'The Events Calendar',
-        desc: 'New Attendee did not run for RSVPs on Event Tickets 5.30 or later, which use Tickets Commerce.',
+        label: 'Google Calendar',
+        desc: 'Fixed an error that could appear when you refresh the calendar list.',
+        isPro: false
+      },
+      {
+        label: 'MainWP',
+        desc: 'The "Sync All Sites" action now works. Before, it always failed.',
         isPro: true
       },
       {
-        label: 'The Events Calendar',
-        desc: 'User Attends Event sent an empty check-in value, and Tickets Commerce attendees had an empty purchase time.',
+        label: 'CartFlows',
+        desc: 'Integrations now run only for orders from the checkout page you selected. Before, they could run for every WooCommerce order.',
+        isPro: true
+      },
+      {
+        label: 'Thrive Apprentice',
+        desc: 'Integrations now run when a user completes a lesson.',
+        isPro: true
+      },
+      {
+        label: 'RafflePress',
+        desc: 'Integrations now run when someone enters a giveaway.',
+        isPro: true
+      },
+      {
+        label: 'EasyCommerce',
+        desc: 'Fixed errors in the coupon triggers.',
+        isPro: true
+      },
+      {
+        label: 'Secure Custom Fields',
+        desc: 'Fixed an error when submitting a front-end form or deleting a field value.',
+        isPro: true
+      },
+      {
+        label: 'MemberPress',
+        desc: 'Fixed an error when loading the membership list.',
+        isPro: true
+      },
+      {
+        label: 'Fluent Support',
+        desc: 'If one attachment fails to upload, the integration now skips it and continues. Before, the whole integration stopped.',
         isPro: true
       }
     ]
@@ -233,7 +121,13 @@ const changeLog = [
     label: __('Security', 'bit-integrations'),
     headClass: 'fixes',
     itemClass: 'fixes-list',
-    items: []
+    items: [
+      {
+        label: 'Integrations',
+        desc: 'Form IDs are now checked for every trigger before an integration runs. This makes your site safer.',
+        isPro: false
+      }
+    ]
   },
   {
     label: __('Compatibility & Compliance', 'bit-integrations'),
