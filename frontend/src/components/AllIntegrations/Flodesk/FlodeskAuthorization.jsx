@@ -3,13 +3,7 @@ import { __ } from '../../../Utils/i18nwrap'
 import tutorialLinks from '../../../Utils/StaticData/tutorialLinks'
 import Authorization from '../../Connections/Authorization'
 
-export default function FlodeskAuthorization({
-  flodeskConf,
-  setFlodeskConf,
-  step,
-  setstep,
-  isInfo
-}) {
+export default function FlodeskAuthorization({ flodeskConf, setFlodeskConf, step, setstep, isInfo }) {
   const note = `
   <small class="d-blk mt-5">
     ${__('Generate an API key in Flodesk:', 'bit-integrations')}

@@ -240,9 +240,7 @@ const UserRegistrationMembership = lazy(
   () => import('./UserRegistrationMembership/UserRegistrationMembership')
 )
 const BitConnect = lazy(() => import('./BitConnect/BitConnect'))
-const RoxAppointmentBooking = lazy(() =>
-  import('./RoxAppointmentBooking/RoxAppointmentBooking')
-)
+const RoxAppointmentBooking = lazy(() => import('./RoxAppointmentBooking/RoxAppointmentBooking'))
 const SalonBookingSystem = lazy(() => import('./SalonBookingSystem/SalonBookingSystem'))
 const RestaurantReservations = lazy(() => import('./RestaurantReservations/RestaurantReservations'))
 const EasyAppointments = lazy(() => import('./EasyAppointments/EasyAppointments'))

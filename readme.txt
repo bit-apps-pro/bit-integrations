@@ -4,7 +4,7 @@ Tags: automation, automator, google sheets integration, form integration, WooCom
 Requires at least: 5.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.11.4
+Stable tag: 2.11.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -490,6 +490,28 @@ Bit Integrations follows WordPress coding standards and best practices to ensure
 
 == Changelog ==
 
+= 2.11.5 =
+_Release Date - 21st December 2026_
+
+- **Improvements**
+ - Timeline logs: If an integration cannot run because its action is missing, you will now see an error in the log. Before, nothing was shown.
+
+- **Security Fixes**
+ - Integrations: Form IDs are now checked for every trigger before an integration runs. This makes your site safer.
+
+- **Bug Fixes**
+ - LearnDash: Fixed an error when marking a lesson complete if the lesson had quizzes.
+ - LearnDash: Fixed an error when resetting a user's course progress (Pro).
+ - Google Calendar: Fixed an error that could appear when you refresh the calendar list.
+ - MainWP: The "Sync All Sites" action now works. Before, it always failed (Pro).
+ - CartFlows: Integrations now run only for orders from the checkout page you selected. Before, they could run for every WooCommerce order (Pro).
+ - Thrive Apprentice: Integrations now run when a user completes a lesson (Pro).
+ - RafflePress: Integrations now run when someone enters a giveaway (Pro).
+ - EasyCommerce: Fixed errors in the coupon triggers (Pro).
+ - Secure Custom Fields: Fixed an error when submitting a front-end form or deleting a field value (Pro).
+ - MemberPress: Fixed an error when loading the membership list (Pro).
+ - Fluent Support: If one attachment fails to upload, the integration now skips it and continues. Before, the whole integration stopped (Pro).
+
 = 2.11.4 =
 _Release Date - 17th December 2026_
 
@@ -558,7 +580,7 @@ _Release Date - 29th November 2026_
  - Sendy: Add Subscriber can now map Country, IP Address and Referrer, and has new GDPR and Skip Double Opt-in utilities.
 
 - **Security Fixes**
- - Flows: Condition operators are now checked against a fixed list, so a crafted request, such as a Contact Form 7 5.1.8 or 5.1.9 submission, can no longer inject SQL.
+ - Integrations: Condition operators are now checked against a fixed list, so a crafted request, such as a Contact Form 7 5.1.8 or 5.1.9 submission, can no longer inject SQL.
  - Contact Form 7: The form ID is now validated before the plugin looks for a matching flow.
  - WP User Registration: The user role saved in a flow is now checked against the site's roles before a user is created.
  - LearnDash: The Password field is removed from the user fields that LearnDash triggers send (Pro).

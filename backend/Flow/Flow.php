@@ -372,16 +372,19 @@ final class Flow
     }
 
     /**
-     * This function helps to execute Integration
-     *
-     * @param string $triggered_entity    Trigger name.
-     * @param string $triggered_entity_id Entity(form) ID of Triggered app.
+     * @param string       $triggered_entity    Trigger name.
+     * @param string|array $triggered_entity_id Entity(form) ID of Triggered app.
+     * @param bool         $allowList           Accept a list of IDs. Never enable it for IDs taken from a request.
      *
      * @return bool|array Returns existings flows or false
      */
-    public static function exists($triggered_entity, $triggered_entity_id = '')
+    public static function exists($triggered_entity, $triggered_entity_id = '', $allowList = false)
     {
-        $flowController = new FlowController();
+        $isAllowedType = \is_scalar($triggered_entity_id) || ($allowList && \is_array($triggered_entity_id));
+
+        if (\func_num_args() > 1 && (empty($triggered_entity_id) || !$isAllowedType)) {
+            return false;
+        }
 
         $conditions = [
             'triggered_entity' => $triggered_entity,
@@ -391,6 +394,8 @@ final class Flow
         if (!empty($triggered_entity_id)) {
             $conditions['triggered_entity_id'] = $triggered_entity_id;
         }
+
+        $flowController = new FlowController();
 
         $flows = $flowController->get(
             $conditions,
@@ -535,8 +540,6 @@ final class Flow
                 }
 
                 if (!\is_null($integrationName) && $integration = static::isActionExists($integrationName)) {
-                    // inject() is total — it swallows credential-resolution failures
-                    // internally and skips injection, so it can never abort Flow::execute.
                     CredentialInjector::inject($flowData->flow_details, $integration);
 
                     $handler = new $integration($flowData->id);
@@ -544,7 +547,6 @@ final class Flow
                         $sptagData = self::specialTagMappingValue($flowData->flow_details->field_map);
                         $data = $data + $sptagData;
                     }
-                    // Execute through the wrapper so field data is captured for re-execution.
                     IntegrationHandler::executeWithCapture($flowData, $data, $handler);
                 } elseif (!empty($integrationName) && isset($flowData->id)) {
                     self::logUnresolvedAction($flowData->id, $integrationName, $data);

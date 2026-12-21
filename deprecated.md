@@ -634,7 +634,7 @@ s/btcbi_/bit_integrations_/g
 
 ---
 
-## 🧱 Renamed Action Classes (v2.11.0)
+## 🧱 Renamed Action Classes (v2.11.5)
 
 Action integrations under `backend/Actions/<Name>/` move from `Controller` + `RecordApiHelper`
 to three classes. Folder names, route names, hook names and their arguments, and every stored

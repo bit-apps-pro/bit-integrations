@@ -55,19 +55,14 @@ export const fieldsByAction = {
   add_subscriber_to_segments: [subscriberIdField],
   remove_subscriber_from_segments: [subscriberIdField],
   create_segment: [{ key: 'name', label: __('Segment Name', 'bit-integrations'), required: true }],
-  create_custom_field: [
-    { key: 'label', label: __('Field Label', 'bit-integrations'), required: true }
-  ],
+  create_custom_field: [{ key: 'label', label: __('Field Label', 'bit-integrations'), required: true }],
   add_subscriber_to_workflow: [subscriberIdField],
   remove_subscriber_from_workflow: [subscriberIdField]
 }
 
 export const supportsCustomFields = ['create_or_update_subscriber']
 
-export const needsSegments = [
-  'add_subscriber_to_segments',
-  'remove_subscriber_from_segments'
-]
+export const needsSegments = ['add_subscriber_to_segments', 'remove_subscriber_from_segments']
 export const needsSegmentColor = ['create_segment']
 export const needsWorkflow = ['add_subscriber_to_workflow', 'remove_subscriber_from_workflow']
 
