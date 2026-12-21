@@ -553,16 +553,29 @@ final class Flow
         }
     }
 
-    /**
-     * Checks a Integration Action Exists or not
-     *
-     * @param string $name Name of Action
-     *
-     * @return false|string
-     */
+    public static function guardCustomActionFlowDetails($flowDetails)
+    {
+        if (self::isCustomActionFlowDetails($flowDetails)) {
+            self::requireCustomActionCapability();
+        }
+    }
+
     protected static function isActionExists($name)
     {
         return ActionResolver::resolve($name);
+    }
+
+    protected static function isTriggerExists($name)
+    {
+        if (class_exists("BitApps\\Integrations\\Triggers\\{$name}\\{$name}Controller")) {
+            return "BitApps\\Integrations\\Triggers\\{$name}\\{$name}Controller";
+        } elseif (class_exists("BitApps\\BTCBI_PRO\\Triggers\\{$name}\\{$name}Controller")) {
+            return "BitApps\\BTCBI_PRO\\Triggers\\{$name}\\{$name}Controller";
+        } elseif (class_exists("BitApps\\IntegrationsPro\\Triggers\\{$name}\\{$name}Controller")) {
+            return "BitApps\\IntegrationsPro\\Triggers\\{$name}\\{$name}Controller";
+        }
+
+        return false;
     }
 
     private static function logUnresolvedAction($flowId, $integrationName, $data)
@@ -584,47 +597,10 @@ final class Flow
         );
     }
 
-    /**
-     * Checks a Integration Trigger Exists or not
-     *
-     * @param string $name Name of Trigger
-     *
-     * @return bool
-     */
-    protected static function isTriggerExists($name)
-    {
-        if (class_exists("BitApps\\Integrations\\Triggers\\{$name}\\{$name}Controller")) {
-            return "BitApps\\Integrations\\Triggers\\{$name}\\{$name}Controller";
-        } elseif (class_exists("BitApps\\BTCBI_PRO\\Triggers\\{$name}\\{$name}Controller")) {
-            return "BitApps\\BTCBI_PRO\\Triggers\\{$name}\\{$name}Controller";
-        } elseif (class_exists("BitApps\\IntegrationsPro\\Triggers\\{$name}\\{$name}Controller")) {
-            return "BitApps\\IntegrationsPro\\Triggers\\{$name}\\{$name}Controller";
-        }
-
-        return false;
-    }
-
     private static function updateFlowTrigger($saveStatus)
     {
         if ($saveStatus) {
             StoreInCache::getActiveFlowEntities(true);
-        }
-    }
-
-    /**
-     * Stop a non-administrator from acting on a flow whose action is a custom action.
-     *
-     * Public so callers outside this class that can cause a flow to run (log re-execution)
-     * enforce the same administrator boundary as save/update/delete/toggle.
-     *
-     * @param mixed $flowDetails Raw or decoded flow_details
-     *
-     * @return void
-     */
-    public static function guardCustomActionFlowDetails($flowDetails)
-    {
-        if (self::isCustomActionFlowDetails($flowDetails)) {
-            self::requireCustomActionCapability();
         }
     }
 
@@ -683,19 +659,6 @@ final class Flow
         return self::normalizeActionType($flowDetails->type) === 'CustomAction';
     }
 
-    /**
-     * Canonical form of a flow's action type.
-     *
-     * This MUST stay the single normalizer used by both the capability gate
-     * (isCustomActionFlowDetails) and the dispatcher (execute). When the gate compared the
-     * raw string while execute() normalized it, "Custom Action" and "customAction" both
-     * skipped the administrator check yet still resolved to CustomActionAction — which
-     * include()s a caller-supplied path.
-     *
-     * @param null|string $type
-     *
-     * @return string
-     */
     private static function normalizeActionType($type)
     {
         if (\is_null($type)) {
