@@ -4,8 +4,8 @@ namespace BitApps\Integrations\Triggers\FallbackTrigger;
 
 use BitApps\Integrations\Config;
 use BitApps\Integrations\Core\Util\Common;
-use BitApps\Integrations\Core\Util\FileSystem;
 use BitApps\Integrations\Core\Util\DateTimeHelper;
+use BitApps\Integrations\Core\Util\FileSystem;
 use BitApps\Integrations\Core\Util\Helper;
 use BitApps\Integrations\Core\Util\Post;
 use BitApps\Integrations\Flow\Flow;
@@ -1751,15 +1751,20 @@ final class TriggerFallback
             return false;
         }
 
-        $metaData = Post::getMeta($order_id);
-        $chekoutPageId = (int) $metaData['_wcf_checkout_id'][0];
+        $order = wc_get_order($order_id);
+
+        if (!$order) {
+            return false;
+        }
+
+        $chekoutPageId = (int) $order->get_meta('_wcf_checkout_id');
         $flows = Flow::exists('CartFlow', $chekoutPageId);
 
         if (!$flows) {
             return false;
         }
 
-        $order = wc_get_order($order_id);
+        $metaData = Post::getMeta($order_id);
         $finalData = [];
         foreach ($metaData as $key => $value) {
             $finalData[ltrim($key, '_')] = $value[0];
