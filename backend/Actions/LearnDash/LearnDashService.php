@@ -15,9 +15,7 @@ class LearnDashService
 
     private $_integrationDetails;
 
-    private $quiz_list;
-
-    private $assignment_list;
+    private static $assignment_list;
 
     public function __construct($integrationDetails, $integId)
     {
@@ -30,9 +28,9 @@ class LearnDashService
         return $integrationID = self::$integrationID;
     }
 
-    public function getAssignmentList()
+    public static function getAssignmentList()
     {
-        return $assignment_list = $this->assignment_list;
+        return self::$assignment_list;
     }
 
     public function generateReqDataFromFieldMap($data, $fieldMap)
@@ -103,7 +101,6 @@ class LearnDashService
 
     public static function enrollTheUserInACourse($courseIds, $user_id)
     {
-
         if (!\function_exists('ld_update_course_access')) {
             return __('The function ld_update_course_access does not exist', 'bit-integrations');
         }
@@ -259,7 +256,6 @@ class LearnDashService
         $lessonId,
         $user_id
     ) {
-
         return self::mark_steps_done_for_six($user_id, $lessonId, $courseIds);
     }
 
@@ -279,14 +275,6 @@ class LearnDashService
                 self::mark_quiz_complete($user_id, $course_id);
 
                 learndash_process_mark_complete($user_id, $topic->ID, false, $course_id);
-            }
-        }
-
-        $lesson_quiz_list = learndash_get_lesson_quiz_list($lesson_id, $user_id, $course_id);
-
-        if ($lesson_quiz_list) {
-            foreach ($lesson_quiz_list as $ql) {
-                self::$quiz_list[$ql['post']->ID] = 0;
             }
         }
 
@@ -328,7 +316,6 @@ class LearnDashService
         $lesson_id,
         $user_id
     ) {
-
         $this->mark_steps_incomplete($user_id, $lesson_id, $course_id);
 
         learndash_process_mark_incomplete($user_id, $course_id, $lesson_id, false);
@@ -374,7 +361,6 @@ class LearnDashService
         $topic_id,
         $user_id
     ) {
-
         $topic_quiz_list = learndash_get_lesson_quiz_list($topic_id, $user_id, $course_id);
         if ($topic_quiz_list) {
             foreach ($topic_quiz_list as $ql) {
@@ -403,7 +389,6 @@ class LearnDashService
 
     public function resetQuiz($quiz_id, $user_id)
     {
-
         if ('-1' !== $quiz_id) {
             self::delete_quiz_progress($user_id, $quiz_id);
         }
@@ -533,7 +518,6 @@ class LearnDashService
 
     public static function removeUserAndChildrenFromGroup($group_id, $user_id)
     {
-
         if (!self::is_group_hierarchy_enabled()) {
             $error_message = 'The LearnDash Group hierarchy setting is not enabled.';
             LogHandler::save(self::getIntegrationId(), wp_json_encode(['type' => 'group', 'type_name' => 'remove-user-from-group']), 'error', wp_json_encode($error_message));

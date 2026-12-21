@@ -67,18 +67,6 @@ parameters:
 			path: backend/Actions/Getgist/GetgistService.php
 
 		-
-			message: '#^Static access to instance property BitApps\\Integrations\\Actions\\LearnDash\\LearnDashService\:\:\$quiz_list\.$#'
-			identifier: property.staticAccess
-			count: 1
-			path: backend/Actions/LearnDash/LearnDashService.php
-
-		-
-			message: '#^Static call to instance method BitApps\\Integrations\\Actions\\LearnDash\\LearnDashService\:\:getAssignmentList\(\)\.$#'
-			identifier: method.staticCall
-			count: 1
-			path: backend/Actions/LearnDash/LearnDashService.php
-
-		-
 			message: '#^Undefined variable\: \$quiz_list$#'
 			identifier: variable.undefined
 			count: 1
