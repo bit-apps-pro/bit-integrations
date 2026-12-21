@@ -8,6 +8,7 @@ use BitApps\Integrations\Core\Util\Common;
 use BitApps\Integrations\Core\Util\Post;
 use BitApps\Integrations\Log\LogHandler;
 use LDLMS_DB;
+use LDLMS_Factory_User;
 
 class LearnDashService
 {
@@ -140,8 +141,9 @@ class LearnDashService
         return $apiResponse;
     }
 
-    public static function mark_quiz_complete($user_id, $course_id = null)
+    public static function mark_quiz_complete($user_id, $course_id = null, $quizIds = [])
     {
+        $quiz_list = array_fill_keys($quizIds, 0);
         $quizzes = learndash_get_course_quiz_list($course_id, $user_id);
         if ($quizzes) {
             foreach ($quizzes as $quiz) {
@@ -265,20 +267,13 @@ class LearnDashService
 
         if ($topic_list) {
             foreach ($topic_list as $topic) {
-                $topic_quiz_list = learndash_get_lesson_quiz_list($topic->ID, $user_id, $course_id);
-                if ($topic_quiz_list) {
-                    foreach ($topic_quiz_list as $ql) {
-                        $quiz_list[$ql['post']->ID] = 0;
-                    }
-                }
-
-                self::mark_quiz_complete($user_id, $course_id);
+                self::completeStepQuizzes($topic->ID, $user_id, $course_id);
 
                 learndash_process_mark_complete($user_id, $topic->ID, false, $course_id);
             }
         }
 
-        self::mark_quiz_complete($user_id, $course_id);
+        self::completeStepQuizzes($lesson_id, $user_id, $course_id);
 
         return learndash_process_mark_complete($user_id, $lesson_id, false, $course_id);
     }
@@ -920,5 +915,22 @@ class LearnDashService
         }
 
         return $apiResponse;
+    }
+
+    private static function completeStepQuizzes($stepId, $userId, $courseId)
+    {
+        $quizIds = [];
+
+        foreach (learndash_get_lesson_quiz_list($stepId, $userId, $courseId) ?: [] as $quiz) {
+            $quizIds[] = $quiz['post']->ID;
+        }
+
+        self::mark_quiz_complete($userId, $courseId, $quizIds);
+
+        // LearnDash caches progress per request and refuses to complete a step whose quizzes still look incomplete.
+        if (class_exists(LDLMS_Factory_User::class)) {
+            LDLMS_Factory_User::quiz_progress($userId, true);
+            LDLMS_Factory_User::course_progress($userId, true);
+        }
     }
 }
