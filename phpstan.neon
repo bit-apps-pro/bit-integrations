@@ -1,0 +1,23 @@
+includes:
+    - phpstan-baseline.neon
+
+parameters:
+    level: 0
+    tmpDir: build/phpstan
+    parallel:
+        maximumNumberOfProcesses: 8
+    phpVersion: 70400
+    reportUnmatchedIgnoredErrors: false
+    paths:
+        - backend
+        - views
+        - bitwpfi.php
+    scanDirectories:
+        - vendor/bitapps
+    ignoreErrors:
+        # Classes and functions of WordPress plugins that are not installed here.
+        -
+            identifier: function.notFound
+        -
+            message: '#(unknown class|[Cc]lass|invalid type|invalid return type) \\?(?!BitApps\\Integrations)#'
+            identifier: class.notFound

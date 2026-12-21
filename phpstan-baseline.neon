@@ -1,0 +1,481 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Acumbamail\\AcumbamailService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/Acumbamail/AcumbamailService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Affiliate\\AffiliateService\:\:\$assignment_list\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/Affiliate/AffiliateService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\BitForm\\BitFormHelper\:\:\$baseUrl\.$#'
+			identifier: property.notFound
+			count: 3
+			path: backend/Actions/BitForm/BitFormHelper.php
+
+		-
+			message: '#^Undefined variable\: \$allBoardResponse$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/Actions/BitForm/BitFormHelper.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\BitForm\\BitFormService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/BitForm/BitFormService.php
+
+		-
+			message: '#^Undefined variable\: \$reply_author$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/Actions/BuddyBoss/BuddyBossService.php
+
+		-
+			message: '#^Undefined variable\: \$apiResponse$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/Actions/Drip/DripHelper.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Dropbox\\DropboxAction\:\:\$_integrationID\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/Dropbox/DropboxAction.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\EmailOctopus\\EmailOctopusService\:\:\$_authToken\.$#'
+			identifier: property.notFound
+			count: 3
+			path: backend/Actions/EmailOctopus/EmailOctopusService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\EmailOctopus\\EmailOctopusService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/EmailOctopus/EmailOctopusService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Getgist\\GetgistService\:\:\$_integrationID\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/Getgist/GetgistService.php
+
+		-
+			message: '#^Static access to instance property BitApps\\Integrations\\Actions\\LearnDash\\LearnDashService\:\:\$quiz_list\.$#'
+			identifier: property.staticAccess
+			count: 1
+			path: backend/Actions/LearnDash/LearnDashService.php
+
+		-
+			message: '#^Static call to instance method BitApps\\Integrations\\Actions\\LearnDash\\LearnDashService\:\:getAssignmentList\(\)\.$#'
+			identifier: method.staticCall
+			count: 1
+			path: backend/Actions/LearnDash/LearnDashService.php
+
+		-
+			message: '#^Undefined variable\: \$quiz_list$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/Actions/LearnDash/LearnDashService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\MailBluster\\MailBlusterService\:\:\$_defaultHeader\.$#'
+			identifier: property.notFound
+			count: 2
+			path: backend/Actions/MailBluster/MailBlusterService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\MailBluster\\MailBlusterService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/MailBluster/MailBlusterService.php
+
+		-
+			message: '#^Access to an undefined property \$this\(BitApps\\Integrations\\Actions\\MailRelay\\MailRelayService\)\:\:\$_defaultHeader\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/MailRelay/MailRelayService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\MailRelay\\MailRelayService\:\:\$_defaultHeader\.$#'
+			identifier: property.notFound
+			count: 3
+			path: backend/Actions/MailRelay/MailRelayService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\MailRelay\\MailRelayService\:\:\$_domainName\.$#'
+			identifier: property.notFound
+			count: 2
+			path: backend/Actions/MailRelay/MailRelayService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\MailRelay\\MailRelayService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/MailRelay/MailRelayService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Mailjet\\MailjetService\:\:\$_defaultHeader\.$#'
+			identifier: property.notFound
+			count: 4
+			path: backend/Actions/Mailjet/MailjetService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Mailjet\\MailjetService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/Mailjet/MailjetService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Mailup\\MailupService\:\:\$_defaultHeader\.$#'
+			identifier: property.notFound
+			count: 2
+			path: backend/Actions/Mailup/MailupService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Mailup\\MailupService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/Mailup/MailupService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Moosend\\MoosendService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/Moosend/MoosendService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Notion\\NotionService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/Notion/NotionService.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''Content\-type'' \(''Content\-type'', ''Content\-type''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Actions/PerfexCRM/PerfexCRMService.php
+
+		-
+			message: '#^Undefined variable\: \$attach_type$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/Actions/PropovoiceCRM/PropovoiceCRMFilesService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Rapidmail\\RapidmailService\:\:\$integrationDetails\.$#'
+			identifier: property.notFound
+			count: 2
+			path: backend/Actions/Rapidmail/RapidmailService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Selzy\\SelzyService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/Selzy/SelzyService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\SendFox\\SendFoxService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/SendFox/SendFoxService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\SendGrid\\SendGridService\:\:\$_defaultHeader\.$#'
+			identifier: property.notFound
+			count: 3
+			path: backend/Actions/SendGrid/SendGridService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\SendGrid\\SendGridService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/SendGrid/SendGridService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Smaily\\SmailyService\:\:\$_defaultHeader\.$#'
+			identifier: property.notFound
+			count: 3
+			path: backend/Actions/Smaily/SmailyService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Smaily\\SmailyService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 2
+			path: backend/Actions/Smaily/SmailyService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Smaily\\SmailyService\:\:\$_subDomainName\.$#'
+			identifier: property.notFound
+			count: 2
+			path: backend/Actions/Smaily/SmailyService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Smaily\\SmailyService\:\:\$apiUserName\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/Smaily/SmailyService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Smaily\\SmailyService\:\:\$apiUserPassword\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/Smaily/SmailyService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Twilio\\TwilioService\:\:\$_from_num\.$#'
+			identifier: property.notFound
+			count: 2
+			path: backend/Actions/Twilio/TwilioService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Twilio\\TwilioService\:\:\$_sid\.$#'
+			identifier: property.notFound
+			count: 2
+			path: backend/Actions/Twilio/TwilioService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Twilio\\TwilioService\:\:\$_token\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/Twilio/TwilioService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\Vbout\\VboutService\:\:\$_integrationDetails\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/Vbout/VboutService.php
+
+		-
+			message: '#^Undefined variable\: \$id$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/Actions/WooCommerce/WooCommerceService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\ZohoBigin\\ZohoBiginService\:\:\$_integID\.$#'
+			identifier: property.notFound
+			count: 12
+			path: backend/Actions/ZohoBigin/ZohoBiginService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\ZohoCRM\\ZohoCRMFilesService\:\:\$_integId\.$#'
+			identifier: property.notFound
+			count: 3
+			path: backend/Actions/ZohoCRM/ZohoCRMFilesService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\ZohoCampaigns\\ZohoCampaignsService\:\:\$_integrationID\.$#'
+			identifier: property.notFound
+			count: 4
+			path: backend/Actions/ZohoCampaigns/ZohoCampaignsService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\ZohoDesk\\ZohoDeskService\:\:\$_apiDomain\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/ZohoDesk/ZohoDeskService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\ZohoDesk\\ZohoDeskService\:\:\$_integrationID\.$#'
+			identifier: property.notFound
+			count: 7
+			path: backend/Actions/ZohoDesk/ZohoDeskService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\ZohoMarketingHub\\ZohoMarketingHubAction\:\:\$_formID\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/ZohoMarketingHub/ZohoMarketingHubAction.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\ZohoMarketingHub\\ZohoMarketingHubService\:\:\$_integrationID\.$#'
+			identifier: property.notFound
+			count: 4
+			path: backend/Actions/ZohoMarketingHub/ZohoMarketingHubService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\ZohoRecruit\\ZohoRecruitAction\:\:\$_formID\.$#'
+			identifier: property.notFound
+			count: 1
+			path: backend/Actions/ZohoRecruit/ZohoRecruitAction.php
+
+		-
+			message: '#^Undefined variable\: \$entryID$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/Actions/ZohoRecruit/ZohoRecruitAction.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\ZohoRecruit\\ZohoRecruitFilesService\:\:\$_dataCenter\.$#'
+			identifier: property.notFound
+			count: 3
+			path: backend/Actions/ZohoRecruit/ZohoRecruitFilesService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\ZohoRecruit\\ZohoRecruitService\:\:\$_dataCenter\.$#'
+			identifier: property.notFound
+			count: 3
+			path: backend/Actions/ZohoRecruit/ZohoRecruitService.php
+
+		-
+			message: '#^Access to an undefined property BitApps\\Integrations\\Actions\\ZohoRecruit\\ZohoRecruitService\:\:\$_integrationID\.$#'
+			identifier: property.notFound
+			count: 7
+			path: backend/Actions/ZohoRecruit/ZohoRecruitService.php
+
+		-
+			message: '#^Callback expects 2 parameters, \$accepted_args is set to 3\.$#'
+			identifier: arguments.count
+			count: 1
+			path: backend/Admin/Admin_Bar.php
+
+		-
+			message: '#^Undefined variable\: \$data_to_update$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/Core/Database/Model.php
+
+		-
+			message: '#^Undefined variable\: \$result$#'
+			identifier: variable.undefined
+			count: 1
+			path: backend/Core/Database/Model.php
+
+		-
+			message: '#^Found usage of constant DISALLOW_FILE_MODS\. Use wp_is_file_mod_allowed\(\) instead\.$#'
+			identifier: phpstanWP.wpConstant.fetch
+			count: 1
+			path: backend/Core/Util/CustomFuncValidator.php
+
+		-
+			message: '#^Result of function do_action \(void\) is used\.$#'
+			identifier: function.void
+			count: 1
+			path: backend/Core/Util/Hooks.php
+
+		-
+			message: '#^Regex pattern is invalid\: Compilation failed\: unmatched closing parenthesis at offset 34 in pattern\: /\[0\-9\]\{1,2\}\\\.\[0\-9\]\{1,2\}\\\.\[0\-9\]\{1,3\}\)/i$#'
+			identifier: regexp.pattern
+			count: 1
+			path: backend/Core/Util/IpTool.php
+
+		-
+			message: '#^Regex pattern is invalid\: Unknown modifier ''\('' in pattern\: /\(msproxy\)/\(\[0\-9\]\{1,2\}\.\[0\-9\]\{1,2\}\)/i$#'
+			identifier: regexp.pattern
+			count: 1
+			path: backend/Core/Util/IpTool.php
+
+		-
+			message: '#^Regex pattern is invalid\: Unknown modifier ''\('' in pattern\: /\(webtv\)/\(\[0\-9\]\{1,2\}\\\.\[0\-9\]\{1,2\}\)/i$#'
+			identifier: regexp.pattern
+			count: 1
+			path: backend/Core/Util/IpTool.php
+
+		-
+			message: '#^Result of static method BitApps\\Integrations\\Core\\Util\\IpTool\:\:_getOS\(\) \(void\) is used\.$#'
+			identifier: staticMethod.void
+			count: 1
+			path: backend/Core/Util/IpTool.php
+
+		-
+			message: '#^Class BitApps\\Integrations\\Plugin does not have a constructor and must be instantiated without any parameters\.$#'
+			identifier: new.noConstructor
+			count: 1
+			path: backend/Plugin.php
+
+		-
+			message: '#^Method BitApps\\Integrations\\Plugin\:\:deleteIntegrationLog\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: backend/Plugin.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''academy_quizzes/api/after_quiz_attempt_finished'' \(''academy_quizzes/api/after_quiz_attempt_finished'', ''academy_quizzes/api/after_quiz_attempt_finished''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/FallbackHooks.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''affwp_set_affiliate_status'' \(''affwp_set_affiliate_status'', ''affwp_set_affiliate_status''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/FallbackHooks.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''affwp_set_referral_status'' \(''affwp_set_referral_status'', ''affwp_set_referral_status''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/FallbackHooks.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''arm_after_add_new_user'' \(''arm_after_add_new_user'', ''arm_after_add_new_user''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/FallbackHooks.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''edd_complete_purchase'' \(''edd_complete_purchase'', ''edd_complete_purchase''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/FallbackHooks.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''gamipress_award_achievement'' \(''gamipress_award_achievement'', ''gamipress_award_achievement''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/FallbackHooks.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''mepr\-event\-transaction\-completed'' \(''mepr\-event\-transaction\-completed'', ''mepr\-event\-transaction\-completed''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/FallbackHooks.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''mepr_subscription_transition_status'' \(''mepr_subscription_transition_status'', ''mepr_subscription_transition_status''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/FallbackHooks.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''pafe/form_builder/new_record_v2'' \(''pafe/form_builder/new_record_v2'', ''pafe/form_builder/new_record_v2''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/FallbackHooks.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''pmpro_after_change_membership_level'' \(''pmpro_after_change_membership_level'', ''pmpro_after_change_membership_level''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/FallbackHooks.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''set_user_role'' \(''set_user_role'', ''set_user_role''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/FallbackHooks.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''tutor_quiz/attempt_ended'' \(''tutor_quiz/attempt_ended'', ''tutor_quiz/attempt_ended''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/FallbackHooks.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''updated_post_meta'' \(''updated_post_meta'', ''updated_post_meta''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/FallbackHooks.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''order_paid_amount'' \(''order_paid_amount'', ''order_paid_amount''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: backend/Triggers/FallbackTrigger/TriggerFallback.php

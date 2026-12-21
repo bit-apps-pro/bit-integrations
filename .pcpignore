@@ -33,6 +33,8 @@ locale.pot
 manifest.json
 package.json
 php-cs-fixer.phar
+phpstan-baseline.neon
+phpstan.neon
 pnpm-lock.yaml
 pnpm-workspace.yaml
 vite.config.js

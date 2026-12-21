@@ -44,3 +44,7 @@ pre-push:
       glob: '**/*.php'
       run: composer version-checker
       fail_text: 'PHP compatibility check failed. If phpcs is missing, run "composer install".'
+    phpstan:
+      glob: '**/*.php'
+      run: composer phpstan
+      fail_text: 'PHPStan found new errors. If phpstan is missing, run "composer install".'
