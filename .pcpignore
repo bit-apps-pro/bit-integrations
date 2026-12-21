@@ -21,12 +21,14 @@ languages/
 .prettierrc
 CLAUDE.md
 LICENSE
+commitlint.config.js
 composer.lock
 deprecated.md
 eslint.config.js
 external-services.md
 gettext-parser.config.js
 jsconfig.json
+lefthook.yml
 locale.pot
 manifest.json
 package.json

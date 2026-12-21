@@ -1,0 +1,46 @@
+glob_matcher: doublestar
+
+pre-commit:
+  skip:
+    - merge
+    - rebase
+  commands:
+    pretty:
+      priority: 1
+      glob: 'frontend/src/**/*.{js,jsx,css,scss,json}'
+      run: node_modules/.bin/prettier --write {staged_files}
+      stage_fixed: true
+    php-cs-fixer:
+      priority: 1
+      glob: '{backend,views}/**/*.php'
+      run: vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.php --path-mode=intersection {staged_files}
+      stage_fixed: true
+      fail_text: 'php-cs-fixer failed. If vendor/bin is missing, run "composer install".'
+    lint:
+      priority: 2
+      glob: 'frontend/src/**/*.{js,jsx}'
+      run: node_modules/.bin/eslint --max-warnings=0 {staged_files}
+    php-syntax:
+      priority: 2
+      glob: '**/*.php'
+      run: printf '%s\0' {staged_files} | xargs -0 -n1 -P8 php -l
+
+commit-msg:
+  commands:
+    commit-lint:
+      run: node_modules/.bin/commitlint --edit {1}
+      fail_text: 'Use "type(scope): subject", e.g. "fix(flow): keep empty values". If commitlint is missing, run "pnpm install".'
+
+pre-push:
+  parallel: true
+  commands:
+    lint:
+      glob: 'frontend/src/**/*.{js,jsx}'
+      run: node_modules/.bin/eslint frontend/src --max-warnings=0 --concurrency=4
+    php-syntax:
+      glob: '**/*.php'
+      run: find backend views bitwpfi.php -name '*.php' -print0 | xargs -0 -n1 -P8 php -l
+    php-compatibility:
+      glob: '**/*.php'
+      run: composer version-checker
+      fail_text: 'PHP compatibility check failed. If phpcs is missing, run "composer install".'
