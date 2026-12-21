@@ -97,7 +97,7 @@ export default function LatePointIntegLayout({
         draftConf.field_map = generateMappedField(draftConf.latePointFields)
       })
     )
-  // The effect above fetches the lists this action needs.
+    // The effect above fetches the lists this action needs.
   }
 
   const renderFetchedSelect = (label, confKey, listKey, refresher, tooltip, multi = false) => (

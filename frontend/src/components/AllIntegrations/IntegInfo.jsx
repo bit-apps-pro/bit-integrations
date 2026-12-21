@@ -920,13 +920,7 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
         />
       )
     case 'SalonBookingSystem':
-      return (
-        <SalonBookingSystemAuthorization
-          salonBookingSystemConf={integrationConf}
-          step={1}
-          isInfo
-        />
-      )
+      return <SalonBookingSystemAuthorization salonBookingSystemConf={integrationConf} step={1} isInfo />
     case 'QuizMaker':
       return <QuizMakerAuthorization quizMakerConf={integrationConf} step={1} isInfo />
     case 'Maileroo':

@@ -81,7 +81,10 @@ export default function SendPulseFieldMap({ i, formFields, field, sendPulseConf,
       </div>
       {!isRequired && (
         <>
-          <button onClick={() => addFieldMap(i, sendPulseConf, setSendPulseConf)} className="icn-btn sh-sm ml-2" type="button">
+          <button
+            onClick={() => addFieldMap(i, sendPulseConf, setSendPulseConf)}
+            className="icn-btn sh-sm ml-2"
+            type="button">
             +
           </button>
           <button
