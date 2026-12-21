@@ -1,0 +1,96 @@
+<?php
+
+namespace BitApps\Integrations\Actions\SureContact;
+
+use BitApps\Integrations\Authorization\AuthorizationFactory;
+use BitApps\Integrations\Core\Http\ApiClient;
+use BitApps\Integrations\Core\Http\ApiResponse;
+
+class SureContactHelper
+{
+    public function getLists($queryParams)
+    {
+        $lists = [];
+
+        foreach (self::fetchList($queryParams, 'lists') as $list) {
+            $lists[] = (object) [
+                'listId'   => ApiResponse::getValue($list, 'uuid') ?? '',
+                'listName' => ApiResponse::getValue($list, 'name') ?? '',
+            ];
+        }
+
+        wp_send_json_success($lists, 200);
+    }
+
+    public function getTags($queryParams)
+    {
+        $tags = [];
+
+        foreach (self::fetchList($queryParams, 'tags') as $tag) {
+            $tags[] = (object) [
+                'tagId'   => ApiResponse::getValue($tag, 'uuid') ?? '',
+                'tagName' => ApiResponse::getValue($tag, 'name') ?? '',
+            ];
+        }
+
+        wp_send_json_success($tags, 200);
+    }
+
+    public static function failureReason($response): ?string
+    {
+        if (!$response->success()) {
+            return $response->getError()
+                ?: self::bodyMessage($response)
+                ?: __('Could not reach SureContact', 'bit-integrations');
+        }
+
+        return null;
+    }
+
+    public static function client($connectionId): ?ApiClient
+    {
+        $connection = AuthorizationFactory::getConnectionHandler($connectionId);
+
+        if ($connection === null) {
+            return null;
+        }
+
+        $apiClient = new ApiClient($connection);
+        $apiClient->setBaseURL('https://api.surecontact.com/api/v1/public');
+        $apiClient->setHeaders(
+            [
+                'Accept'       => 'application/json',
+                'Content-Type' => 'application/json',
+            ]
+        );
+
+        return $apiClient;
+    }
+
+    private static function bodyMessage($response): ?string
+    {
+        $message = $response->getBodyValue('message');
+
+        return \is_string($message) && $message !== '' ? $message : null;
+    }
+
+    private static function fetchList($queryParams, $path)
+    {
+        $client = self::client($queryParams->connection_id ?? 0);
+
+        if ($client === null) {
+            wp_send_json_error(__('Select a connection with an API Key first', 'bit-integrations'), 400);
+        }
+
+        $response = $client->get($path . '?per_page=100');
+        $failure = self::failureReason($response);
+
+        if ($failure !== null) {
+            wp_send_json_error($failure, 400);
+        }
+
+        $rows = $response->getBodyValue('data');
+
+        return \is_array($rows) ? $rows : [];
+    }
+}
