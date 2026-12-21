@@ -554,23 +554,6 @@ final class Flow
     }
 
     /**
-     * Stop a non-administrator from acting on a flow whose action is a custom action.
-     *
-     * Public so callers outside this class that can cause a flow to run (log re-execution)
-     * enforce the same administrator boundary as save/update/delete/toggle.
-     *
-     * @param mixed $flowDetails Raw or decoded flow_details
-     *
-     * @return void
-     */
-    public static function guardCustomActionFlowDetails($flowDetails)
-    {
-        if (self::isCustomActionFlowDetails($flowDetails)) {
-            self::requireCustomActionCapability();
-        }
-    }
-
-    /**
      * Checks a Integration Action Exists or not
      *
      * @param string $name Name of Action
@@ -580,6 +563,25 @@ final class Flow
     protected static function isActionExists($name)
     {
         return ActionResolver::resolve($name);
+    }
+
+    private static function logUnresolvedAction($flowId, $integrationName, $data)
+    {
+        $throttleKey = Config::withPrefix("unresolved_action_{$flowId}");
+
+        if (get_transient($throttleKey)) {
+            return;
+        }
+
+        set_transient($throttleKey, 1, HOUR_IN_SECONDS);
+
+        LogHandler::save(
+            $flowId,
+            ['type' => 'dispatch', 'type_name' => $integrationName],
+            'error',
+            new WP_Error('ACTION_NOT_FOUND', __('Integration handler not found', 'bit-integrations')),
+            $data
+        );
     }
 
     /**
@@ -602,29 +604,27 @@ final class Flow
         return false;
     }
 
-    private static function logUnresolvedAction($flowId, $integrationName, $data)
-    {
-        $throttleKey = Config::withPrefix("unresolved_action_{$flowId}");
-
-        if (get_transient($throttleKey)) {
-            return;
-        }
-
-        set_transient($throttleKey, 1, HOUR_IN_SECONDS);
-
-        LogHandler::save(
-            $flowId,
-            ['type' => 'dispatch', 'type_name' => $integrationName],
-            'error',
-            new WP_Error('ACTION_NOT_FOUND', __('Integration handler not found', 'bit-integrations')),
-            $data
-        );
-    }
-
     private static function updateFlowTrigger($saveStatus)
     {
         if ($saveStatus) {
             StoreInCache::getActiveFlowEntities(true);
+        }
+    }
+
+    /**
+     * Stop a non-administrator from acting on a flow whose action is a custom action.
+     *
+     * Public so callers outside this class that can cause a flow to run (log re-execution)
+     * enforce the same administrator boundary as save/update/delete/toggle.
+     *
+     * @param mixed $flowDetails Raw or decoded flow_details
+     *
+     * @return void
+     */
+    public static function guardCustomActionFlowDetails($flowDetails)
+    {
+        if (self::isCustomActionFlowDetails($flowDetails)) {
+            self::requireCustomActionCapability();
         }
     }
 
@@ -683,6 +683,19 @@ final class Flow
         return self::normalizeActionType($flowDetails->type) === 'CustomAction';
     }
 
+    /**
+     * Canonical form of a flow's action type.
+     *
+     * This MUST stay the single normalizer used by both the capability gate
+     * (isCustomActionFlowDetails) and the dispatcher (execute). When the gate compared the
+     * raw string while execute() normalized it, "Custom Action" and "customAction" both
+     * skipped the administrator check yet still resolved to CustomActionAction — which
+     * include()s a caller-supplied path.
+     *
+     * @param null|string $type
+     *
+     * @return string
+     */
     private static function normalizeActionType($type)
     {
         if (\is_null($type)) {
