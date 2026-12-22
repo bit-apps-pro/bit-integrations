@@ -20,6 +20,7 @@ jobs:
       SVN_URL: https://plugins.svn.wordpress.org/bit-integrations
       SVN_DIR: ${{ github.workspace }}/../svn-bit-integrations
       BUILD_DIR: ${{ github.workspace }}/build/bit-integrations
+      TEST_ACTION: ${{ github.event_name != 'release' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -36,204 +37,65 @@ jobs:
           cache: 'pnpm'
           cache-dependency-path: 'pnpm-lock.yaml'
 
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      - uses: actions/cache@v5
-        name: Setup pnpm cache
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-
       - name: Install frontend dependencies
-        run: |
-          pnpm install
+        run: pnpm install
 
-      - name: Check for SVN
-        id: check_svn
-        run: |
-          if ! command -v svn &> /dev/null || ! command -v svnmucc &> /dev/null; then
-            echo "SVN not found, installing..."
-            sudo apt-get update
-            sudo apt-get install -y subversion
-          else
-            echo "SVN is already installed."
-          fi
-          mkdir -p ~/.subversion
-          printf '[global]\nhttp-timeout = 3600\n' > ~/.subversion/servers
+      - name: Setup SVN
+        run: bash .github/wporg-deploy.sh setup-svn
 
       - name: Setup PHP
-        id: setup-php
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.x'
           tools: composer:v2, wp-cli
 
-      - name: Determine if this is a release or push
-        id: set-test-action
-        run: |
-          if [[ "${{ github.event_name }}" == "release" ]]; then
-            echo "TEST_ACTION=false" >> $GITHUB_ENV
-          else
-            echo "TEST_ACTION=true" >> $GITHUB_ENV
-          fi
-
       - name: Build
-        id: build-plugin
-        run: |
-          bash .github/build
-          if [ -d "$BUILD_DIR" ]; then
-            echo "free_exists=true" >> "${GITHUB_OUTPUT}"
-          else
-            echo "free_exists=false" >> "${GITHUB_OUTPUT}"
-          fi
+        run: bash .github/build
 
       - name: Resolve version
-        if: steps.build-plugin.outputs.free_exists == 'true'
-        run: |
-          STABLE_TAG=$(grep -m1 -i '^Stable tag:' "$BUILD_DIR/readme.txt" | sed 's/^[^:]*:[[:space:]]*//' | tr -d '\r[:space:]')
-          HEADER_VERSION=$(grep -m1 -E '^[[:space:]]*\*?[[:space:]]*Version:' "$BUILD_DIR/bitwpfi.php" | sed 's/.*Version:[[:space:]]*//' | tr -d '\r[:space:]')
-          CONST_VERSION=$(grep -m1 -oE "const VERSION = '[^']+'" "$BUILD_DIR/backend/Config.php" | cut -d"'" -f2)
-          LEGACY_VERSION=$(grep -m1 -oE "define\('BTCBI_VERSION', '[^']+'\)" "$BUILD_DIR/bitwpfi.php" | cut -d"'" -f4)
-          if [[ "${{ github.event_name }}" == "release" ]]; then
-            VERSION="${GITHUB_REF#refs/tags/}"
-            VERSION="${VERSION#v}"
-          else
-            VERSION="$STABLE_TAG"
-          fi
-          for pair in "readme.txt Stable tag:$STABLE_TAG" "bitwpfi.php Version:$HEADER_VERSION" "Config::VERSION:$CONST_VERSION" "BTCBI_VERSION:$LEGACY_VERSION"; do
-            if [[ "${pair##*:}" != "$VERSION" ]]; then
-              echo "::error::${pair%:*} is '${pair##*:}', expected '$VERSION'"
-              exit 1
-            fi
-          done
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "Deploying version $VERSION (dry run: $TEST_ACTION)"
+        run: bash .github/wporg-deploy.sh resolve-version
 
       - name: Checkout WordPress.org SVN
-        if: steps.build-plugin.outputs.free_exists == 'true'
-        run: |
-          svn checkout --depth immediates "$SVN_URL" "$SVN_DIR"
-          cd "$SVN_DIR"
-          svn update --set-depth infinity assets
-          svn update --set-depth infinity trunk
-          svn update --set-depth immediates tags
+        run: bash .github/wporg-deploy.sh checkout
 
       - name: Check for an existing version tag
-        if: steps.build-plugin.outputs.free_exists == 'true'
-        run: |
-          EXISTING_TAGS=$(svn ls "$SVN_URL/tags/")
-          if ! grep -qxF "$VERSION/" <<< "$EXISTING_TAGS"; then
-            echo "TAG_EXISTS=false" >> "$GITHUB_ENV"
-            exit 0
-          fi
-          rm -rf "$RUNNER_TEMP/existing-tag"
-          svn export -q "$SVN_URL/tags/$VERSION" "$RUNNER_TEMP/existing-tag"
-          if ! diff -rq "$BUILD_DIR" "$RUNNER_TEMP/existing-tag"; then
-            echo "::error::tags/$VERSION already exists and differs from this build. Remove it from SVN by hand before deploying again."
-            exit 1
-          fi
-          echo "tags/$VERSION already exists and matches the build."
-          echo "TAG_EXISTS=true" >> "$GITHUB_ENV"
+        run: bash .github/wporg-deploy.sh check-existing-tag
 
       - name: Commit 1 - trunk files except readme.txt
-        if: steps.build-plugin.outputs.free_exists == 'true' && env.TAG_EXISTS == 'false'
+        if: env.TAG_EXISTS == 'false'
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-        run: |
-          cd "$SVN_DIR"
-          TRUNK_VERSION=$(grep -m1 -E '^[[:space:]]*\*?[[:space:]]*Version:' trunk/bitwpfi.php | sed 's/.*Version:[[:space:]]*//' | tr -d '\r[:space:]')
-          if [[ "$(printf '%s\n%s\n' "$TRUNK_VERSION" "$VERSION" | sort -V | tail -1)" != "$VERSION" ]]; then
-            echo "::error::trunk holds $TRUNK_VERSION, newer than $VERSION; not overwriting it."
-            exit 1
-          fi
-          rsync -rc "$BUILD_DIR/" trunk/ --delete --exclude=/readme.txt
-          if [[ -d "$GITHUB_WORKSPACE/.wordpress-org/" ]]; then
-            rsync -rc "$GITHUB_WORKSPACE/.wordpress-org/" assets/ --delete
-          fi
-          svn add . --force > /dev/null
-          svn status | { grep '^\!' || true; } | sed 's/! *//' | xargs -r -I% svn rm %@ > /dev/null
-          for ext in png:image/png jpg:image/jpeg gif:image/gif svg:image/svg+xml; do
-            find assets -maxdepth 1 -name "*.${ext%%:*}" -exec svn propset -q svn:mime-type "${ext#*:}" {} + || true
-          done
-          svn update
-          echo "Changes: $(svn status | wc -l)"
-          if [[ "$TEST_ACTION" == "true" ]]; then
-            echo "Dry run: not committing."
-            exit 0
-          fi
-          if [[ -z "$(svn status)" ]]; then
-            echo "Nothing to commit."
-            exit 0
-          fi
-          printf '%s' "$SVN_PASSWORD" | svn commit -m "Update trunk files for version $VERSION from GitHub" \
-            --no-auth-cache --non-interactive --username "$SVN_USERNAME" --password-from-stdin
+        run: bash .github/wporg-deploy.sh commit-trunk
 
       - name: Commit 2 - create the version tag with its readme.txt
-        if: steps.build-plugin.outputs.free_exists == 'true' && env.TAG_EXISTS == 'false' && env.TEST_ACTION == 'false'
+        if: env.TAG_EXISTS == 'false' && env.TEST_ACTION == 'false'
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-        run: |
-          printf '%s' "$SVN_PASSWORD" | svnmucc -m "Tagging version $VERSION" \
-            --no-auth-cache --non-interactive --username "$SVN_USERNAME" --password-from-stdin \
-            cp HEAD "$SVN_URL/trunk" "$SVN_URL/tags/$VERSION" \
-            put "$BUILD_DIR/readme.txt" "$SVN_URL/tags/$VERSION/readme.txt"
+        run: bash .github/wporg-deploy.sh create-tag
 
       - name: Verify the version tag matches the build
-        if: steps.build-plugin.outputs.free_exists == 'true' && env.TEST_ACTION == 'false'
-        run: |
-          rm -rf "$RUNNER_TEMP/tag-export"
-          svn export -q "$SVN_URL/tags/$VERSION" "$RUNNER_TEMP/tag-export"
-          diff -rq "$BUILD_DIR" "$RUNNER_TEMP/tag-export"
+        if: env.TEST_ACTION == 'false'
+        run: bash .github/wporg-deploy.sh verify-tag
 
       - name: Commit 3 - readme.txt in trunk (release goes live)
-        if: steps.build-plugin.outputs.free_exists == 'true' && env.TEST_ACTION == 'false'
+        if: env.TEST_ACTION == 'false'
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-        run: |
-          cd "$SVN_DIR"
-          svn update trunk
-          TRUNK_VERSION=$(grep -m1 -E '^[[:space:]]*\*?[[:space:]]*Version:' trunk/bitwpfi.php | sed 's/.*Version:[[:space:]]*//' | tr -d '\r[:space:]')
-          if [[ "$TRUNK_VERSION" != "$VERSION" ]]; then
-            echo "::error::trunk holds $TRUNK_VERSION, not $VERSION; not moving the Stable tag."
-            exit 1
-          fi
-          cp "$BUILD_DIR/readme.txt" trunk/readme.txt
-          if [[ -z "$(svn status trunk)" ]]; then
-            echo "Trunk readme is already current."
-            exit 0
-          fi
-          printf '%s' "$SVN_PASSWORD" | svn commit trunk -m "Update to version $VERSION from GitHub" \
-            --no-auth-cache --non-interactive --username "$SVN_USERNAME" --password-from-stdin
+        run: bash .github/wporg-deploy.sh commit-readme
 
       - name: Confirm the Stable tag
-        if: steps.build-plugin.outputs.free_exists == 'true' && env.TEST_ACTION == 'false'
-        run: |
-          LIVE_TAG=$(svn cat "$SVN_URL/trunk/readme.txt" | grep -m1 -i '^Stable tag:' | sed 's/^[^:]*:[[:space:]]*//' | tr -d '\r[:space:]')
-          if [[ "$LIVE_TAG" != "$VERSION" ]]; then
-            echo "::error::trunk readme Stable tag is '$LIVE_TAG', expected '$VERSION'"
-            exit 1
-          fi
-          echo "Stable tag: $LIVE_TAG"
+        if: env.TEST_ACTION == 'false'
+        run: bash .github/wporg-deploy.sh confirm-stable-tag
 
       - name: Build zip
-        if: steps.build-plugin.outputs.free_exists == 'true'
         id: zip
-        run: |
-          cd "$(dirname "$BUILD_DIR")"
-          zip -qr "$GITHUB_WORKSPACE/$PLUGIN_SLUG.zip" "$(basename "$BUILD_DIR")"
-          echo "zip-path=$GITHUB_WORKSPACE/$PLUGIN_SLUG.zip" >> "$GITHUB_OUTPUT"
+        run: bash .github/wporg-deploy.sh build-zip
 
       - name: Upload release asset
-        if: steps.build-plugin.outputs.free_exists == 'true' && github.event_name == 'release'
+        if: github.event_name == 'release'
         uses: softprops/action-gh-release@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
