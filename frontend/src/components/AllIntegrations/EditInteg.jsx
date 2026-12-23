@@ -206,6 +206,7 @@ const EditQuizAndSurveyMaster = lazy(() => import('./QuizAndSurveyMaster/EditQui
 const EditElementsKit = lazy(() => import('./ElementsKit/EditElementsKit'))
 const EditCharitable = lazy(() => import('./Charitable/EditCharitable'))
 const EditTablePress = lazy(() => import('./TablePress/EditTablePress'))
+const EditCodeSnippets = lazy(() => import('./CodeSnippets/EditCodeSnippets'))
 const EditWpActivityLog = lazy(() => import('./WpActivityLog/EditWpActivityLog'))
 const EditDoubleScaleCrm = lazy(() => import('./DoubleScaleCrm/EditDoubleScaleCrm'))
 const EditPointics = lazy(() => import('./Pointics/EditPointics'))
@@ -742,6 +743,8 @@ const IntegType = memo(({ allIntegURL, flow }) => {
       return <EditCharitable allIntegURL={allIntegURL} />
     case 'TablePress':
       return <EditTablePress allIntegURL={allIntegURL} />
+    case 'CodeSnippets':
+      return <EditCodeSnippets allIntegURL={allIntegURL} />
     case 'WpActivityLog':
       return <EditWpActivityLog allIntegURL={allIntegURL} />
     case 'DoubleScaleCrm':

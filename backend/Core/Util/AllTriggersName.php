@@ -46,6 +46,7 @@ final class AllTriggersName
             'CustomTrigger'                         => ['name' => 'Custom Trigger',  'isPro' => true, 'is_active' => false],
             'ClickWhale'                            => ['name' => 'ClickWhale',  'isPro' => true, 'is_active' => false],
             'Coblocks'                              => ['name' => 'CoBlocks Form',  'isPro' => true, 'is_active' => false],
+            'CodeSnippets'                          => ['name' => 'Code Snippets',  'isPro' => true, 'is_active' => false],
             'ContactFormEmail'                      => ['name' => 'Contact Form Email',  'isPro' => true, 'is_active' => false],
             'ConvertForce'                          => ['name' => 'ConvertForce Popup Builder',  'isPro' => true, 'is_active' => false],
             'ConvertPro'                            => ['name' => 'Convert Pro',  'isPro' => true, 'is_active' => false],
