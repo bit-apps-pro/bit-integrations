@@ -7,12 +7,20 @@ on:
   release:
     types: [released]
 
+concurrency:
+  group: wporg-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy_to_wp_repository:
     name: Deploy to WP.org
     runs-on: ubuntu-latest
     env:
       PLUGIN_SLUG: bit-integrations
+      SVN_URL: https://plugins.svn.wordpress.org/bit-integrations
+      SVN_DIR: ${{ github.workspace }}/../svn-bit-integrations
+      BUILD_DIR: ${{ github.workspace }}/build/bit-integrations
+      TEST_ACTION: ${{ github.event_name != 'release' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -29,77 +37,67 @@ jobs:
           cache: 'pnpm'
           cache-dependency-path: 'pnpm-lock.yaml'
 
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-
-      - uses: actions/cache@v5
-        name: Setup pnpm cache
-        with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-
       - name: Install frontend dependencies
-        run: |
-          pnpm install
+        run: pnpm install
 
-      - name: Check for SVN
-        id: check_svn
-        run: |
-          if ! command -v svn &> /dev/null; then
-            echo "SVN not found, installing..."
-            sudo apt-get update
-            sudo apt-get install -y subversion
-          else
-            echo "SVN is already installed."
-          fi
+      - name: Setup SVN
+        run: bash .github/wporg-deploy.sh setup-svn
 
       - name: Setup PHP
-        id: setup-php
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.x'
           tools: composer:v2, wp-cli
 
-      - name: Determine if this is a release or push
-        id: set-test-action
-        run: |
-          if [[ "${{ github.event_name }}" == "release" ]]; then
-            echo "TEST_ACTION=false" >> $GITHUB_ENV
-          else
-            echo "TEST_ACTION=true" >> $GITHUB_ENV
-          fi
-
       - name: Build
-        id: build-plugin
-        run: |
-          bash .github/build
-          if [ -d "${{ github.workspace }}/build/${{ env.PLUGIN_SLUG }}" ]; then
-            echo "free_exists=true" >> "${GITHUB_OUTPUT}"
-          else
-            echo "free_exists=false" >> "${GITHUB_OUTPUT}"
-          fi
+        run: bash .github/build
 
-      - name: WordPress Plugin Deploy
-        if: steps.build-plugin.outputs.free_exists == 'true'
-        id: deploy
-        uses: 10up/action-wordpress-plugin-deploy@stable
-        with:
-          generate-zip: true
-          dry-run: ${{ env.TEST_ACTION }}
+      - name: Resolve version
+        run: bash .github/wporg-deploy.sh resolve-version
+
+      - name: Checkout WordPress.org SVN
+        run: bash .github/wporg-deploy.sh checkout
+
+      - name: Check for an existing version tag
+        run: bash .github/wporg-deploy.sh check-existing-tag
+
+      - name: Commit 1 - trunk files except readme.txt
+        if: env.TAG_EXISTS == 'false'
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          BUILD_DIR: '${{ github.workspace }}/build/${{ env.PLUGIN_SLUG }}'
-          SLUG: ${{ env.PLUGIN_SLUG }}
+        run: bash .github/wporg-deploy.sh commit-trunk
+
+      - name: Commit 2 - create the version tag with its readme.txt
+        if: env.TAG_EXISTS == 'false' && env.TEST_ACTION == 'false'
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: bash .github/wporg-deploy.sh create-tag
+
+      - name: Verify the version tag matches the build
+        if: env.TEST_ACTION == 'false'
+        run: bash .github/wporg-deploy.sh verify-tag
+
+      - name: Commit 3 - readme.txt in trunk (release goes live)
+        if: env.TEST_ACTION == 'false'
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: bash .github/wporg-deploy.sh commit-readme
+
+      - name: Confirm the Stable tag
+        if: env.TEST_ACTION == 'false'
+        run: bash .github/wporg-deploy.sh confirm-stable-tag
+
+      - name: Build zip
+        id: zip
+        run: bash .github/wporg-deploy.sh build-zip
+
       - name: Upload release asset
-        if: steps.build-plugin.outputs.free_exists == 'true'
+        if: github.event_name == 'release'
         uses: softprops/action-gh-release@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          files: ${{ steps.deploy.outputs['zip-path'] }}
+          files: ${{ steps.zip.outputs.zip-path }}

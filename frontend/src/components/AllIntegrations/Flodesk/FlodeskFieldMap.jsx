@@ -11,13 +11,7 @@ import {
   handleFieldMapping
 } from '../GlobalIntegrationHelper'
 
-export default function FlodeskFieldMap({
-  i,
-  formFields,
-  field,
-  flodeskConf,
-  setFlodeskConf
-}) {
+export default function FlodeskFieldMap({ i, formFields, field, flodeskConf, setFlodeskConf }) {
   const btcbi = useRecoilValue($appConfigState)
   const { isPro } = btcbi
 
@@ -33,9 +27,7 @@ export default function FlodeskFieldMap({
             className="btcd-paper-inp mr-2"
             name="formField"
             value={field.formField || ''}
-            onChange={ev =>
-              handleFieldMapping(ev, i, flodeskConf, setFlodeskConf)
-            }>
+            onChange={ev => handleFieldMapping(ev, i, flodeskConf, setFlodeskConf)}>
             <option value="">{__('Select Field', 'bit-integrations')}</option>
             <optgroup label={__('Form Fields', 'bit-integrations')}>
               {formFields?.map(f => (
@@ -61,9 +53,7 @@ export default function FlodeskFieldMap({
 
           {field.formField === 'custom' && (
             <TagifyInput
-              onChange={e =>
-                handleCustomValue(e, i, flodeskConf, setFlodeskConf)
-              }
+              onChange={e => handleCustomValue(e, i, flodeskConf, setFlodeskConf)}
               label={__('Custom Value', 'bit-integrations')}
               className="mr-2"
               type="text"
@@ -78,9 +68,7 @@ export default function FlodeskFieldMap({
             disabled={i < requiredFlds.length}
             name="flodeskField"
             value={field.flodeskField || ''}
-            onChange={ev =>
-              handleFieldMapping(ev, i, flodeskConf, setFlodeskConf)
-            }>
+            onChange={ev => handleFieldMapping(ev, i, flodeskConf, setFlodeskConf)}>
             <option value="">{__('Select Field', 'bit-integrations')}</option>
             {i < requiredFlds.length ? (
               <option key={requiredFlds[i].key} value={requiredFlds[i].key}>

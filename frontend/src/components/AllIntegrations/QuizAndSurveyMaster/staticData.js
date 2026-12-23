@@ -14,16 +14,32 @@ export const modules = [
 const answerFields = [
   { key: 'answer_1', label: __('Answer 1', 'bit-integrations'), required: false },
   { key: 'answer_1_points', label: __('Answer 1 Points', 'bit-integrations'), required: false },
-  { key: 'answer_1_correct', label: __('Answer 1 Correct (1 or 0)', 'bit-integrations'), required: false },
+  {
+    key: 'answer_1_correct',
+    label: __('Answer 1 Correct (1 or 0)', 'bit-integrations'),
+    required: false
+  },
   { key: 'answer_2', label: __('Answer 2', 'bit-integrations'), required: false },
   { key: 'answer_2_points', label: __('Answer 2 Points', 'bit-integrations'), required: false },
-  { key: 'answer_2_correct', label: __('Answer 2 Correct (1 or 0)', 'bit-integrations'), required: false },
+  {
+    key: 'answer_2_correct',
+    label: __('Answer 2 Correct (1 or 0)', 'bit-integrations'),
+    required: false
+  },
   { key: 'answer_3', label: __('Answer 3', 'bit-integrations'), required: false },
   { key: 'answer_3_points', label: __('Answer 3 Points', 'bit-integrations'), required: false },
-  { key: 'answer_3_correct', label: __('Answer 3 Correct (1 or 0)', 'bit-integrations'), required: false },
+  {
+    key: 'answer_3_correct',
+    label: __('Answer 3 Correct (1 or 0)', 'bit-integrations'),
+    required: false
+  },
   { key: 'answer_4', label: __('Answer 4', 'bit-integrations'), required: false },
   { key: 'answer_4_points', label: __('Answer 4 Points', 'bit-integrations'), required: false },
-  { key: 'answer_4_correct', label: __('Answer 4 Correct (1 or 0)', 'bit-integrations'), required: false }
+  {
+    key: 'answer_4_correct',
+    label: __('Answer 4 Correct (1 or 0)', 'bit-integrations'),
+    required: false
+  }
 ]
 
 const questionDetailFields = [
@@ -42,9 +58,7 @@ export const QuizIdNameFields = [
   { key: 'quiz_name', label: __('Quiz Name', 'bit-integrations'), required: true }
 ]
 
-export const QuizIdField = [
-  { key: 'quiz_id', label: __('Quiz Id', 'bit-integrations'), required: true }
-]
+export const QuizIdField = [{ key: 'quiz_id', label: __('Quiz Id', 'bit-integrations'), required: true }]
 
 export const CreateQuestionFields = [
   { key: 'quiz_id', label: __('Quiz Id', 'bit-integrations'), required: true },

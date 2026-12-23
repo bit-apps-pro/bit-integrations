@@ -3,6 +3,7 @@
 namespace BitApps\Integrations\Flow;
 
 use BitApps\Integrations\Config;
+use BitApps\Integrations\Core\Integration\ActionResolver;
 use BitApps\Integrations\Core\Integration\IntegrationHandler;
 use BitApps\Integrations\Core\Util\Capabilities;
 use BitApps\Integrations\Core\Util\Common;
@@ -15,10 +16,6 @@ use BitApps\Integrations\Log\LogHandler;
 use BitApps\Integrations\Triggers\TriggerController;
 use WP_Error;
 
-/**
- * Provides details of available integration and helps to
- * execute available flows
- */
 final class Flow
 {
     public function triggers()
@@ -375,16 +372,19 @@ final class Flow
     }
 
     /**
-     * This function helps to execute Integration
-     *
-     * @param string $triggered_entity    Trigger name.
-     * @param string $triggered_entity_id Entity(form) ID of Triggered app.
+     * @param string       $triggered_entity    Trigger name.
+     * @param string|array $triggered_entity_id Entity(form) ID of Triggered app.
+     * @param bool         $allowList           Accept a list of IDs. Never enable it for IDs taken from a request.
      *
      * @return bool|array Returns existings flows or false
      */
-    public static function exists($triggered_entity, $triggered_entity_id = '')
+    public static function exists($triggered_entity, $triggered_entity_id = '', $allowList = false)
     {
-        $flowController = new FlowController();
+        $isAllowedType = \is_scalar($triggered_entity_id) || ($allowList && \is_array($triggered_entity_id));
+
+        if (\func_num_args() > 1 && (empty($triggered_entity_id) || !$isAllowedType)) {
+            return false;
+        }
 
         $conditions = [
             'triggered_entity' => $triggered_entity,
@@ -394,6 +394,8 @@ final class Flow
         if (!empty($triggered_entity_id)) {
             $conditions['triggered_entity_id'] = $triggered_entity_id;
         }
+
+        $flowController = new FlowController();
 
         $flows = $flowController->get(
             $conditions,
@@ -538,8 +540,6 @@ final class Flow
                 }
 
                 if (!\is_null($integrationName) && $integration = static::isActionExists($integrationName)) {
-                    // inject() is total — it swallows credential-resolution failures
-                    // internally and skips injection, so it can never abort Flow::execute.
                     CredentialInjector::inject($flowData->flow_details, $integration);
 
                     $handler = new $integration($flowData->id);
@@ -547,40 +547,26 @@ final class Flow
                         $sptagData = self::specialTagMappingValue($flowData->flow_details->field_map);
                         $data = $data + $sptagData;
                     }
-                    // Execute through the wrapper so field data is captured for re-execution.
                     IntegrationHandler::executeWithCapture($flowData, $data, $handler);
+                } elseif (!empty($integrationName) && isset($flowData->id)) {
+                    self::logUnresolvedAction($flowData->id, $integrationName, $data);
                 }
             }
         }
     }
 
-    /**
-     * Checks a Integration Action Exists or not
-     *
-     * @param string $name Name of Action
-     *
-     * @return bool
-     */
-    protected static function isActionExists($name)
+    public static function guardCustomActionFlowDetails($flowDetails)
     {
-        if (class_exists("BitApps\\Integrations\\Actions\\{$name}\\{$name}Controller")) {
-            return "BitApps\\Integrations\\Actions\\{$name}\\{$name}Controller";
-        } elseif (class_exists("BitApps\\BTCBI_PRO\\Actions\\{$name}\\{$name}Controller")) {
-            return "BitApps\\BTCBI_PRO\\Actions\\{$name}\\{$name}Controller";
-        } elseif (class_exists("BitApps\\IntegrationsPro\\Actions\\{$name}\\{$name}Controller")) {
-            return "BitApps\\IntegrationsPro\\Actions\\{$name}\\{$name}Controller";
+        if (self::isCustomActionFlowDetails($flowDetails)) {
+            self::requireCustomActionCapability();
         }
-
-        return false;
     }
 
-    /**
-     * Checks a Integration Trigger Exists or not
-     *
-     * @param string $name Name of Trigger
-     *
-     * @return bool
-     */
+    protected static function isActionExists($name)
+    {
+        return ActionResolver::resolve($name);
+    }
+
     protected static function isTriggerExists($name)
     {
         if (class_exists("BitApps\\Integrations\\Triggers\\{$name}\\{$name}Controller")) {
@@ -594,27 +580,29 @@ final class Flow
         return false;
     }
 
+    private static function logUnresolvedAction($flowId, $integrationName, $data)
+    {
+        $throttleKey = Config::withPrefix("unresolved_action_{$flowId}");
+
+        if (get_transient($throttleKey)) {
+            return;
+        }
+
+        set_transient($throttleKey, 1, HOUR_IN_SECONDS);
+
+        LogHandler::save(
+            $flowId,
+            ['type' => 'dispatch', 'type_name' => $integrationName],
+            'error',
+            new WP_Error('ACTION_NOT_FOUND', __('Integration handler not found', 'bit-integrations')),
+            $data
+        );
+    }
+
     private static function updateFlowTrigger($saveStatus)
     {
         if ($saveStatus) {
             StoreInCache::getActiveFlowEntities(true);
-        }
-    }
-
-    /**
-     * Stop a non-administrator from acting on a flow whose action is a custom action.
-     *
-     * Public so callers outside this class that can cause a flow to run (log re-execution)
-     * enforce the same administrator boundary as save/update/delete/toggle.
-     *
-     * @param mixed $flowDetails Raw or decoded flow_details
-     *
-     * @return void
-     */
-    public static function guardCustomActionFlowDetails($flowDetails)
-    {
-        if (self::isCustomActionFlowDetails($flowDetails)) {
-            self::requireCustomActionCapability();
         }
     }
 
@@ -673,19 +661,6 @@ final class Flow
         return self::normalizeActionType($flowDetails->type) === 'CustomAction';
     }
 
-    /**
-     * Canonical form of a flow's action type.
-     *
-     * This MUST stay the single normalizer used by both the capability gate
-     * (isCustomActionFlowDetails) and the dispatcher (execute). When the gate compared the
-     * raw string while execute() normalized it, "Custom Action" and "customAction" both
-     * skipped the administrator check yet still resolved to CustomActionController — which
-     * include()s a caller-supplied path.
-     *
-     * @param null|string $type
-     *
-     * @return string
-     */
     private static function normalizeActionType($type)
     {
         if (\is_null($type)) {

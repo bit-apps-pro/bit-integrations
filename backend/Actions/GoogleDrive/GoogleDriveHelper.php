@@ -1,0 +1,243 @@
+<?php
+
+namespace BitApps\Integrations\Actions\GoogleDrive;
+
+use BitApps\Integrations\Core\Util\GoogleDriveHelper as DriveItems;
+use BitApps\Integrations\Core\Util\HttpHelper;
+use BitApps\Integrations\Flow\FlowController;
+
+class GoogleDriveHelper
+{
+    public static function getAllFolders($queryParams)
+    {
+        $tokenDetails = self::resolveRequestToken($queryParams);
+
+        $folders = self::getGoogleDriveFoldersList($tokenDetails->access_token);
+
+        $data = [];
+        if (!empty($folders) && !empty($folders->files)) {
+            $folders = self::getPathFromParentId($folders->files);
+            if (\is_array($folders)) {
+                foreach ($folders as $folder) {
+                    $data[] = (object) [
+                        'id'   => $folder->id,
+                        'name' => $folder->name,
+                    ];
+                }
+            }
+        }
+
+        $response['googleDriveFoldersList'] = $data;
+        $response['tokenDetails'] = $tokenDetails;
+        wp_send_json_success($response, 200);
+    }
+
+    public static function browseFolders($queryParams)
+    {
+        [$error, $folders] = DriveItems::listItems(
+            self::requireClient($queryParams),
+            (string) ($queryParams->parentId ?? ''),
+            (string) ($queryParams->location ?? 'my-drive'),
+            [DriveItems::FOLDER_MIME_TYPE],
+            empty($queryParams->includeAccessible) ? null : DriveItems::FOLDER_MIME_TYPE
+        );
+
+        if ($error !== null) {
+            wp_send_json_error($error, 400);
+        }
+
+        wp_send_json_success(['items' => $folders]);
+    }
+
+    public static function createFolder($queryParams)
+    {
+        $name = sanitize_text_field((string) ($queryParams->name ?? ''));
+
+        if ($name === '' || mb_strlen($name) > 255) {
+            wp_send_json_error(__('Folder name is required', 'bit-integrations'), 400);
+        }
+
+        [$error, $folder] = DriveItems::createFolder(
+            self::requireClient($queryParams),
+            (string) ($queryParams->parentId ?? 'root'),
+            $name
+        );
+
+        if ($error !== null) {
+            wp_send_json_error($error, 400);
+        }
+
+        wp_send_json_success(['folder' => $folder]);
+    }
+
+    public static function getGoogleDriveFoldersList($token)
+    {
+        $headers = [
+            'Accept'        => 'application/json',
+            'Content-Type'  => 'application/json;',
+            'Authorization' => 'Bearer ' . $token,
+        ];
+        $apiEndpoint = "https://www.googleapis.com/drive/v3/files?q=mimeType='application/vnd.google-apps.folder' and trashed=false&fields=files(id,name,parents)&pageSize=1000&supportsAllDrives=true&includeItemsFromAllDrives=true";
+        $apiResponse = HttpHelper::get($apiEndpoint, [], $headers);
+        if (is_wp_error($apiResponse) || !empty($apiResponse->error)) {
+            return false;
+        }
+
+        return $apiResponse;
+    }
+
+    public static function tokenExpiryCheck($token, $clientId, $clientSecret)
+    {
+        if (!$token) {
+            return false;
+        }
+
+        $generatedOn = !empty($token->generates_on) ? (int) $token->generates_on : (int) ($token->generated_at ?? 0);
+
+        if ($generatedOn > 0 && ($generatedOn + (55 * 60)) < time()) {
+            $refreshToken = self::refreshToken($token->refresh_token, $clientId, $clientSecret);
+            if (!\is_object($refreshToken) || is_wp_error($refreshToken) || !empty($refreshToken->error)) {
+                return false;
+            }
+
+            if (!empty($refreshToken->access_token)) {
+                $token->access_token = $refreshToken->access_token;
+                $token->expires_in = $refreshToken->expires_in ?? ($token->expires_in ?? 3600);
+                $token->generates_on = $refreshToken->generates_on;
+                $token->generated_at = $refreshToken->generated_at;
+
+                if (!empty($refreshToken->refresh_token)) {
+                    $token->refresh_token = $refreshToken->refresh_token;
+                }
+            }
+        }
+
+        return $token;
+    }
+
+    public static function normalizeConnectionToken($token)
+    {
+        if (!\is_object($token)) {
+            $token = (object) [];
+        }
+
+        if (empty($token->generates_on) && !empty($token->generated_at)) {
+            $token->generates_on = (int) $token->generated_at;
+        }
+
+        return $token;
+    }
+
+    public static function saveRefreshedToken($integrationID, $tokenDetails)
+    {
+        if (empty($integrationID)) {
+            return;
+        }
+
+        $flow = new FlowController();
+        $googleDriveDetails = $flow->get(['id' => $integrationID]);
+        if (is_wp_error($googleDriveDetails)) {
+            return;
+        }
+
+        $newDetails = json_decode($googleDriveDetails[0]->flow_details);
+        $newDetails->tokenDetails = $tokenDetails;
+        $flow->update($integrationID, ['flow_details' => wp_json_encode($newDetails)]);
+    }
+
+    protected static function getPathFromParentId($folders)
+    {
+        $newFolders = [];
+        foreach ($folders as $folder) {
+            $parentName = self::getParentName($folders, $folder->parents[0]);
+            if (!empty($parentName)) {
+                $folder->name = $parentName . ' > ' . $folder->name;
+            }
+            $newFolders[] = $folder;
+        }
+
+        return $newFolders;
+    }
+
+    protected static function getParentName($folders, $parentId)
+    {
+        $parentName = '';
+        foreach ($folders as $folder) {
+            if ($folder->id == $parentId) {
+                $parentName = $folder->name;
+                $tempName = self::getParentName($folders, $folder->parents[0]);
+                if (!empty($tempName)) {
+                    $parentName = $tempName . ' > ' . $parentName;
+                }
+
+                break;
+            }
+        }
+
+        return $parentName;
+    }
+
+    private static function refreshToken($refresh_token, $clientId, $clientSecret)
+    {
+        $body = [
+            'grant_type'    => 'refresh_token',
+            'client_id'     => $clientId,
+            'client_secret' => $clientSecret,
+            'refresh_token' => $refresh_token,
+        ];
+
+        $apiEndpoint = 'https://oauth2.googleapis.com/token';
+        $apiResponse = HttpHelper::post($apiEndpoint, $body);
+        if (is_wp_error($apiResponse) || !empty($apiResponse->error)) {
+            return false;
+        }
+        $token = $apiResponse;
+        $token->generates_on = time();
+        $token->generated_at = $token->generates_on;
+
+        return $token;
+    }
+
+    private static function requireClient($queryParams)
+    {
+        $client = DriveItems::client($queryParams->connection_id ?? 0, GoogleDriveAction::$authConfig['slug']);
+
+        if ($client === null) {
+            wp_send_json_error(__('Select a Google Drive connection first', 'bit-integrations'), 400);
+        }
+
+        return $client;
+    }
+
+    private static function resolveRequestToken($queryParams)
+    {
+        $tokenDetails = self::normalizeConnectionToken($queryParams->tokenDetails ?? null);
+        $flowID = $queryParams->flowID ?? null;
+
+        if (empty($tokenDetails->access_token) && !empty($queryParams->accessToken)) {
+            $tokenDetails->access_token = $queryParams->accessToken;
+            $tokenDetails->refresh_token = $queryParams->refreshToken ?? '';
+        }
+
+        if (empty($tokenDetails->access_token)) {
+            wp_send_json_error(__('Requested parameter is empty', 'bit-integrations'), 400);
+        }
+
+        if (!empty($queryParams->connection_id)) {
+            return $tokenDetails;
+        }
+
+        $oldToken = $tokenDetails->access_token;
+        $tokenDetails = self::tokenExpiryCheck($tokenDetails, $queryParams->clientId ?? '', $queryParams->clientSecret ?? '');
+
+        if (empty($tokenDetails) || empty($tokenDetails->access_token)) {
+            wp_send_json_error(__('Authorization failed', 'bit-integrations'), 400);
+        }
+
+        if (!empty($flowID) && $tokenDetails->access_token !== $oldToken) {
+            self::saveRefreshedToken($flowID, $tokenDetails);
+        }
+
+        return $tokenDetails;
+    }
+}
