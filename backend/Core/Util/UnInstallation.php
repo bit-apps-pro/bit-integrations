@@ -8,31 +8,15 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-/**
- * Class handling plugin uninstallation.
- *
- * @since 1.0.0
- *
- * @access private
- *
- * @ignore
- */
 final class UnInstallation
 {
     private const TABLES = [
         'btcbi_flow',
         'btcbi_log',
         'btcbi_connections',
-        // Legacy credential store (removed). Drop any leftover rows so old
-        // plaintext OAuth tokens do not linger after uninstall.
         'btcbi_auth',
     ];
 
-    /**
-     * Registers functionality through WordPress hooks.
-     *
-     * @since 1.0.0-alpha
-     */
     public function register()
     {
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- hook is prefixed via Config::VAR_PREFIX.
@@ -91,7 +75,6 @@ final class UnInstallation
             Config::withPrefix('selected_trigger'),
         ];
 
-        // Pro reads the erase setting from app_conf when it is deleted after this plugin.
         if (!file_exists(WP_PLUGIN_DIR . '/bit-integrations-pro/bitwpfi.php')) {
             $options[] = 'btcbi_app_conf';
             $options[] = Config::withPrefix('app_conf');
