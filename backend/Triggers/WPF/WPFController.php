@@ -6,6 +6,15 @@ use BitApps\Integrations\Flow\Flow;
 
 final class WPFController
 {
+    private const ADDRESS_PARTS = [
+        'address1' => 'Address Line 1',
+        'address2' => 'Address Line 2',
+        'city'     => 'City',
+        'state'    => 'State',
+        'postal'   => 'Postal Code',
+        'country'  => 'Country',
+    ];
+
     public function __construct()
     {
     }
@@ -99,7 +108,7 @@ final class WPFController
         }
 
         $fields = [];
-        $fieldToExclude = ['divider', 'html', 'address', 'page-break', 'pagebreak', 'section', 'captcha'];
+        $fieldToExclude = ['divider', 'html', 'page-break', 'pagebreak', 'section', 'captcha'];
         foreach ($fieldDetails as $id => $field) {
             if (\in_array($field['type'], $fieldToExclude)) {
                 continue;
@@ -118,13 +127,18 @@ final class WPFController
                         'label' => "{$value} " . $field['label'],
                     ];
                 }
-            } elseif ($field['type'] == 'address' && $field['format'] != 'simple') {
-                $address = ['address1' => 'Address1', 'address2' => 'Address2', 'city' => 'City', 'state' => 'State', 'postal' => 'Zip Code'];
-                foreach ($address as $key => $value) {
+            } elseif ($field['type'] == 'address') {
+                $fields[] = [
+                    'name'  => $id,
+                    'type'  => 'text',
+                    'label' => $field['label'],
+                ];
+
+                foreach (self::ADDRESS_PARTS as $key => $value) {
                     $fields[] = [
-                        'name'  => "{$id}=>{$key}",
+                        'name'  => "{$id}:{$key}",
                         'type'  => 'text',
-                        'label' => "{$value}",
+                        'label' => "{$value} ({$field['label']})",
                     ];
                 }
             } else {
