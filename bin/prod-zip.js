@@ -28,6 +28,18 @@ const PLUGINS = [
   }
 ]
 
+// The build installs Composer packages with --no-dev; the git hooks need the dev tools back.
+process.on('exit', () => {
+  PLUGINS.filter(plugin => fs.existsSync(path.join(plugin.dir, 'composer.json'))).forEach(plugin => {
+    console.log(`🔧 Restoring dev dependencies for ${plugin.name}...`)
+    try {
+      execSync('composer install --no-interaction --quiet', { cwd: plugin.dir, stdio: 'inherit' })
+    } catch (error) {
+      console.warn(`⚠️  Could not restore dev dependencies. Run "composer install" in ${plugin.dir}`)
+    }
+  })
+})
+
 console.log('🚀 Starting production ZIP build for both plugins...\n')
 
 // Build each plugin
