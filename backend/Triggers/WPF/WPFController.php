@@ -181,6 +181,14 @@ final class WPFController
 
                     break;
 
+                case 'address':
+                    $data[$fieldId] = $fieldValue;
+                    foreach (array_keys(self::ADDRESS_PARTS) as $key) {
+                        $data["{$fieldId}:{$key}"] = $fldDetail[$key] ?? '';
+                    }
+
+                    break;
+
                 case 'file-upload':
                     $data[$fieldId] = self::setFiles($fldDetail['value_raw']);
 
