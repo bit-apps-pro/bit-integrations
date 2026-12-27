@@ -47,7 +47,8 @@ export default function FreshBooksAuthorization({
           url: 'https://api.freshbooks.com/auth/oauth/token',
           method: 'POST'
         },
-        refreshTokenUrl: 'https://api.freshbooks.com/auth/oauth/token'
+        refreshTokenUrl: 'https://api.freshbooks.com/auth/oauth/token',
+        ignoreEarlyPopupClose: true
       }}
       noteDetails={{ note }}
     />

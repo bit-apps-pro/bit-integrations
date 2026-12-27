@@ -2,6 +2,8 @@ import { APP_CONFIG } from '../config/app'
 import { oauthConnectionExchange } from './connectionApi'
 
 const OAUTH_CHANNEL = 'bit_integrations_oauth_share'
+const EARLY_CLOSE_MS = 3000
+const IGNORED_CLOSE_TIMEOUT_MS = 10 * 60 * 1000
 const PKCE_CHARSET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~'
 
 const base64UrlEncode = bytes => {
@@ -101,8 +103,13 @@ const extractChannelFromState = stateValue => {
 // attempt, which is exactly the property the window name needs.
 const getPopupName = channelKey => `bit_oauth_${channelKey || randomToken(8)}`
 
-export const openOauthPopup = (authUrl, { channelKey = '', includeLegacyFallback = false } = {}) =>
+export const openOauthPopup = (
+  authUrl,
+  { channelKey = '', includeLegacyFallback = false, ignoreEarlyClose = false } = {}
+) =>
   new Promise(resolve => {
+    const openedAt = Date.now()
+    let closeIgnoredAt = 0
     const popup = window.open(authUrl, getPopupName(channelKey), 'width=500,height=650,toolbar=off')
 
     if (!popup) {
@@ -147,6 +154,13 @@ export const openOauthPopup = (authUrl, { channelKey = '', includeLegacyFallback
 
     const closeTimer = setInterval(() => {
       if (popup.closed && !resolved) {
+        // A login page sending Cross-Origin-Opener-Policy (FreshBooks) makes `popup.closed`
+        // read true while the window is still open, so wait for the channel message instead.
+        if (ignoreEarlyClose && !closeIgnoredAt && Date.now() - openedAt < EARLY_CLOSE_MS) {
+          closeIgnoredAt = Date.now()
+        }
+        if (closeIgnoredAt && Date.now() - closeIgnoredAt < IGNORED_CLOSE_TIMEOUT_MS) return
+
         resolved = true
         cleanup()
         resolve({ error: 'popup_closed' })
