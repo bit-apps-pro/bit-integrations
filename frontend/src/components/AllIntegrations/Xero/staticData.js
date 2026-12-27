@@ -202,7 +202,22 @@ const field = (key, label, required = false) => ({ key, label, required })
 
 const idField = (key, label) => field(key, label, true)
 
-const select = (key, label, source, required = false) => ({ key, label, required, source })
+const select = (key, label, source, required = false, extra = {}) => ({
+  key,
+  label,
+  required,
+  source,
+  ...extra
+})
+
+const isPostingAccount = ({ system_account: systemAccount }) =>
+  systemAccount !== 'DEBTORS' && systemAccount !== 'CREDITORS'
+
+const isItemAccount = account => account.type !== 'INVENTORY' && isPostingAccount(account)
+
+const isInventoryAccount = ({ type }) => type === 'INVENTORY'
+
+const isExpenseAccount = account => account.class === 'EXPENSE' && isPostingAccount(account)
 
 const enumSelect = (key, label, selectOptions, required = false) => ({
   key,
@@ -241,11 +256,15 @@ const lineAmountTypeSelect = enumSelect(
   lineAmountTypeOptions
 )
 
-const lineSelects = [
+const createLineSelects = accepts => [
   select('line_item_code', __('Line Item', 'bit-integrations'), 'items'),
-  select('line_account_code', __('Line Account', 'bit-integrations'), 'accountCodes'),
+  select('line_account_code', __('Line Account', 'bit-integrations'), 'accountCodes', false, {
+    accepts
+  }),
   select('line_tax_type', __('Line Tax Rate', 'bit-integrations'), 'taxRates')
 ]
+
+const lineSelects = createLineSelects(isPostingAccount)
 
 const lineFields = [
   field('line_description', __('Line Description', 'bit-integrations')),
@@ -530,18 +549,41 @@ const itemDetailFields = codeRequired => [
 
 const itemSelects = [
   enumSelect('is_sold', __('Sell This Item', 'bit-integrations'), yesNoOptions),
-  select('sales_account_code', __('Sales Account', 'bit-integrations'), 'accountCodes'),
+  select('sales_account_code', __('Sales Account', 'bit-integrations'), 'accountCodes', false, {
+    accepts: isItemAccount
+  }),
   select('sales_tax_type', __('Sales Tax Rate', 'bit-integrations'), 'taxRates'),
   enumSelect('is_purchased', __('Purchase This Item', 'bit-integrations'), yesNoOptions),
-  select('purchase_account_code', __('Purchase Account', 'bit-integrations'), 'accountCodes'),
+  select('purchase_account_code', __('Purchase Account', 'bit-integrations'), 'accountCodes', false, {
+    accepts: isItemAccount
+  }),
   select('purchase_tax_type', __('Purchase Tax Rate', 'bit-integrations'), 'taxRates'),
-  select('cogs_account_code', __('Cost of Goods Sold Account', 'bit-integrations'), 'accountCodes'),
+  select(
+    'cogs_account_code',
+    __('Cost of Goods Sold Account', 'bit-integrations'),
+    'accountCodes',
+    false,
+    { accepts: isExpenseAccount }
+  ),
   select(
     'inventory_asset_account_code',
     __('Inventory Asset Account', 'bit-integrations'),
-    'accountCodes'
+    'accountCodes',
+    false,
+    {
+      accepts: isInventoryAccount,
+      emptyText: __(
+        'Xero has no account with the Inventory type. To track stock, add one in Xero, then refresh this list.',
+        'bit-integrations'
+      )
+    }
   )
 ]
+
+const itemStockNote = __(
+  'To track stock, select both an <b>Inventory Asset Account</b> and a <b>Cost of Goods Sold Account</b>. Leave both empty for an item without stock.',
+  'bit-integrations'
+)
 
 const linkedTransactionIdField = idField(
   'linked_transaction_id',
@@ -825,7 +867,7 @@ const bankTransactionSelects = (typeOptions, required) => [
     : []),
   contactSelect(required),
   bankAccountSelect('bank_account_id', __('Bank Account', 'bit-integrations'), required),
-  ...lineSelects,
+  ...createLineSelects(),
   lineAmountTypeSelect,
   currencySelect,
   yesNoSelect('is_reconciled', __('Mark as Reconciled', 'bit-integrations'))
@@ -841,8 +883,12 @@ const manualJournalFields = required => [
 ]
 
 const manualJournalSelects = required => [
-  select('debit_account_code', __('Debit Account', 'bit-integrations'), 'accountCodes', required),
-  select('credit_account_code', __('Credit Account', 'bit-integrations'), 'accountCodes', required),
+  select('debit_account_code', __('Debit Account', 'bit-integrations'), 'accountCodes', required, {
+    accepts: isPostingAccount
+  }),
+  select('credit_account_code', __('Credit Account', 'bit-integrations'), 'accountCodes', required, {
+    accepts: isPostingAccount
+  }),
   select('line_tax_type', __('Tax Rate', 'bit-integrations'), 'taxRates'),
   enumSelect('status', __('Status', 'bit-integrations'), manualJournalCreateStatusOptions),
   lineAmountTypeSelect,
@@ -1183,8 +1229,8 @@ export const notesByAction = {
     'Select a contact, or map contact IDs. Separate the IDs with commas.',
     'bit-integrations'
   ),
-  create_item: __('The item code must be unique in Xero.', 'bit-integrations'),
-  update_item: updateNote,
+  create_item: `${__('The item code must be unique in Xero.', 'bit-integrations')} ${itemStockNote}`,
+  update_item: `${updateNote} ${itemStockNote}`,
   create_linked_transaction: linkedTransactionNote,
   update_linked_transaction: `${updateNote} ${linkedTransactionNote}`,
   create_payment: __(

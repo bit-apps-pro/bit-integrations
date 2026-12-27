@@ -16,6 +16,24 @@ const sources = {
 
 let pendingFetches = 0
 
+export const getSourceItems = (select, conf) => {
+  const items = conf?.default?.[select.source] || []
+
+  return select.accepts ? items.filter(select.accepts) : items
+}
+
+const removeRejectedValues = (draftConf, source) => {
+  ;(selectsByAction[draftConf.mainAction] || [])
+    .filter(select => select.source === source && select.accepts)
+    .forEach(select => {
+      const isListed = getSourceItems(select, draftConf).some(
+        ({ id }) => String(id) === draftConf[select.key]
+      )
+
+      if (!isListed) delete draftConf[select.key]
+    })
+}
+
 export const handleInput = (e, xeroConf, setXeroConf) => {
   const { name, value } = e.target
 
@@ -48,6 +66,7 @@ export const fetchSource = (source, conf, setConf, setIsLoading, silent = false)
             }
 
             draftConf.default[source] = result.data || []
+            removeRejectedValues(draftConf, source)
           })
         )
         return __('Options refreshed.', 'bit-integrations')

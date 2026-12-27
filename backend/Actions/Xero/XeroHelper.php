@@ -12,6 +12,8 @@ class XeroHelper
 
     private const CONNECTIONS_URL = 'https://api.xero.com/connections';
 
+    private const REJECTED_SYSTEM_ACCOUNTS = ['BANKCURRENCYGAIN', 'TRACKINGTRANSFERS', 'UNPAIDEXPCLM', 'UNREALISEDCURRENCYGAIN', 'WAGEPAYABLES'];
+
     public function getContacts($queryParams)
     {
         self::sendOptions(
@@ -33,7 +35,19 @@ class XeroHelper
             ['order' => 'Code ASC', 'where' => 'Status=="ACTIVE"'],
             'Accounts',
             static function ($record) {
-                return empty($record['Code']) ? null : ['id' => $record['Code'], 'name' => $record['Code'] . ' - ' . ($record['Name'] ?? '') . ' (' . ($record['Type'] ?? '') . ')'];
+                $systemAccount = $record['SystemAccount'] ?? '';
+
+                if (empty($record['Code']) || ($record['Type'] ?? '') === 'BANK' || \in_array($systemAccount, self::REJECTED_SYSTEM_ACCOUNTS, true)) {
+                    return;
+                }
+
+                return [
+                    'id'             => $record['Code'],
+                    'name'           => $record['Code'] . ' - ' . ($record['Name'] ?? '') . ' (' . ($record['Type'] ?? '') . ')',
+                    'type'           => $record['Type'] ?? '',
+                    'class'          => $record['Class'] ?? '',
+                    'system_account' => $systemAccount,
+                ];
             }
         );
     }

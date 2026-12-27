@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect } from 'react'
 import { create } from 'mutative'
 import MultiSelect from 'react-multiple-select-dropdown-lite'
 import { useRecoilValue } from 'recoil'
@@ -8,7 +8,7 @@ import Loader from '../../Loaders/Loader'
 import Note from '../../Utilities/Note'
 import { checkIsPro, getProLabel } from '../../Utilities/ProUtilHelpers'
 import { addFieldMap } from '../GlobalIntegrationHelper'
-import { fetchActionSources, fetchSource, generateMappedField } from './XeroCommonFunc'
+import { fetchActionSources, fetchSource, generateMappedField, getSourceItems } from './XeroCommonFunc'
 import XeroFieldMap from './XeroFieldMap'
 import { fieldsByAction, modules, notesByAction, selectKeys, selectsByAction } from './staticData'
 import 'react-multiple-select-dropdown-lite/dist/index.css'
@@ -51,26 +51,18 @@ export default function XeroIntegLayout({ formFields, xeroConf, setXeroConf, isL
     )
   }
 
-  const sourceOptions = useMemo(
-    () =>
-      Object.fromEntries(
-        Object.entries(xeroConf?.default || {}).map(([source, items]) => {
-          const nameCounts = new Map()
-          items.forEach(({ name }) => nameCounts.set(name, (nameCounts.get(name) || 0) + 1))
+  const selectOptions = select => {
+    if (select.options) return select.options
 
-          return [
-            source,
-            items.map(({ id, name }) => ({
-              label: nameCounts.get(name) > 1 ? `${name} (#${id})` : name,
-              value: String(id)
-            }))
-          ]
-        })
-      ),
-    [xeroConf?.default]
-  )
+    const items = getSourceItems(select, xeroConf)
+    const nameCounts = new Map()
+    items.forEach(({ name }) => nameCounts.set(name, (nameCounts.get(name) || 0) + 1))
 
-  const selectOptions = select => select.options || sourceOptions[select.source] || []
+    return items.map(({ id, name }) => ({
+      label: nameCounts.get(name) > 1 ? `${name} (#${id})` : name,
+      value: String(id)
+    }))
+  }
 
   return (
     <>
@@ -94,6 +86,7 @@ export default function XeroIntegLayout({ formFields, xeroConf, setXeroConf, isL
 
       {selects.map(select => {
         const options = selectOptions(select)
+        const isEmptyList = !!xeroConf?.default?.[select.source] && options.length === 0
 
         return (
           <div key={`${action}-${select.key}-${options.length > 0 ? 'loaded' : 'empty'}`}>
@@ -123,6 +116,7 @@ export default function XeroIntegLayout({ formFields, xeroConf, setXeroConf, isL
                 </button>
               )}
             </div>
+            {isEmptyList && select.emptyText && <p className="mt-2">{select.emptyText}</p>}
           </div>
         )
       })}
