@@ -8,7 +8,13 @@ import Loader from '../../Loaders/Loader'
 import Note from '../../Utilities/Note'
 import { checkIsPro, getProLabel } from '../../Utilities/ProUtilHelpers'
 import { addFieldMap } from '../GlobalIntegrationHelper'
-import { fetchActionSources, fetchSource, generateMappedField, getSourceItems } from './XeroCommonFunc'
+import {
+  fetchActionSources,
+  fetchSource,
+  generateMappedField,
+  getSourceItems,
+  isSelectRequired
+} from './XeroCommonFunc'
 import XeroFieldMap from './XeroFieldMap'
 import { fieldsByAction, modules, notesByAction, selectKeys, selectsByAction } from './staticData'
 import 'react-multiple-select-dropdown-lite/dist/index.css'
@@ -88,13 +94,15 @@ export default function XeroIntegLayout({ formFields, xeroConf, setXeroConf, isL
         const options = selectOptions(select)
         const isEmptyList = !!xeroConf?.default?.[select.source] && options.length === 0
 
+        if (select.hideWhenEmpty && options.length === 0) return null
+
         return (
           <div key={`${action}-${select.key}-${options.length > 0 ? 'loaded' : 'empty'}`}>
             <br />
             <div className="flx">
               <b className="wdt-200 d-in-b">
                 {select.label}
-                {select.required && ' *'}
+                {isSelectRequired(select, xeroConf) && ' *'}
               </b>
               <MultiSelect
                 title={select.key}

@@ -696,111 +696,6 @@ const taxRateStatusOptions = [
   { label: __('Deleted', 'bit-integrations'), value: 'DELETED' }
 ]
 
-const reportTaxTypeOptions = [
-  'AVALARA',
-  'BASEXCLUDED',
-  'CAPITALSALESOUTPUT',
-  'CAPITALEXPENSESINPUT',
-  'ECOUTPUT',
-  'ECOUTPUTSERVICES',
-  'ECINPUT',
-  'ECACQUISITIONS',
-  'EXEMPTEXPENSES',
-  'EXEMPTINPUT',
-  'EXEMPTOUTPUT',
-  'GSTONIMPORTS',
-  'INPUT',
-  'INPUTTAXED',
-  'MOSSSALES',
-  'NONE',
-  'NONEOUTPUT',
-  'OUTPUT',
-  'PURCHASESINPUT',
-  'SALESOUTPUT',
-  'EXEMPTCAPITAL',
-  'EXEMPTEXPORT',
-  'CAPITALEXINPUT',
-  'GSTONCAPIMPORTS',
-  'GSTONCAPITALIMPORTS',
-  'REVERSECHARGES',
-  'PAYMENTS',
-  'INVOICE',
-  'CASH',
-  'ACCRUAL',
-  'FLATRATECASH',
-  'FLATRATEACCRUAL',
-  'ACCRUALS',
-  'TXCA',
-  'SRCAS',
-  'DSOUTPUT',
-  'BLINPUT2',
-  'EPINPUT',
-  'IMINPUT2',
-  'MEINPUT',
-  'IGDSINPUT2',
-  'ESN33OUTPUT',
-  'OPINPUT',
-  'OSOUTPUT',
-  'TXN33INPUT',
-  'TXESSINPUT',
-  'TXREINPUT',
-  'TXPETINPUT',
-  'NRINPUT',
-  'ES33OUTPUT',
-  'ZERORATEDINPUT',
-  'ZERORATEDOUTPUT',
-  'DRCHARGESUPPLY',
-  'DRCHARGE',
-  'CAPINPUT',
-  'CAPIMPORTS',
-  'IMINPUT',
-  'INPUT2',
-  'CIUINPUT',
-  'SRINPUT',
-  'OUTPUT2',
-  'SROUTPUT',
-  'CAPOUTPUT',
-  'SROUTPUT2',
-  'CIUOUTPUT',
-  'ZROUTPUT',
-  'ZREXPORT',
-  'ACC28PLUS',
-  'ACCUPTO28',
-  'OTHEROUTPUT',
-  'SHOUTPUT',
-  'ZRINPUT',
-  'BADDEBT',
-  'OTHERINPUT',
-  'BADDEBTRELIEF',
-  'IGDSINPUT3',
-  'SROVR',
-  'TOURISTREFUND',
-  'TXRCN33',
-  'TXRCRE',
-  'TXRCESS',
-  'TXRCTS',
-  'CAPEXINPUT',
-  'UNDEFINED',
-  'CAPEXOUTPUT',
-  'ZEROEXPOUTPUT',
-  'GOODSIMPORT',
-  'NONEINPUT',
-  'NOTREPORTED',
-  'SROVRRS',
-  'SROVRLVG',
-  'SRLVG',
-  'IM',
-  'IMESS',
-  'IMN33',
-  'IMRE',
-  'BADDEBTRECOVERY',
-  'USSALESTAX',
-  'BLINPUT3'
-].map(code => ({
-  label: code,
-  value: code
-}))
-
 const historyRecordTypeOptions = [
   { label: __('Bank Transaction', 'bit-integrations'), value: 'BankTransactions' },
   { label: __('Bank Transfer', 'bit-integrations'), value: 'BankTransfers' },
@@ -911,10 +806,18 @@ const accountSelects = required => [
   yesNoSelect('add_to_watchlist', __('Show on the Dashboard Watchlist', 'bit-integrations'))
 ]
 
-const taxComponentSelects = [
-  enumSelect('report_tax_type', __('Report Tax Type', 'bit-integrations'), reportTaxTypeOptions),
-  yesNoSelect('is_compound', __('Compound', 'bit-integrations')),
-  yesNoSelect('is_non_recoverable', __('Non-recoverable', 'bit-integrations'))
+const createTaxRateSelects = requiredWhenListed => [
+  select('report_tax_type', __('Report Tax Type', 'bit-integrations'), 'reportTaxTypes', false, {
+    hideWhenEmpty: true,
+    requiredWhenListed
+  }),
+  select(
+    'is_non_recoverable',
+    __('Non-recoverable', 'bit-integrations'),
+    'nonRecoverableOptions',
+    false,
+    { hideWhenEmpty: true }
+  )
 ]
 
 const manualJournalNote = __(
@@ -1160,9 +1063,9 @@ export const selectsByAction = {
     enumSelect('status', __('Status', 'bit-integrations'), trackingStatusOptions)
   ],
   delete_tracking_option: [],
-  create_tax_rate: taxComponentSelects,
+  create_tax_rate: createTaxRateSelects(true),
   update_tax_rate: [
-    ...taxComponentSelects,
+    ...createTaxRateSelects(false),
     enumSelect('status', __('Status', 'bit-integrations'), taxRateStatusOptions)
   ],
   add_currency: [],

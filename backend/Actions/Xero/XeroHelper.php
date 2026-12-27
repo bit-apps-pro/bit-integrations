@@ -14,6 +14,12 @@ class XeroHelper
 
     private const REJECTED_SYSTEM_ACCOUNTS = ['BANKCURRENCYGAIN', 'TRACKINGTRANSFERS', 'UNPAIDEXPCLM', 'UNREALISEDCURRENCYGAIN', 'WAGEPAYABLES'];
 
+    private const REPORT_TAX_TYPES = [
+        'AU' => ['OUTPUT', 'INPUT', 'EXEMPTOUTPUT', 'INPUTTAXED', 'BASEXCLUDED', 'EXEMPTEXPENSES'],
+        'NZ' => ['OUTPUT', 'INPUT', 'EXEMPTOUTPUT', 'EXEMPTINPUT'],
+        'UK' => ['OUTPUT', 'INPUT', 'EXEMPTOUTPUT', 'EXEMPTINPUT', 'ECOUTPUT', 'ECOUTPUTSERVICES', 'ECINPUT', 'ECACQUISITIONS', 'CAPITALSALESOUTPUT', 'CAPITALEXPENSESINPUT', 'MOSSSALES'],
+    ];
+
     public function getContacts($queryParams)
     {
         self::sendOptions(
@@ -109,6 +115,40 @@ class XeroHelper
         );
     }
 
+    public function getReportTaxTypes($queryParams)
+    {
+        $organisations = self::fetchRecords($queryParams, '/Organisation', [], 'Organisations');
+        $region = str_replace('ONRAMP', '', (string) ($organisations[0]['Version'] ?? ''));
+        $labels = self::reportTaxTypeLabels();
+
+        wp_send_json_success(
+            array_map(
+                static function ($type) use ($labels) {
+                    return ['id' => $type, 'name' => $labels[$type] . ' (' . $type . ')'];
+                },
+                self::REPORT_TAX_TYPES[$region] ?? []
+            ),
+            200
+        );
+    }
+
+    public function getNonRecoverableOptions($queryParams)
+    {
+        $organisations = self::fetchRecords($queryParams, '/Organisation', [], 'Organisations');
+
+        if (($organisations[0]['CountryCode'] ?? '') !== 'CA') {
+            wp_send_json_success([], 200);
+        }
+
+        wp_send_json_success(
+            [
+                ['id' => 'true', 'name' => __('Yes', 'bit-integrations')],
+                ['id' => 'false', 'name' => __('No', 'bit-integrations')],
+            ],
+            200
+        );
+    }
+
     /**
      * @param mixed $connectionId
      *
@@ -144,6 +184,26 @@ class XeroHelper
         $apiClient->setHeaders(['Accept' => 'application/json', 'xero-tenant-id' => $tenantId]);
 
         return $apiClient;
+    }
+
+    private static function reportTaxTypeLabels(): array
+    {
+        return [
+            'BASEXCLUDED'          => __('BAS Excluded', 'bit-integrations'),
+            'CAPITALEXPENSESINPUT' => __('Capital Purchases', 'bit-integrations'),
+            'CAPITALSALESOUTPUT'   => __('Capital Sales', 'bit-integrations'),
+            'ECACQUISITIONS'       => __('EC Acquisitions', 'bit-integrations'),
+            'ECINPUT'              => __('EC Purchases', 'bit-integrations'),
+            'ECOUTPUT'             => __('EC Sales of Goods', 'bit-integrations'),
+            'ECOUTPUTSERVICES'     => __('EC Sales of Services', 'bit-integrations'),
+            'EXEMPTEXPENSES'       => __('Exempt Expenses', 'bit-integrations'),
+            'EXEMPTINPUT'          => __('Exempt Purchases', 'bit-integrations'),
+            'EXEMPTOUTPUT'         => __('Exempt Sales', 'bit-integrations'),
+            'INPUT'                => __('Purchases', 'bit-integrations'),
+            'INPUTTAXED'           => __('Input Taxed', 'bit-integrations'),
+            'MOSSSALES'            => __('MOSS Sales', 'bit-integrations'),
+            'OUTPUT'               => __('Sales', 'bit-integrations'),
+        ];
     }
 
     private static function accountIdOption($record)
@@ -214,6 +274,13 @@ class XeroHelper
 
     private static function sendOptions($queryParams, string $path, array $query, string $collection, callable $toOption)
     {
+        $records = self::fetchRecords($queryParams, $path, $query, $collection);
+
+        wp_send_json_success(array_values(array_filter(array_map($toOption, $records))), 200);
+    }
+
+    private static function fetchRecords($queryParams, string $path, array $query, string $collection): array
+    {
         $client = self::client($queryParams->connection_id ?? 0);
 
         if (\is_string($client)) {
@@ -227,6 +294,6 @@ class XeroHelper
             wp_send_json_error($body['Detail'] ?? $body['Message'] ?? ($response->getError() ?: __('Xero did not return the list. Check the connection and try again.', 'bit-integrations')), 400);
         }
 
-        wp_send_json_success(array_values(array_filter(array_map($toOption, $body[$collection]))), 200);
+        return $body[$collection];
     }
 }

@@ -11,6 +11,8 @@ const sources = {
   contacts: 'xero_get_contacts',
   currencies: 'xero_get_currencies',
   items: 'xero_get_items',
+  nonRecoverableOptions: 'xero_get_non_recoverable_options',
+  reportTaxTypes: 'xero_get_report_tax_types',
   taxRates: 'xero_get_tax_rates'
 }
 
@@ -22,9 +24,12 @@ export const getSourceItems = (select, conf) => {
   return select.accepts ? items.filter(select.accepts) : items
 }
 
+export const isSelectRequired = (select, conf) =>
+  select.required || (!!select.requiredWhenListed && getSourceItems(select, conf).length > 0)
+
 const removeRejectedValues = (draftConf, source) => {
   ;(selectsByAction[draftConf.mainAction] || [])
-    .filter(select => select.source === source && select.accepts)
+    .filter(select => select.source === source && (select.accepts || select.hideWhenEmpty))
     .forEach(select => {
       const isListed = getSourceItems(select, draftConf).some(
         ({ id }) => String(id) === draftConf[select.key]
@@ -118,7 +123,7 @@ export const checkMappedFields = xeroConf => {
   if (!xeroConf?.mainAction) return false
 
   const missingSelect = (selectsByAction[xeroConf.mainAction] || []).some(
-    select => select.required && !xeroConf[select.key]?.length
+    select => isSelectRequired(select, xeroConf) && !xeroConf[select.key]?.length
   )
 
   if (missingSelect) return false

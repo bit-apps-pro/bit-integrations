@@ -31,7 +31,6 @@ class XeroService
         'include_pdf',
         'inventory_asset_account_code',
         'invoice_type',
-        'is_compound',
         'is_non_recoverable',
         'is_purchased',
         'is_reconciled',
