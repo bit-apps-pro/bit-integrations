@@ -12,6 +12,10 @@ class MailBlusterService
 
     private $baseUrl = 'https://api.mailbluster.com/api/';
 
+    private $_integrationDetails;
+
+    private $_defaultHeader;
+
     public function __construct($integrationDetails, $integId)
     {
         $this->_integrationDetails = $integrationDetails;

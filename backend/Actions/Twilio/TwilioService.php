@@ -14,6 +14,12 @@ class TwilioService
 
     protected $_defaultHeader;
 
+    private $_sid;
+
+    private $_token;
+
+    private $_from_num;
+
     public function __construct($integrationDetails, $sid, $token, $from_num)
     {
         $this->_integrationDetails = $integrationDetails;

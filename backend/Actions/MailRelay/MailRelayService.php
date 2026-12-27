@@ -13,6 +13,12 @@ class MailRelayService
 
     private $_requestStoringTypes;
 
+    private $_integrationDetails;
+
+    private $_domainName;
+
+    private $_defaultHeader;
+
     public function __construct($integrationDetails, $integId)
     {
         $this->_integrationDetails = $integrationDetails;

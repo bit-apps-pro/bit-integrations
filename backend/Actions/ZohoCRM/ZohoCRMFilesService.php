@@ -15,6 +15,8 @@ final class ZohoCRMFilesService
 
     private $_payloadBoundary;
 
+    private $_integId;
+
     public function __construct($tokenDetails, $integId)
     {
         $this->_integId = $integId;

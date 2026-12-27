@@ -13,6 +13,8 @@ class RapidmailService
 
     protected $_defaultHeader;
 
+    private $integrationDetails;
+
     public function __construct($integrationDetails, $username, $password)
     {
         $this->integrationDetails = $integrationDetails;

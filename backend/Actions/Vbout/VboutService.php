@@ -12,6 +12,8 @@ class VboutService
 
     private $baseUrl = 'https://api.vbout.com/1/';
 
+    private $_integrationDetails;
+
     public function __construct($integrationDetails, $integId)
     {
         $this->_integrationDetails = $integrationDetails;

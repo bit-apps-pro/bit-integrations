@@ -12,6 +12,10 @@ class EmailOctopusService
 
     private $_requestStoringType;
 
+    private $_integrationDetails;
+
+    private $_authToken;
+
     public function __construct($integrationDetails, $integId)
     {
         $this->_integrationDetails = $integrationDetails;

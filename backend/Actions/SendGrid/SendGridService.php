@@ -12,6 +12,10 @@ class SendGridService
 
     private $_responseType;
 
+    private $_integrationDetails;
+
+    private $_defaultHeader;
+
     public function __construct($integrationDetails, $integId)
     {
         $this->_integrationDetails = $integrationDetails;

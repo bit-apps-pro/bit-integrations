@@ -12,6 +12,10 @@ class MailjetService
 
     private $_responseType;
 
+    private $_integrationDetails;
+
+    private $_defaultHeader;
+
     public function __construct($integrationDetails, $integId, $apiKey, $secretKey)
     {
         $this->_integrationDetails = $integrationDetails;

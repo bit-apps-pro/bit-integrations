@@ -5,8 +5,8 @@ namespace BitApps\Integrations\Actions\ZohoBigin;
 use BitApps\Integrations\Config;
 use BitApps\Integrations\Core\Util\Common;
 use BitApps\Integrations\Core\Util\DateTimeHelper;
-use BitApps\Integrations\Core\Util\HttpHelper;
 use BitApps\Integrations\Core\Util\Hooks;
+use BitApps\Integrations\Core\Util\HttpHelper;
 use BitApps\Integrations\Log\LogHandler;
 use WP_Error;
 
@@ -17,6 +17,8 @@ class ZohoBiginService
     private $_apiDomain;
 
     private $_tokenDetails;
+
+    private $_integID;
 
     public function __construct($tokenDetails, $integID)
     {

@@ -10,6 +10,8 @@ class SendFoxService
 {
     private $_integrationID;
 
+    private $_integrationDetails;
+
     public function __construct($integrationDetails, $integId)
     {
         $this->_integrationDetails = $integrationDetails;

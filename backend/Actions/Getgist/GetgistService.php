@@ -10,6 +10,8 @@ class GetgistService
 {
     private $_defaultHeader;
 
+    private $_integrationID;
+
     public function __construct($api_key, $integId)
     {
         $this->_defaultHeader['Content-Type'] = 'application/json';

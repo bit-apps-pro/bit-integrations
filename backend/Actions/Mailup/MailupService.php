@@ -10,6 +10,10 @@ class MailupService
 {
     private $_integrationID;
 
+    private $_integrationDetails;
+
+    private $_defaultHeader;
+
     public function __construct($integrationDetails, $integId, $access_token)
     {
         $this->_integrationDetails = $integrationDetails;

@@ -14,6 +14,8 @@ class ZohoMarketingHubService
 
     private $_tokenDetails;
 
+    private $_integrationID;
+
     public function __construct($tokenDetails, $integId)
     {
         $this->_defaultHeader['Authorization'] = "Zoho-oauthtoken {$tokenDetails->access_token}";

@@ -14,6 +14,8 @@ final class ZohoRecruitFilesService
 
     private $_module;
 
+    private $_dataCenter;
+
     public function __construct($module, $dataCenter, $tokenDetails)
     {
         $this->_module = $module;

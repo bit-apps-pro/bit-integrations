@@ -12,6 +12,8 @@ class SelzyService
 
     private $baseUrl = 'https://api.selzy.com/en/api/';
 
+    private $_integrationDetails;
+
     public function __construct($integrationDetails, $integId)
     {
         $this->_integrationDetails = $integrationDetails;

@@ -14,6 +14,10 @@ class ZohoRecruitService
 
     private $_tokenDetails;
 
+    private $_dataCenter;
+
+    private $_integrationID;
+
     public function __construct($dataCenter, $tokenDetails, $integId)
     {
         $this->_defaultHeader['Authorization'] = "Zoho-oauthtoken {$tokenDetails->access_token}";

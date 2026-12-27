@@ -13,6 +13,8 @@ class NotionService
 
     private $baseUrl = 'https://api.notion.com/v1/';
 
+    private $_integrationDetails;
+
     public function __construct($integrationDetails, $integId)
     {
         $this->_integrationDetails = $integrationDetails;

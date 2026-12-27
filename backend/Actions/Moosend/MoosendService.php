@@ -4,8 +4,8 @@ namespace BitApps\Integrations\Actions\Moosend;
 
 use BitApps\Integrations\Config;
 use BitApps\Integrations\Core\Util\Common;
-use BitApps\Integrations\Core\Util\HttpHelper;
 use BitApps\Integrations\Core\Util\Hooks;
+use BitApps\Integrations\Core\Util\HttpHelper;
 use BitApps\Integrations\Log\LogHandler;
 
 class MoosendService
@@ -13,6 +13,8 @@ class MoosendService
     private $_integrationID;
 
     private $baseUrl = 'https://api.moosend.com/v3/';
+
+    private $_integrationDetails;
 
     public function __construct($integrationDetails, $integId)
     {
@@ -41,9 +43,7 @@ class MoosendService
          * @deprecated 2.7.8 Use `bit_integrations_moosend_map_custom_fields` filter instead.
          * @since 2.7.8
          */
-        $filtered = Hooks::apply('btcbi_moosend_map_custom_fields', $filtered, $data, $field_map);
-
-        return $filtered;
+        return Hooks::apply('btcbi_moosend_map_custom_fields', $filtered, $data, $field_map);
     }
 
     public function response($status, $code, $type, $typeName, $apiResponse)

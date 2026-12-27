@@ -14,6 +14,10 @@ class ZohoDeskService
 
     private $_tokenDetails;
 
+    private $_apiDomain;
+
+    private $_integrationID;
+
     public function __construct($tokenDetails, $orgId, $integId)
     {
         $this->_defaultHeader['Authorization'] = "Zoho-oauthtoken {$tokenDetails->access_token}";

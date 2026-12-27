@@ -11,6 +11,16 @@ class SmailyService
 
     private $_requestStoringTypes;
 
+    private $_integrationDetails;
+
+    private $_subDomainName;
+
+    private $apiUserName;
+
+    private $apiUserPassword;
+
+    private $_defaultHeader;
+
     public function __construct($integrationDetails, $integId)
     {
         $this->_integrationDetails = $integrationDetails;
