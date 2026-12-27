@@ -53,7 +53,7 @@ class ZohoMarketingHubHelper
             );
         }
         if (!empty($response['tokenDetails']) && !empty($queryParams->id)) {
-            self::saveRefreshedToken($queryParams->formID, $queryParams->id, $response['tokenDetails'], $response['lists']);
+            self::saveRefreshedToken($queryParams->id, $response['tokenDetails']);
         }
         wp_send_json_success($response, 200);
     }
@@ -106,7 +106,7 @@ class ZohoMarketingHubHelper
         }
         if (!empty($response['tokenDetails']) && $response['tokenDetails'] && !empty($queryParams->id)) {
             $response['queryModule'] = $queryParams->module;
-            self::saveRefreshedToken($queryParams->formID, $queryParams->id, $response['tokenDetails'], $response);
+            self::saveRefreshedToken($queryParams->id, $response['tokenDetails']);
         }
         wp_send_json_success($response, 200);
     }
@@ -141,9 +141,9 @@ class ZohoMarketingHubHelper
         return $tokenDetails;
     }
 
-    public static function saveRefreshedToken($integrationID, $tokenDetails, $others = null)
+    public static function saveRefreshedToken($integrationID, $tokenDetails)
     {
-        if (empty($formID) || empty($integrationID)) {
+        if (empty($integrationID)) {
             return;
         }
 
@@ -155,16 +155,12 @@ class ZohoMarketingHubHelper
         }
         $newDetails = json_decode($zmarketingHubDetails[0]->flow_details);
 
+        // Connection flows get their token from the connection on every run.
+        if (!empty($newDetails->connection_id)) {
+            return;
+        }
+
         $newDetails->tokenDetails = $tokenDetails;
-        if (!empty($others['lists'])) {
-            $newDetails->default->lists = $others['lists'];
-        }
-        if (!empty($others['fieds'])) {
-            $newDetails->default->fields = $others['fields'];
-        }
-        if (!empty($others['required'])) {
-            $newDetails->default->required = $others['required'];
-        }
 
         $flow->update($integrationID, ['flow_details' => wp_json_encode($newDetails)]);
     }

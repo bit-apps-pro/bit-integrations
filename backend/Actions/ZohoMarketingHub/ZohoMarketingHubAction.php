@@ -49,7 +49,7 @@ class ZohoMarketingHubAction
             $requiredParams['tokenDetails'] = $tokenDetails;
             $newTokenDetails = ZohoMarketingHubHelper::refreshAccessToken((object) $requiredParams);
             if ($newTokenDetails) {
-                ZohoMarketingHubHelper::saveRefreshedToken($this->_formID, $this->_integrationID, $newTokenDetails);
+                ZohoMarketingHubHelper::saveRefreshedToken($this->_integrationID, $newTokenDetails);
                 $tokenDetails = $newTokenDetails;
             }
         }
