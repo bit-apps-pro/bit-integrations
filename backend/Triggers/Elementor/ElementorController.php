@@ -64,7 +64,7 @@ final class ElementorController
             ]);
         }
 
-        $flows = Flow::exists('Elementor', ['elementor_pro/forms/new_record', $recordData['id'], $reOrganizeId]);
+        $flows = Flow::exists('Elementor', ['elementor_pro/forms/new_record', $recordData['id'], $reOrganizeId], true);
         if (!$flows) {
             return;
         }

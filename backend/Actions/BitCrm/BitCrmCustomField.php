@@ -20,21 +20,12 @@ if (!defined('ABSPATH')) {
  */
 final class BitCrmCustomField
 {
-    /**
-     * Marks a field map row as targeting a custom field rather than a column on
-     * the entity itself. Bit CRM takes the two through different payload keys.
-     */
     public const PREFIX = 'cf::';
 
     public const MODULES = ['lead', 'contact', 'company', 'deal', 'product'];
 
     private const SAVE_HOOK = 'bit_crm_update_custom_fields_values';
 
-    /**
-     * Active custom field definitions for a module.
-     *
-     * @return array<int, array>
-     */
     public static function all(string $module)
     {
         if (!\in_array($module, self::MODULES, true) || !class_exists('BitApps\CrmPro\Model\CustomField')) {
@@ -63,13 +54,6 @@ final class BitCrmCustomField
         return $active;
     }
 
-    /**
-     * The mapped custom field rows, keyed the way Bit CRM's entity services
-     * expect: [field_key => ['field_id' => int, 'field_value' => string]].
-     *
-     * Rows whose field no longer exists on the module are dropped, so deleting a
-     * custom field in Bit CRM cannot break a flow that still maps it.
-     */
     public static function values(array $fieldData, string $module)
     {
         $definitions = self::all($module);
@@ -101,10 +85,6 @@ final class BitCrmCustomField
         return $values;
     }
 
-    /**
-     * Drop the custom field rows from a field map, so they never reach the
-     * entity's own columns.
-     */
     public static function withoutCustomKeys(array $values)
     {
         return array_filter(

@@ -87,7 +87,12 @@ import {
   getWCSubscriptionsAllSubscriptionProducts,
   getWCSubscriptionsAllSubscriptions
 } from '../Triggers/TriggerHelpers/WCSubscriptions/WCSubscriptionsCommonFunction.js'
-import { getEventsCalendarEvents } from '../Triggers/TriggerHelpers/EventsCalendar/EventsCalendarCommonFunction.js'
+import {
+  EVENTS_CALENDAR_EVENT_FILTER_TASKS,
+  EVENTS_CALENDAR_SERIES_FILTER_TASKS,
+  getEventsCalendarEvents,
+  getEventsCalendarSeries
+} from '../Triggers/TriggerHelpers/EventsCalendar/EventsCalendarCommonFunction.js'
 import { getVoxelPostTypes } from '../Triggers/TriggerHelpers/Voxel/voxelCommonFunction.js'
 
 function EditFormInteg({ setSnackbar, className = '' }) {
@@ -121,20 +126,19 @@ function EditFormInteg({ setSnackbar, className = '' }) {
     }
 
     if (flow.triggered_entity !== 'FluentBooking') {
-      const loadFormFields = fetchFormFields(
-        value,
-        formPost[value] ?? flow.flow_details.postId
-      ).then(res => {
-        if (res.success) {
-          setFormFields(res.data.fields)
-          setFlow(prevFlow =>
-            create(prevFlow, draftFlow => {
-              draftFlow.flow_details.fields = res.data.fields
-            })
-          )
+      const loadFormFields = fetchFormFields(value, formPost[value] ?? flow.flow_details.postId).then(
+        res => {
+          if (res.success) {
+            setFormFields(res.data.fields)
+            setFlow(prevFlow =>
+              create(prevFlow, draftFlow => {
+                draftFlow.flow_details.fields = res.data.fields
+              })
+            )
+          }
+          return res.data
         }
-        return res.data
-      })
+      )
       toast.promise(loadFormFields, {
         success: __('Form fields Refresh successfully', 'bit-integrations'),
         error: __('Error Occurred', 'bit-integrations'),
@@ -382,13 +386,12 @@ function EditFormInteg({ setSnackbar, className = '' }) {
     }
 
     if (trigger === 'EventsCalendar') {
-      if (
-        data.triggered_entity_id === 'events_calendar-1' ||
-        data.triggered_entity_id === 'events_calendar-2' ||
-        data.triggered_entity_id === 'events_calendar-3' ||
-        data.triggered_entity_id === 'events_calendar-4'
-      ) {
+      if (EVENTS_CALENDAR_EVENT_FILTER_TASKS.includes(data.triggered_entity_id)) {
         getEventsCalendarEvents(data, setFlow)
+      }
+
+      if (EVENTS_CALENDAR_SERIES_FILTER_TASKS.includes(data.triggered_entity_id)) {
+        getEventsCalendarSeries(data, setFlow)
       }
     }
 
@@ -420,11 +423,7 @@ function EditFormInteg({ setSnackbar, className = '' }) {
   }, [])
 
   useEffect(() => {
-    if (
-      flow.fields?.length ||
-      !flow.triggered_entity_id ||
-      flow.triggered_entity === 'FluentBooking'
-    ) {
+    if (flow.fields?.length || !flow.triggered_entity_id || flow.triggered_entity === 'FluentBooking') {
       return
     }
 

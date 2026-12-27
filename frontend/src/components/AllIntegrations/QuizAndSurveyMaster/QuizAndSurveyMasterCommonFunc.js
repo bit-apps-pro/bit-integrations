@@ -29,17 +29,12 @@ export const refreshQuizAndSurveyMasterThemes = (setQuizAndSurveyMasterConf, set
         return
       }
       setIsLoading(false)
-      toast.error(
-        __('Quiz And Survey Master themes fetch failed. Please try again', 'bit-integrations')
-      )
+      toast.error(__('Quiz And Survey Master themes fetch failed. Please try again', 'bit-integrations'))
     })
     .catch(() => setIsLoading(false))
 }
 
-export const refreshQuizAndSurveyMasterQuestionTypes = (
-  setQuizAndSurveyMasterConf,
-  setIsLoading
-) => {
+export const refreshQuizAndSurveyMasterQuestionTypes = (setQuizAndSurveyMasterConf, setIsLoading) => {
   setIsLoading(true)
   bitsFetch(null, 'refresh_quiz_and_survey_master_question_types')
     .then(result => {

@@ -12,14 +12,30 @@ export const refreshGetUpdates = (telegramConf, setTelegramConf, setIsLoading, s
   bitsFetch(requestParams, 'refresh_get_updates')
     .then(result => {
       if (result && result.success) {
-        if (!newConf.default) {
-          newConf.default = {}
+        const fetchedChats = result.data?.telegramChatLists || {}
+        const hasNewChats = Object.keys(fetchedChats).length > 0
+        const chatListSource = String(newConf.connection_id || '')
+        const knownChats =
+          newConf.default?.telegramChatListSource === undefined ||
+          newConf.default.telegramChatListSource === chatListSource
+            ? newConf.default?.telegramChatLists
+            : {}
+
+        newConf.default = {
+          ...newConf.default,
+          telegramChatLists: { ...knownChats, ...fetchedChats },
+          telegramChatListSource: chatListSource
         }
 
-        if (result.data.telegramChatLists) {
-          newConf.default.telegramChatLists = result.data.telegramChatLists
-        }
-        setSnackbar?.({ show: true, msg: __('Chat list refreshed', 'bit-integrations') })
+        setSnackbar?.({
+          show: true,
+          msg: hasNewChats
+            ? __('Chat list refreshed', 'bit-integrations')
+            : __(
+                'No new chats found. Add the bot to the group or channel, post a message there, then refresh.',
+                'bit-integrations'
+              )
+        })
         setTelegramConf({ ...newConf })
       } else if (
         (result && result.data && result.data.data) ||

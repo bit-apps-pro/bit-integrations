@@ -2,6 +2,7 @@
   "name": "bit-integrations",
   "private": true,
   "version": "2.7.8",
+  "packageManager": "pnpm@11.5.1",
   "dependencies": {
     "@babel/plugin-transform-class-properties": "^7.28.6",
     "@babel/plugin-transform-private-methods": "^7.28.6",
@@ -26,7 +27,7 @@
     "react-hot-toast": "^2.6.0",
     "react-icons": "^5.5.0",
     "react-multiple-select-dropdown-lite": "2.0.6",
-    "react-router": "^7.13.0",
+    "react-router": "^7.18.7",
     "react-sortablejs": "^6.1.4",
     "react-table": "^7.8.0",
     "react-table-sticky": "^1.1.3",
@@ -44,6 +45,7 @@
     "build": "vite build",
     "dev": "vite --force",
     "pda": "pnpm build && pnpm i18n:mkdir && pnpm i18n",
+    "prepare": "lefthook install",
     "lint": "eslint frontend/src --max-warnings=0",
     "clear-lint-cache": "eslint . --cache --cache-file eslint-cache/eslintcache",
     "i18n": "pnpm i18n:gettext-parser && pnpm i18n:php && pnpm i18n:pot",
@@ -57,11 +59,6 @@
     "prod-zip": "node ./bin/prod-zip.js",
     "pretty": "prettier ./frontend/src --check",
     "pretty:fix": "prettier ./frontend/src --check --write"
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "pnpm run lint"
-    }
   },
   "browserslist": {
     "browserslist": [
@@ -93,6 +90,8 @@
     "@babel/preset-env": "^7.29.0",
     "@babel/preset-react": "^7.28.5",
     "@babel/runtime": "^7.28.6",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
@@ -101,7 +100,7 @@
     "@wordpress/i18n": "^6.12.0",
     "babel-loader": "^10.0.0",
     "detect-port": "^2.1.0",
-    "eslint": "^10.0.0",
+    "eslint": "^10.16.0",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-plugin-babel": "^5.3.1",
     "eslint-plugin-import": "^2.32.0",
@@ -111,10 +110,10 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
     "gettext-parser": "^9.0.1",
-    "husky": "^9.1.7",
+    "lefthook": "^2.3.3",
     "react-refresh": "^0.18.0",
     "sass": "^1.97.3",
-    "vite": "^7.3.1"
+    "vite": "^7.3.8"
   },
   "main": ".eslintrc.js",
   "keywords": [],
