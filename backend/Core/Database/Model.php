@@ -152,7 +152,7 @@ class Model
         return $this->getResult($result);
     }
 
-    public function bulkUpdate(array $data = null, array $condition = null)
+    public function bulkUpdate(?array $data = null, ?array $condition = null)
     {
         if (
             !\is_null($data)
@@ -242,7 +242,7 @@ class Model
         return $this->getResult($result);
     }
 
-    public function trash(array $condition = null)
+    public function trash(?array $condition = null)
     {
         if (
             !\is_null($condition)
@@ -267,7 +267,7 @@ class Model
         return $this->getResult($result);
     }
 
-    public function delete(array $condition = null)
+    public function delete(?array $condition = null)
     {
         if (
             !\is_null($condition)
@@ -289,7 +289,7 @@ class Model
         return $this->getResult($result);
     }
 
-    public function bulkDelete(array $condition = null)
+    public function bulkDelete(?array $condition = null)
     {
         if (
             !\is_null($condition)
