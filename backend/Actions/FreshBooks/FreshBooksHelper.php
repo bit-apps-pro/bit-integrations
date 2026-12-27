@@ -3,21 +3,12 @@
 namespace BitApps\Integrations\Actions\FreshBooks;
 
 use BitApps\Integrations\Authorization\AuthorizationFactory;
-use BitApps\Integrations\Authorization\AuthorizationType;
 use BitApps\Integrations\Core\Http\ApiClient;
 use BitApps\Integrations\Core\Http\ApiResponse;
-use BitApps\Integrations\Log\LogHandler;
-use WP_Error;
 
-class FreshBooksController
+class FreshBooksHelper
 {
     private const MAX_CATEGORY_PAGES = 10;
-
-    public static array $authConfig = [
-        'authType' => AuthorizationType::OAUTH2,
-        'slug'     => 'FreshBooks',
-        'fields'   => [],
-    ];
 
     public function getAccounts($queryParams)
     {
@@ -218,23 +209,7 @@ class FreshBooksController
         wp_send_json_success($options, 200);
     }
 
-    public function execute($integrationData, $fieldValues)
-    {
-        $integrationDetails = $integrationData->flow_details;
-        $integId = $integrationData->id;
-        $client = self::client($integrationDetails->connection_id ?? 0);
-
-        if ($client === null) {
-            $error = new WP_Error('REQ_FIELD_EMPTY', __('A FreshBooks connection is required. Select a connection.', 'bit-integrations'));
-            LogHandler::save($integId, 'record', 'validation', $error);
-
-            return $error;
-        }
-
-        return (new RecordApiHelper($integrationDetails, $integId, $client))->execute($fieldValues, $integrationDetails->field_map ?? []);
-    }
-
-    private static function client($connectionId): ?ApiClient
+    public static function client($connectionId): ?ApiClient
     {
         $connection = AuthorizationFactory::getConnectionHandler($connectionId);
 
