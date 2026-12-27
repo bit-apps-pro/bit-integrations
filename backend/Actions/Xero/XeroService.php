@@ -78,12 +78,7 @@ class XeroService
         $fieldData = static::generateReqDataFromFieldMap($fieldValues, $fieldMap);
         $mainAction = $this->_integrationDetails->mainAction ?? '';
         $settings = $this->settings();
-        $default = [
-            'success' => false,
-            // translators: %s is the plugin name.
-            'message' => wp_sprintf(__('%s plugin is not installed or activate', 'bit-integrations'), 'Bit Integrations Pro'),
-            'code'    => 400,
-        ];
+        $default = ['success' => false, 'message' => self::getProRequiredMessage(), 'code' => 400];
 
         switch ($mainAction) {
             case 'create_contact':
@@ -473,6 +468,17 @@ class XeroService
         }
 
         return $data;
+    }
+
+    private static function getProRequiredMessage(): string
+    {
+        if (\defined('BTCBI_PRO_VERSION')) {
+            // translators: 1: plugin name, 2: installed version.
+            return wp_sprintf(__('%1$s %2$s does not support this Xero action. Update %1$s to the latest version.', 'bit-integrations'), 'Bit Integrations Pro', \constant('BTCBI_PRO_VERSION'));
+        }
+
+        // translators: %s is the plugin name.
+        return wp_sprintf(__('%s plugin is not installed or activate', 'bit-integrations'), 'Bit Integrations Pro');
     }
 
     private function settings()
