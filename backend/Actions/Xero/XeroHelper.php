@@ -3,22 +3,14 @@
 namespace BitApps\Integrations\Actions\Xero;
 
 use BitApps\Integrations\Authorization\AuthorizationFactory;
-use BitApps\Integrations\Authorization\AuthorizationType;
 use BitApps\Integrations\Core\Http\ApiClient;
-use BitApps\Integrations\Log\LogHandler;
 use WP_Error;
 
-class XeroController
+class XeroHelper
 {
     private const API_URL = 'https://api.xero.com/api.xro/2.0';
 
     private const CONNECTIONS_URL = 'https://api.xero.com/connections';
-
-    public static array $authConfig = [
-        'authType' => AuthorizationType::OAUTH2,
-        'slug'     => 'Xero',
-        'fields'   => [],
-    ];
 
     public function getContacts($queryParams)
     {
@@ -103,37 +95,16 @@ class XeroController
         );
     }
 
-    public function execute($integrationData, $fieldValues)
-    {
-        $integrationDetails = $integrationData->flow_details;
-        $integId = $integrationData->id;
-        $client = self::client($integrationDetails->connection_id ?? 0);
-
-        if (\is_string($client)) {
-            $error = new WP_Error('REQ_FIELD_EMPTY', $client);
-            LogHandler::save($integId, 'record', 'validation', $error);
-
-            return $error;
-        }
-
-        return (new RecordApiHelper($integrationDetails, $integId, $client))->execute($fieldValues, $integrationDetails->field_map ?? []);
-    }
-
-    private static function accountIdOption($record)
-    {
-        return ['id' => $record['AccountID'], 'name' => trim(($record['Code'] ?? '') . ' - ' . ($record['Name'] ?? ''), ' -') . ' (' . ($record['Type'] ?? '') . ')'];
-    }
-
     /**
      * @param mixed $connectionId
      *
      * @return ApiClient|string
      */
-    private static function client($connectionId)
+    public static function client($connectionId)
     {
         $connection = AuthorizationFactory::getConnectionHandler($connectionId);
 
-        if ($connection === null || strcasecmp((string) ($connection->getConnection()->app_slug ?? ''), self::$authConfig['slug']) !== 0) {
+        if ($connection === null || strcasecmp((string) ($connection->getConnection()->app_slug ?? ''), XeroAction::$authConfig['slug']) !== 0) {
             return __('A Xero connection is required. Select a connection.', 'bit-integrations');
         }
 
@@ -159,6 +130,11 @@ class XeroController
         $apiClient->setHeaders(['Accept' => 'application/json', 'xero-tenant-id' => $tenantId]);
 
         return $apiClient;
+    }
+
+    private static function accountIdOption($record)
+    {
+        return ['id' => $record['AccountID'], 'name' => trim(($record['Code'] ?? '') . ' - ' . ($record['Name'] ?? ''), ' -') . ' (' . ($record['Type'] ?? '') . ')'];
     }
 
     /**
