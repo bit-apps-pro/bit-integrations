@@ -154,8 +154,6 @@ export const openOauthPopup = (
 
     const closeTimer = setInterval(() => {
       if (popup.closed && !resolved) {
-        // A login page sending Cross-Origin-Opener-Policy (FreshBooks) makes `popup.closed`
-        // read true while the window is still open, so wait for the channel message instead.
         if (ignoreEarlyClose && !closeIgnoredAt && Date.now() - openedAt < EARLY_CLOSE_MS) {
           closeIgnoredAt = Date.now()
         }
