@@ -13,7 +13,8 @@ import {
   fetchSource,
   generateMappedField,
   getSourceItems,
-  isSelectRequired
+  isSelectRequired,
+  moveRequiredFieldsFirst
 } from './XeroCommonFunc'
 import XeroFieldMap from './XeroFieldMap'
 import { fieldsByAction, modules, notesByAction, selectKeys, selectsByAction } from './staticData'
@@ -27,6 +28,14 @@ export default function XeroIntegLayout({ formFields, xeroConf, setXeroConf, isL
   const selects = selectsByAction[action] || []
 
   useEffect(() => {
+    if (action) {
+      setXeroConf(prevConf =>
+        create(prevConf, draftConf => {
+          draftConf.field_map = moveRequiredFieldsFirst(action, prevConf.field_map)
+        })
+      )
+    }
+
     if (action && xeroConf?.connection_id) {
       fetchActionSources(xeroConf, setXeroConf, setIsLoading)
     }

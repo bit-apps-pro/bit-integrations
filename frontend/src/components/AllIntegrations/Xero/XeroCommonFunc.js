@@ -119,6 +119,15 @@ export const generateMappedField = action => {
   return actionFields.length > 0 ? [{ formField: '', xeroField: '' }] : []
 }
 
+export const moveRequiredFieldsFirst = (action, fieldMap = []) => {
+  const requiredKeys = (fieldsByAction[action] || []).filter(fld => fld.required).map(({ key }) => key)
+  const requiredRows = requiredKeys.map(
+    key => fieldMap.find(({ xeroField }) => xeroField === key) || { formField: '', xeroField: key }
+  )
+
+  return [...requiredRows, ...fieldMap.filter(({ xeroField }) => !requiredKeys.includes(xeroField))]
+}
+
 export const checkMappedFields = xeroConf => {
   if (!xeroConf?.mainAction) return false
 

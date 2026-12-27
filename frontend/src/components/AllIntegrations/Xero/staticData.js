@@ -868,7 +868,7 @@ export const fieldsByAction = {
   delete_repeating_invoice: [repeatingInvoiceIdField],
   create_contact: contactDetailFields(true, false),
   update_contact: [contactIdField, ...contactDetailFields(false, false)],
-  create_or_update_contact: contactDetailFields(false, true),
+  create_or_update_contact: contactDetailFields(true, true),
   archive_contact: [contactIdField],
   create_contact_group: [field('name', __('Group Name', 'bit-integrations'), true)],
   rename_contact_group: [
@@ -1125,7 +1125,7 @@ export const notesByAction = {
   create_contact: __('The contact name must be unique in Xero.', 'bit-integrations'),
   update_contact: updateNote,
   create_or_update_contact: __(
-    'Xero updates the contact that has this email. If no contact has it, Xero creates one. Map a name to create a contact.',
+    'Xero updates the contact that has this email. If no contact has it, Xero creates one with this name.',
     'bit-integrations'
   ),
   add_contacts_to_group: __(
