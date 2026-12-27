@@ -378,11 +378,14 @@ const quoteStatusSelect = enumSelect('status', __('Status', 'bit-integrations'),
   { label: __('Sent', 'bit-integrations'), value: 'SENT' }
 ])
 
+const updateQuoteStatusSelect = enumSelect('status', __('Status', 'bit-integrations'), [
+  { label: __('Sent', 'bit-integrations'), value: 'SENT' }
+])
+
 const quoteStatusChangeSelect = enumSelect(
   'status',
   __('Status', 'bit-integrations'),
   [
-    { label: __('Draft', 'bit-integrations'), value: 'DRAFT' },
     { label: __('Sent', 'bit-integrations'), value: 'SENT' },
     { label: __('Accepted', 'bit-integrations'), value: 'ACCEPTED' },
     { label: __('Declined', 'bit-integrations'), value: 'DECLINED' },
@@ -998,7 +1001,7 @@ export const selectsByAction = {
   allocate_credit_note: [],
   delete_credit_note_allocation: [],
   create_quote: [...documentSelects(true), quoteStatusSelect],
-  update_quote: [...documentSelects(false), quoteStatusSelect],
+  update_quote: [...documentSelects(false), updateQuoteStatusSelect],
   update_quote_status: [quoteStatusChangeSelect],
   create_purchase_order: [...documentSelects(true), purchaseOrderStatusSelect],
   update_purchase_order: [...documentSelects(false), purchaseOrderStatusSelect],
@@ -1163,7 +1166,10 @@ export const notesByAction = {
   remove_contact_from_group: idNote,
   remove_all_contacts_from_group: idNote,
   approve_credit_note: idNote,
-  update_quote_status: idNote,
+  update_quote_status: `${idNote} ${__(
+    'Send a draft quote first. Then you can accept or decline it.',
+    'bit-integrations'
+  )}`,
   update_purchase_order_status: idNote,
   delete_repeating_invoice: idNote,
   delete_item: idNote,
