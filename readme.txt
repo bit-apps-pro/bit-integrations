@@ -2,19 +2,19 @@
 Contributors: bitpressadmin
 Tags: automation, automator, google sheets integration, form integration, WooCommerce Integration
 Requires at least: 5.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.10.8
+Stable tag: 2.11.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Contact Form, Google Sheet, MailChimp, Brevo, Webhook, Zoho CRM Automation and Integration plugin that Connect 320+ platforms
+Contact Form, Google Sheet, MailChimp, Brevo, Webhook, Zoho CRM Automation and Integration plugin that Connect 350+ platforms
 
 == Description ==
 
 **Bit Integrations is a Easy Automation & Integration Plugin for WordPress**
 
-**Bit Integrations** help WordPress users integrate WordPress and plugin data to 320+ platforms.
+**Bit Integrations** help WordPress users integrate WordPress and plugin data to 350+ platforms.
 
 ### 🎯 Why Bit Integrations?
 
@@ -87,7 +87,7 @@ https://www.youtube.com/watch?v=Jocbz2lAqKU
 
 - 🧠 **Detailed Logging**: Error handling with view logs of all your data submissions and automated actions.
 
-- 🔁 **Access to 320+ Integrations**: Easily connect with tools like Zapier, Google Sheets, Trello, Slack, and more.
+- 🔁 **Access to 350+ Integrations**: Easily connect with tools like Zapier, Google Sheets, Trello, Slack, and more.
 
 
 
@@ -395,18 +395,39 @@ is submitted, and you want to send data in your **CRM**, **Email Marketing Softw
 
 == External Services ==
 
-This plugin connects to various third-party external services to enable automation workflows between WordPress and 320+ platforms. **Data is only sent to external services when you actively configure and enable an integration**. No data is transmitted unless you explicitly create a workflow that connects to a specific service.
+This plugin connects to various third-party external services to enable automation workflows between WordPress and 350+ platforms. **Apart from the optional usage data described below, data is only sent to external services when you actively configure and enable an integration**. No integration data is transmitted unless you explicitly create a workflow that connects to a specific service.
 
 For a comprehensive list of all external services, including detailed information about what data is sent, when it's sent, and links to each service's terms and privacy policies, please see our complete external services documentation:
 
 **[Complete External Services Documentation](https://github.com/Bit-Apps-Pro/bit-integrations/blob/main/external-services.md)**
 
-This documentation covers 320+ services including Google (Sheets, Calendar, Drive), Zoho (CRM, Campaigns, Desk), Meta/Facebook (WhatsApp), Email Marketing platforms, CRM systems, Communication tools (Slack, Telegram), Automation platforms (Zapier, Make), Project Management tools, and many more.
+This documentation covers 350+ services including Google (Sheets, Calendar, Drive), Zoho (CRM, Campaigns, Desk), Meta/Facebook (WhatsApp), Email Marketing platforms, CRM systems, Communication tools (Slack, Telegram), Automation platforms (Zapier, Make), Project Management tools, and many more.
+
+= Bit Apps usage data (optional, off by default) =
+
+Bit Integrations can send usage data to Bit Apps, the plugin's developer, at `https://wp-api.bitapps.pro`. Bit Apps uses it to understand how the plugin is used and to decide what to improve and build next. Nothing is sent until a site administrator agrees: by clicking "Allow & Continue" in the notice on the Dashboard or Plugins screen, by clicking "Accept and continue" in the plugin's What's New window, or by turning on "Share usage data" in Bit Integrations > Settings. You can turn it off there at any time; nothing more is sent after that.
+
+After you agree, the plugin sends a report right away and then once a week. The report contains:
+
+* Site name and URL
+* Site admin email address and the first administrator's name
+* Server environment (server software, PHP and MySQL versions, PHP settings, whether the site is local)
+* WordPress version, language and settings (memory limit, debug mode, multisite)
+* Active theme (name, version, author, website)
+* Number of users, in total and per role
+* Number of active and inactive plugins, and the names and versions of active plugins
+* Bit Integrations version and telemetry library version
+* Which page you opted in from, and whether you skipped this before
+* Your integration flows: the trigger and action each one uses, whether it is enabled, and how many times it has run
+
+When you deactivate the plugin, you can answer a short optional survey. Only if you submit it, the plugin sends your site URL, site language, the plugin version and your answer to the same server. Skipping the survey sends nothing.
+
+Service provider: Bit Apps. [Terms of service](https://bitapps.pro/terms-of-service/), [Privacy policy](https://bitapps.pro/privacy-policy/).
 
 == Frequently Asked Questions ==
 
 = 1. What is Bit Integrations and how does it work? =
-Bit Integrations is a no-code WordPress plugin that helps you connect and sync data between over 320 platforms like WooCommerce, CRM, email marketing tools, Google Sheets, and more. It automates workflows by sending data from triggers like form submissions or orders to connected apps, without requiring coding.
+Bit Integrations is a no-code WordPress plugin that helps you connect and sync data between over 340 platforms like WooCommerce, CRM, email marketing tools, Google Sheets, and more. It automates workflows by sending data from triggers like form submissions or orders to connected apps, without requiring coding.
 
 = 2. Can I automate WooCommerce workflows with Bit Integrations? =
 Yes! Bit Integrations allows you to automate WooCommerce workflows such as syncing customer data, order details, and subscriptions to CRMs, email marketing platforms, and spreadsheets.
@@ -424,7 +445,7 @@ Bit Integrations supports leading CRM platforms including HubSpot, Salesforce, Z
 Yes, it integrates with popular email marketing platforms like Mailchimp, ActiveCampaign, SendinBlue (Brevo), MailPoet, and others to automate your email campaigns based on user data.
 
 = 7. How many integrations and workflows can I create with Bit Integrations? =
-The free version allows unlimited integrations with free triggers and actions. The Pro version unlocks all 320+ triggers and actions with unlimited active workflows.
+The free version allows unlimited integrations with free triggers and actions. The Pro version unlocks all 350+ triggers and actions with unlimited active workflows.
 
 = 8. Does Bit Integrations support Google Sheets for data syncing? =
 Yes, you can automatically sync form data, WooCommerce orders, and other WordPress data to Google Sheets for real-time tracking and reporting.
@@ -468,6 +489,179 @@ Bit Integrations follows WordPress coding standards and best practices to ensure
 6. All integration list
 
 == Changelog ==
+
+= 2.11.5 =
+_Release Date - 21st December 2026_
+
+- **Improvements**
+ - Timeline logs: If an integration cannot run because its action is missing, you will now see an error in the log. Before, nothing was shown.
+
+- **Security Fixes**
+ - Integrations: Form IDs are now checked for every trigger before an integration runs. This makes your site safer.
+
+- **Bug Fixes**
+ - LearnDash: Fixed an error when marking a lesson complete if the lesson had quizzes.
+ - LearnDash: Fixed an error when resetting a user's course progress (Pro).
+ - Google Calendar: Fixed an error that could appear when you refresh the calendar list.
+ - MainWP: The "Sync All Sites" action now works. Before, it always failed (Pro).
+ - CartFlows: Integrations now run only for orders from the checkout page you selected. Before, they could run for every WooCommerce order (Pro).
+ - Thrive Apprentice: Integrations now run when a user completes a lesson (Pro).
+ - RafflePress: Integrations now run when someone enters a giveaway (Pro).
+ - EasyCommerce: Fixed errors in the coupon triggers (Pro).
+ - Secure Custom Fields: Fixed an error when submitting a front-end form or deleting a field value (Pro).
+ - MemberPress: Fixed an error when loading the membership list (Pro).
+ - Fluent Support: If one attachment fails to upload, the integration now skips it and continues. Before, the whole integration stopped (Pro).
+
+= 2.11.4 =
+_Release Date - 17th December 2026_
+
+- **Improvements**
+ - Tested with WordPress 7.2.
+
+- **Bug Fixes**
+ - MailPoet: A subscriber who never confirmed and signed up again was not put back on the list, so MailPoet sent no new confirmation email. Unconfirmed subscribers are now re-added to all selected lists and get a new confirmation email. Confirmed subscribers work as before.
+
+= 2.11.3 =
+_Release Date - 5th December 2026_
+
+- **New Triggers**
+ - DoubleScale CRM: 47 new events added (Pro).
+ - MotoPress Hotel Booking: 23 new events added (Pro).
+ - MotoPress Appointment Booking: 20 new events added (Pro).
+ - WooCommerce: 17 new events added (Pro).
+ - Cart Rebound: 15 new events added (Pro).
+ - Bookit: 13 new events added (Pro).
+ - VikRentCar: 12 new events added (Pro).
+ - Salon Booking System: 11 new events added (Pro).
+ - Easy Appointments: 6 new events added (Pro).
+ - TablePress: 5 new events added (Pro).
+ - NiroHelp: 1 new event added (Pro).
+
+- **New Actions**
+ - WooCommerce: 34 new events added (Pro).
+ - DoubleScale CRM: 33 new events added (Pro).
+ - Maileroo: 23 new events added (Pro).
+ - Bookit: 20 new events added (Pro).
+ - Easy Appointments: 20 new events added (Pro).
+ - MotoPress Appointment Booking: 18 new events added (Pro).
+ - Salon Booking System: 18 new events added (Pro).
+ - MotoPress Hotel Booking: 16 new events added (Pro).
+ - Cart Rebound: 12 new events added (Pro).
+ - VikRentCar: 11 new events added (Pro).
+ - TablePress: 10 new events added (Pro).
+
+- **New Features**
+ - WooCommerce: The log for Create Customer and Create Product now shows a message with the new ID, not only the ID.
+ - WooCommerce: Product Removed from Cart now sends the Product ID, Product Name, Variation ID, Quantity and Cart Total, like Product Added to Cart (Pro).
+
+- **Bug Fixes**
+ - GetResponse: An email with "+" failed the contact lookup and broke the form submission with a server error. A bad API key or rate limit failed the same way. The email is now encoded, and errors are logged.
+ - MailPoet: An existing subscriber was logged with an empty result. The log now says the subscriber already exists, or that the update succeeded, and an error is logged when MailPoet is not active.
+ - Telegram: Messages were always sent as legacy Markdown, so italic, underline, strikethrough and links were lost. Messages now use the selected parse mode, and text over 4096 characters is sent as several messages.
+ - Telegram: More than 10 attachments, or documents and audio mixed with photos, failed to send. Attachments now go out in albums Telegram accepts, with the caption on the first item.
+ - Telegram: Refreshing the chat list could clear it and remove the saved chat, because Telegram returns only the last 24 hours of updates. Known chats are now kept.
+ - Salesforce: A failed token refresh showed a "blocked URL" error. The error from Salesforce now shows instead.
+ - WooCommerce: Product triggers sent 1 as the low stock threshold for every product. They now send the threshold the product uses.
+ - WooCommerce: Product Status Changed and Restore Product never ran, and Product Removed from Cart ran the flows of Product Added to Cart (Pro).
+ - The Events Calendar: New Attendee did not run for RSVPs on Event Tickets 5.30 or later, which use Tickets Commerce (Pro).
+ - The Events Calendar: User Attends Event sent an empty check-in value, and Tickets Commerce attendees had an empty purchase time (Pro).
+
+= 2.11.2 =
+_Release Date - 29th November 2026_
+
+- **New Triggers**
+ - Amelia Booking: 34 new events added (Pro).
+
+- **New Actions**
+ - Amelia Booking: 30 new events added (Pro).
+ - Sendy: 3 new events added (Pro).
+
+- **New Features**
+ - Sendy: Add Subscriber can now map Country, IP Address and Referrer, and has new GDPR and Skip Double Opt-in utilities.
+
+- **Security Fixes**
+ - Integrations: Condition operators are now checked against a fixed list, so a crafted request, such as a Contact Form 7 5.1.8 or 5.1.9 submission, can no longer inject SQL.
+ - Contact Form 7: The form ID is now validated before the plugin looks for a matching flow.
+ - WP User Registration: The user role saved in a flow is now checked against the site's roles before a user is created.
+ - LearnDash: The Password field is removed from the user fields that LearnDash triggers send (Pro).
+
+- **Bug Fixes**
+ - Pipedrive: Pipedrive retired its v1 API. Persons, organizations, deals, activities and products are now created through API v2, and the person, organization and stage lists load from v2. Saved flows keep working without changes.
+ - Pipedrive: A deal with status "Deleted" or an inactive product could be deleted because of a form value. It is now deleted only when the flow's settings ask for it.
+ - Pipedrive: Related records are also sent through API v2, and failed requests are now logged as errors (Pro).
+ - Sendy: Add Subscriber was logged as successful even when Sendy returned an error. The log now shows the error from Sendy.
+ - Sendy: Errors from Sendy, such as "Invalid API key" or "No lists found", now show instead of an empty list. Brand and List are searchable, and changing the brand clears the old list.
+ - Asana: The project list failed to load on large accounts with "The result is too large". Projects now load for each workspace, and the workspace name shows when the account has more than one.
+ - WP User Registration: Roles with uppercase letters in their slug were ignored, and new users got the default role.
+ - LearnDash: Quiz triggers could send the wrong quiz title, and did not run when the quiz was not in a course (Pro).
+
+= 2.11.1 =
+_Release Date - 16th November 2026_
+
+- **New Triggers**
+ - Bit Connect: 12 new events added.
+ - PaymentForm.io: New webhook trigger added.
+
+- **New Features**
+ - Webhook: Fetched webhook data now shows in groups, with a sample value under every field. Field names show where the value comes from, such as "Submission › Orders #1 › Name".
+ - Elementor: The Form ID set in the form's Additional Options can now be mapped as a field.
+
+- **Bug Fixes**
+ - Bit Connect: Post Published, Post Status or Stage Changed and Post Voted stopped running after the Bit Connect 1.1.0 update. They work again.
+ - New integration: The setup screen for Microsoft Excel, WP Activity Log, Follow Up Boss and Bit Connect showed "Five Star Restaurant Reservations" as its title. Each one now shows its own name.
+
+= 2.11.0 =
+_Release Date - 9th November 2026_
+
+- **New Triggers**
+ - WP Activity Log: 45 new events added (Pro).
+ - The Events Calendar: 17 new events added (Pro).
+ - Bit Connect: 15 new events added.
+ - NiroHelp: 13 new events added (Pro).
+ - WP Hotel Booking: 12 new events added (Pro).
+ - Booknetic: 10 new events added (Pro).
+ - Five Star Restaurant Reservations: 9 new events added (Pro).
+ - Paid Memberships Pro: 2 new events added (Pro).
+
+- **New Actions**
+ - Follow Up Boss: 62 new events added (Pro).
+ - Booknetic: 40 new events added (Pro).
+ - WP Hotel Booking: 24 new events added (Pro).
+ - NiroHelp: 19 new events added (Pro).
+ - WP Activity Log: 19 new events added (Pro).
+ - The Events Calendar: 15 new events added (Pro).
+ - Five Star Restaurant Reservations: 11 new events added (Pro).
+ - Microsoft Excel: 7 new events added (Pro).
+ - Bit Connect: 7 new events added.
+ - Paid Memberships Pro: 2 new events added (Pro).
+
+- **New Features**
+ - Klaviyo: New "Email Marketing Consent" option subscribes the profile to email marketing, so it can receive your campaigns.
+ - The Events Calendar: Custom fields can now be mapped when you create or update an event.
+ - Connections: Integrations created before version 2.10.0 can now switch to a saved connection from the connection dropdown.
+
+- **Bug Fixes**
+ - Bit Form: A flow could send its data to this site instead of the site saved in the selected connection.
+ - Connections: Some older integrations, such as SendinBlue, ConvertKit and Kirim Email, could not find their saved connections. Kirim Email failed with "Authorization class not found".
+ - Freshdesk: Emails with special characters, such as "+", could not find an existing contact, and the ticket was not linked to the contact.
+ - Bit Social: Editing a Bit Social flow opened the wrong edit screen.
+ - Removed broken documentation links from some triggers and actions.
+
+= 2.10.9 =
+_Release Date - 26th October 2026_
+
+- **New Features**
+ - Systeme.io: New Update Contact and Update Tags utilities. When a contact with the same email already exists, its fields are updated and the selected tag is added to it (Pro).
+
+- **Security Fixes**
+ - Pro AJAX requests now require integration write access in addition to a valid nonce (Pro).
+ - HappyForms: Signature image uploads now accept PNG images only and sanitize the file name (Pro).
+
+- **Bug Fixes**
+ - Systeme.io: Some failed requests were still logged as successful. Success is now decided by the response status.
+ - Systeme.io: Adding a tag now gets its own log entry, so a failed tag no longer hides the result of the contact.
+ - Edit Flow: Form fields were missing from the field map when you opened a saved flow. They now load with the flow.
+ - WP Post Creation: The settings screen could fail with "map is not a function" when the author list did not load. Administrators can now always load the author list, and the screen opens even if the list fails to load.
 
 = 2.10.8 =
 _Release Date - 12th October 2026_

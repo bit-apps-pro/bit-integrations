@@ -6,7 +6,8 @@ export const webhookIntegrations = [
   'WPFunnels',
   'Typebot',
   'JetForm',
-  'FluentSupport'
+  'FluentSupport',
+  'PaymentForm'
 ]
 
 export const customFormIntegrations = [
@@ -105,8 +106,12 @@ export const customFormIntegrations = [
   'B2BKing',
   'SureDash',
   'Wsms',
+  'VikRentCar',
   'WebbaBooking',
   'WpSimpleBookingCalendar',
+  'Booknetic',
+  'WpHotelBooking',
+  'Bookit',
   'B2BKing',
   'FormyChat',
   'MainWP',
@@ -127,13 +132,25 @@ export const customFormIntegrations = [
   'BookingCalendar',
   'BookingsAndAppointmentsForWoocommerce',
   'Charitable',
+  'TablePress',
   'ConvertForce',
   'ElementsKit',
   'EventsManager',
   'Pointics',
   'QuizAndSurveyMaster',
   'QuizMaker',
-  'RoxAppointmentBooking'
+  'RoxAppointmentBooking',
+  'NiroHelp',
+  'WpActivityLog',
+  'DoubleScaleCrm',
+  'BitConnect',
+  'RestaurantReservations',
+  'BitSocial',
+  'EasyAppointments',
+  'SalonBookingSystem',
+  'MotoPressAppointmentBooking',
+  'MotoPressHotelBooking',
+  'CartRebound'
 ]
 
 export const actionHookIntegrations = ['ActionHook']
