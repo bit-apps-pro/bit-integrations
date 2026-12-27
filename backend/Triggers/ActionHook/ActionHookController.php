@@ -69,7 +69,10 @@ class ActionHookController
 
         $array = [];
         foreach ($properties as $property) {
-            $property->setAccessible(true);
+            if (PHP_VERSION_ID < 80100) {
+                $property->setAccessible(true);
+            }
+
             $name = $property->getName();
             $value = $property->getValue($object);
 

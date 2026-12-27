@@ -641,7 +641,7 @@ class WooCommerceService
             return false;
         }
 
-        $filename = basename(wp_parse_url($url, PHP_URL_PATH));
+        $filename = basename((string) wp_parse_url($url, PHP_URL_PATH));
         $tmp = wp_tempnam($filename);
         if (!$tmp || !FileSystem::write($tmp, $image_data)) {
             return false;

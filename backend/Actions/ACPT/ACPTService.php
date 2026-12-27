@@ -222,7 +222,7 @@ class ACPTService
         $finalData['icon'] = $this->integrationDetails->icon;
         $finalData['capability'] = $this->integrationDetails->capability;
 
-        $finalData['position'] = (integer) $finalData['position'];
+        $finalData['position'] = (int) $finalData['position'];
         $finalData['menuSlug'] = ACPTHelper::convertToSlug($finalData['menuSlug']);
 
         $path = $isUpdate ? '/option-page/' . $finalData['menuSlug'] : '/option-page';

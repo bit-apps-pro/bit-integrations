@@ -3,8 +3,8 @@
 namespace BitApps\Integrations\Actions\Salesforce;
 
 use BitApps\Integrations\Config;
-use BitApps\Integrations\Core\Util\HttpHelper;
 use BitApps\Integrations\Core\Util\Hooks;
+use BitApps\Integrations\Core\Util\HttpHelper;
 use BitApps\Integrations\Flow\FlowController;
 use WP_Error;
 
@@ -108,7 +108,7 @@ class SalesforceHelper
         ];
 
         $customFields = array_filter($apiResponse->fields, function ($field) use ($excludedFields) {
-            return !\in_array($field->name, $excludedFields) || (boolean) $field->custom;
+            return !\in_array($field->name, $excludedFields) || (bool) $field->custom;
         });
 
         $fieldMap = array_map(function ($field) use ($action) {
