@@ -255,6 +255,7 @@ const MicrosoftExcel = lazy(() => import('./MicrosoftExcel/MicrosoftExcel'))
 const NiroHelp = lazy(() => import('./NiroHelp/NiroHelp'))
 const AmeliaBooking = lazy(() => import('./AmeliaBooking/AmeliaBooking'))
 const FollowUpBoss = lazy(() => import('./FollowUpBoss/FollowUpBoss'))
+const Xero = lazy(() => import('./Xero/Xero'))
 
 const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
   switch (integUrlName) {
@@ -2389,6 +2390,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
     case 'FollowUpBoss':
       return (
         <FollowUpBoss
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'Xero':
+      return (
+        <Xero
           allIntegURL={allIntegURL}
           formFields={flow?.triggerData?.fields}
           flow={flow}

@@ -262,6 +262,7 @@ const EditMicrosoftExcel = lazy(() => import('./MicrosoftExcel/EditMicrosoftExce
 const EditNiroHelp = lazy(() => import('./NiroHelp/EditNiroHelp'))
 const EditAmeliaBooking = lazy(() => import('./AmeliaBooking/EditAmeliaBooking'))
 const EditFollowUpBoss = lazy(() => import('./FollowUpBoss/EditFollowUpBoss'))
+const EditXero = lazy(() => import('./Xero/EditXero'))
 
 const loaderStyle = {
   display: 'flex',
@@ -836,6 +837,8 @@ const IntegType = memo(({ allIntegURL, flow }) => {
       return <EditAmeliaBooking allIntegURL={allIntegURL} />
     case 'FollowUpBoss':
       return <EditFollowUpBoss allIntegURL={allIntegURL} />
+    case 'Xero':
+      return <EditXero allIntegURL={allIntegURL} />
     default:
       return (
         <div className="txt-center" style={{ padding: '60px 20px' }}>
