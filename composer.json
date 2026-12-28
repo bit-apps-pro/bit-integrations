@@ -19,6 +19,16 @@
   "scripts": {
     "version-checker": "phpcs -n -p --parallel=8 --extensions=php --standard=PHPCompatibilityWP --exclude=PHPCompatibility.ParameterValues.NewTrimCharactersDefault,PHPCompatibility.ParameterValues.NewHTMLEntitiesFlagsDefault --runtime-set testVersion 7.4- backend views bitwpfi.php",
     "phpstan": "phpstan analyse --memory-limit=2G --no-progress",
+    "phpstan:baseline": "phpstan analyse --memory-limit=2G --generate-baseline phpstan-baseline.neon",
+    "compat": "@version-checker",
+    "lint:syntax": "find backend views bitwpfi.php -name '*.php' -print0 | xargs -0 -n1 -P8 php -l > /dev/null",
+    "lint:php": "php-cs-fixer fix --dry-run --diff --config=.php-cs-fixer.php",
+    "lint:php:fix": "php-cs-fixer fix --config=.php-cs-fixer.php",
+    "check": [
+      "@lint:syntax",
+      "@compat",
+      "@phpstan"
+    ],
     "bump-version": "php ./bin/bump-version.php"
   },
   "config": {

@@ -39,7 +39,7 @@ pre-push:
       run: node_modules/.bin/eslint frontend/src --max-warnings=0 --concurrency=4
     php-syntax:
       glob: '**/*.php'
-      run: find backend views bitwpfi.php -name '*.php' -print0 | xargs -0 -n1 -P8 php -l
+      run: composer lint:syntax
     php-compatibility:
       glob: '**/*.php'
       run: composer version-checker
