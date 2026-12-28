@@ -660,7 +660,20 @@ export const utilitiesByAction = {
   ]
 }
 
+export const suggestedFieldByAction = {
+  create_or_update_contact: 'email',
+  create_or_update_company: 'domain'
+}
+
 export const requiredChoiceByAction = {
+  create_or_update_contact: {
+    keys: ['email', 'source_id'],
+    message: __('Map Email, or map both Source System and Source ID.', 'bit-integrations')
+  },
+  create_or_update_company: {
+    keys: ['domain', 'source_id'],
+    message: __('Map Domain, or map both Source System and Source ID.', 'bit-integrations')
+  },
   add_billing_contact: {
     keys: ['contact_id', 'email'],
     message: __('Map a contact or an email.', 'bit-integrations')
@@ -691,8 +704,12 @@ const uniqueTitleNote = __(
   'If you map a title, it must match only one record. Map the ID if the title is not unique.',
   'bit-integrations'
 )
-const matchNote = __(
-  'The action finds the record by Source System and Source ID. If they are empty, it uses the email of a contact or the domain of a company.',
+const contactMatchNote = __(
+  'Map Email, or map both Source System and Source ID. The action uses them to find the contact. If there is no match, it creates a contact.',
+  'bit-integrations'
+)
+const companyMatchNote = __(
+  'Map Domain, or map both Source System and Source ID. The action uses them to find the company. If there is no match, it creates a company.',
   'bit-integrations'
 )
 
@@ -709,7 +726,7 @@ export const notesByAction = {
   create_company: linkNote,
   create_deal: linkNote,
   create_ticket: linkNote,
-  create_or_update_contact: `${matchNote}<br/>${linkNote}`,
+  create_or_update_contact: `${contactMatchNote}<br/>${linkNote}`,
   update_contact: keepValuesNote,
   delete_contact: restoreNote,
   update_customer: keepValuesNote,
@@ -719,7 +736,7 @@ export const notesByAction = {
     'You can change the name and email only if the billing contact is not a CRM contact.',
     'bit-integrations'
   ),
-  create_or_update_company: `${matchNote}<br/>${linkNote}`,
+  create_or_update_company: `${companyMatchNote}<br/>${linkNote}`,
   update_company: keepValuesNote,
   delete_company: restoreNote,
   create_or_update_deal: __(

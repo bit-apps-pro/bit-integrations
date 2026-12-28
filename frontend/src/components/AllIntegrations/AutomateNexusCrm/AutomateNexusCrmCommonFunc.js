@@ -6,7 +6,8 @@ import {
   customFieldEntityByAction,
   fieldsByAction,
   requiredChoiceByAction,
-  selectsByAction
+  selectsByAction,
+  suggestedFieldByAction
 } from './staticData'
 
 export const CUSTOM_FIELDS_SOURCE = 'customFields'
@@ -150,8 +151,14 @@ export const syncMappedFields = automateNexusCrmConf => {
   return rows
 }
 
-export const generateMappedField = automateNexusCrmConf =>
-  syncMappedFields({ ...automateNexusCrmConf, field_map: [] })
+export const generateMappedField = automateNexusCrmConf => {
+  const suggestedField = suggestedFieldByAction[automateNexusCrmConf?.mainAction]
+
+  return syncMappedFields({
+    ...automateNexusCrmConf,
+    field_map: suggestedField ? [{ formField: '', automateNexusCrmField: suggestedField }] : []
+  })
+}
 
 export const getMappingError = automateNexusCrmConf => {
   const action = automateNexusCrmConf?.mainAction
