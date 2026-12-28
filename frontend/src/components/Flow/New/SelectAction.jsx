@@ -242,6 +242,7 @@ export default function SelectAction() {
     { type: 'TablePress', logo: 'tablePress', is_pro: true },
     { type: 'WpActivityLog', name: 'WP Activity Log', logo: 'wpActivityLog', is_pro: true },
     { type: 'DoubleScaleCrm', name: 'DoubleScale CRM', logo: 'doubleScaleCrm', is_pro: true },
+    { type: 'AutomateNexusCrm', name: 'AutomateNexus CRM', logo: 'automateNexusCrm', is_pro: true },
     { type: 'Pointics', is_pro: true },
     { type: 'SenseiLMS', logo: 'senseiLMS', is_pro: true },
     { type: 'ConvertForce', is_pro: true },

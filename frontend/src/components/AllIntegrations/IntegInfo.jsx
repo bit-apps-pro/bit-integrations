@@ -204,6 +204,7 @@ const CharitableAuthorization = lazy(() => import('./Charitable/CharitableAuthor
 const TablePressAuthorization = lazy(() => import('./TablePress/TablePressAuthorization'))
 const WpActivityLogAuthorization = lazy(() => import('./WpActivityLog/WpActivityLogAuthorization'))
 const DoubleScaleCrmAuthorization = lazy(() => import('./DoubleScaleCrm/DoubleScaleCrmAuthorization'))
+const AutomateNexusCrmAuthorization = lazy(() => import('./AutomateNexusCrm/AutomateNexusCrmAuthorization'))
 const PointicsAuthorization = lazy(() => import('./Pointics/PointicsAuthorization'))
 const SenseiLMSAuthorization = lazy(() => import('./SenseiLMS/SenseiLMSAuthorization'))
 const ConvertForceAuthorization = lazy(() => import('./ConvertForce/ConvertForceAuthorization'))
@@ -767,6 +768,8 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
       return <TablePressAuthorization tablePressConf={integrationConf} step={1} isInfo />
     case 'WpActivityLog':
       return <WpActivityLogAuthorization wpActivityLogConf={integrationConf} step={1} isInfo />
+    case 'AutomateNexusCrm':
+      return <AutomateNexusCrmAuthorization automateNexusCrmConf={integrationConf} step={1} isInfo />
     case 'DoubleScaleCrm':
       return <DoubleScaleCrmAuthorization doubleScaleCrmConf={integrationConf} step={1} isInfo />
     case 'Pointics':
