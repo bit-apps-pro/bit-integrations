@@ -290,6 +290,7 @@ const MicrosoftExcelAuthorization = lazy(() => import('./MicrosoftExcel/Microsof
 const NiroHelpAuthorization = lazy(() => import('./NiroHelp/NiroHelpAuthorization'))
 const AmeliaBookingAuthorization = lazy(() => import('./AmeliaBooking/AmeliaBookingAuthorization'))
 const FollowUpBossAuthorization = lazy(() => import('./FollowUpBoss/FollowUpBossAuthorization'))
+const PushbulletAuthorization = lazy(() => import('./Pushbullet/PushbulletAuthorization'))
 
 const IntegrationInfoFallback = ({ integrationConf, editUrl }) => (
   <div className="btcd-stp-page" style={{ width: 900, height: 'auto' }}>
@@ -933,6 +934,8 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
       return <AmeliaBookingAuthorization ameliaBookingConf={integrationConf} step={1} isInfo />
     case 'FollowUpBoss':
       return <FollowUpBossAuthorization followUpBossConf={integrationConf} step={1} isInfo />
+    case 'Pushbullet':
+      return <PushbulletAuthorization pushbulletConf={integrationConf} step={1} isInfo />
     default:
       return <IntegrationInfoFallback integrationConf={integrationConf} editUrl={editUrl} />
   }
