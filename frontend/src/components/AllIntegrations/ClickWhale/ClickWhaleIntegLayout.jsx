@@ -44,8 +44,6 @@ export default function ClickWhaleIntegLayout({
 
   const mainAction = clickWhaleConf?.mainAction
 
-  // Populate the dropdown for whatever action is already selected. Matters most on
-  // the edit screen, where handleMainAction never runs.
   useEffect(() => {
     if (listsForAction(mainAction).length > 0) {
       refreshClickWhaleAuthors(setLists, setIsLoading)
@@ -68,7 +66,6 @@ export default function ClickWhaleIntegLayout({
         draftConf.field_map = generateMappedField(draftConf.clickWhaleFields)
       })
     )
-  // The effect above fetches the lists this action needs.
   }
 
   return (

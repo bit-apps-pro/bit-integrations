@@ -8,18 +8,24 @@
     }
   },
   "require-dev": {
-    "phpcompatibility/phpcompatibility-wp": "*",
+    "phpcompatibility/php-compatibility": "^10.0@alpha",
+    "phpcompatibility/phpcompatibility-paragonie": "^2.0@alpha",
+    "phpcompatibility/phpcompatibility-wp": "^3.0@alpha",
     "dealerdirect/phpcodesniffer-composer-installer": "^0.7",
-    "friendsofphp/php-cs-fixer": "^3.54"
+    "friendsofphp/php-cs-fixer": "^3.54",
+    "szepeviktor/phpstan-wordpress": "^2",
+    "phpstan/extension-installer": "^1"
   },
   "scripts": {
-    "version-checker": "phpcs -p --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- backend",
+    "version-checker": "phpcs -n -p --parallel=8 --extensions=php --standard=PHPCompatibilityWP --exclude=PHPCompatibility.ParameterValues.NewTrimCharactersDefault,PHPCompatibility.ParameterValues.NewHTMLEntitiesFlagsDefault --runtime-set testVersion 7.4- backend views bitwpfi.php",
+    "phpstan": "phpstan analyse --memory-limit=2G --no-progress",
     "bump-version": "php ./bin/bump-version.php"
   },
   "config": {
     "allow-plugins": {
       "dealerdirect/phpcodesniffer-composer-installer": true,
-      "typisttech/imposter-plugin": true
+      "typisttech/imposter-plugin": true,
+      "phpstan/extension-installer": true
     }
   },
   "require": {

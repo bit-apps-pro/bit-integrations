@@ -77,7 +77,6 @@ export default function SelectTrigger() {
     const filtered = Object.entries(data.data)
       .filter(integ => integ[1].name.toLowerCase().includes(value.toLowerCase()))
       .reduce((prev, [key, values]) => ({ ...prev, [key]: values }), {})
-    // const organizeData = filtered?.reduce((prev, [key, values]) => ({ ...prev, [key]: values }), {})
     setAllTriggers({ success: true, data: sortFeaturedProducts(filtered) })
   }
 
@@ -178,8 +177,9 @@ export default function SelectTrigger() {
                     }
                     role="button"
                     tabIndex="0"
-                    className={`btcd-inte-card inte-sm mr-4 mt-3 ${inte.disable && (isPro || !allTriggers?.data[inte]?.isPro) && 'btcd-inte-dis'
-                      } ${allTriggers?.data[inte]?.isPro && !isPro && 'btcd-inte-pro'}`}>
+                    className={`btcd-inte-card inte-sm mr-4 mt-3 ${
+                      inte.disable && (isPro || !allTriggers?.data[inte]?.isPro) && 'btcd-inte-dis'
+                    } ${allTriggers?.data[inte]?.isPro && !isPro && 'btcd-inte-pro'}`}>
                     {allTriggers?.data[inte]?.isPro && !isPro && (
                       <>
                         <div className="pro-filter">

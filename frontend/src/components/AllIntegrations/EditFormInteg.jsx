@@ -126,20 +126,19 @@ function EditFormInteg({ setSnackbar, className = '' }) {
     }
 
     if (flow.triggered_entity !== 'FluentBooking') {
-      const loadFormFields = fetchFormFields(
-        value,
-        formPost[value] ?? flow.flow_details.postId
-      ).then(res => {
-        if (res.success) {
-          setFormFields(res.data.fields)
-          setFlow(prevFlow =>
-            create(prevFlow, draftFlow => {
-              draftFlow.flow_details.fields = res.data.fields
-            })
-          )
+      const loadFormFields = fetchFormFields(value, formPost[value] ?? flow.flow_details.postId).then(
+        res => {
+          if (res.success) {
+            setFormFields(res.data.fields)
+            setFlow(prevFlow =>
+              create(prevFlow, draftFlow => {
+                draftFlow.flow_details.fields = res.data.fields
+              })
+            )
+          }
+          return res.data
         }
-        return res.data
-      })
+      )
       toast.promise(loadFormFields, {
         success: __('Form fields Refresh successfully', 'bit-integrations'),
         error: __('Error Occurred', 'bit-integrations'),
@@ -424,11 +423,7 @@ function EditFormInteg({ setSnackbar, className = '' }) {
   }, [])
 
   useEffect(() => {
-    if (
-      flow.fields?.length ||
-      !flow.triggered_entity_id ||
-      flow.triggered_entity === 'FluentBooking'
-    ) {
+    if (flow.fields?.length || !flow.triggered_entity_id || flow.triggered_entity === 'FluentBooking') {
       return
     }
 

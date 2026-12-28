@@ -4,12 +4,12 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-use BitApps\Integrations\Actions\MotoPressHotelBooking\MotoPressHotelBookingController;
+use BitApps\Integrations\Actions\MotoPressHotelBooking\MotoPressHotelBookingHelper;
 use BitApps\Integrations\Core\Util\Route;
 
-Route::post('refresh_motopress_hotel_booking_accommodation_types', [MotoPressHotelBookingController::class, 'refreshAccommodationTypes']);
-Route::post('refresh_motopress_hotel_booking_accommodations', [MotoPressHotelBookingController::class, 'refreshAccommodations']);
-Route::post('refresh_motopress_hotel_booking_rates', [MotoPressHotelBookingController::class, 'refreshRates']);
-Route::post('refresh_motopress_hotel_booking_countries', [MotoPressHotelBookingController::class, 'refreshCountries']);
-Route::post('refresh_motopress_hotel_booking_gateways', [MotoPressHotelBookingController::class, 'refreshGateways']);
-Route::post('refresh_motopress_hotel_booking_note_authors', [MotoPressHotelBookingController::class, 'refreshNoteAuthors']);
+Route::post('refresh_motopress_hotel_booking_accommodation_types', [MotoPressHotelBookingHelper::class, 'refreshAccommodationTypes']);
+Route::post('refresh_motopress_hotel_booking_accommodations', [MotoPressHotelBookingHelper::class, 'refreshAccommodations']);
+Route::post('refresh_motopress_hotel_booking_rates', [MotoPressHotelBookingHelper::class, 'refreshRates']);
+Route::post('refresh_motopress_hotel_booking_countries', [MotoPressHotelBookingHelper::class, 'refreshCountries']);
+Route::post('refresh_motopress_hotel_booking_gateways', [MotoPressHotelBookingHelper::class, 'refreshGateways']);
+Route::post('refresh_motopress_hotel_booking_note_authors', [MotoPressHotelBookingHelper::class, 'refreshNoteAuthors']);

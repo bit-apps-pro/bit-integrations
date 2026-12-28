@@ -12,7 +12,7 @@ import {
   getCustomFields,
   getSegmentColors,
   getSegments,
-  getWorkflows,
+  getWorkflows
 } from './FlodeskCommonFunc'
 import FlodeskFieldMap from './FlodeskFieldMap'
 import {
@@ -69,16 +69,22 @@ export default function FlodeskIntegLayout({
       })
     )
 
-  const renderFetchedSelect = (label, name, defaultKey, refresh, tooltip, optionMapper, multiple = false) => (
+  const renderFetchedSelect = (
+    label,
+    name,
+    defaultKey,
+    refresh,
+    tooltip,
+    optionMapper,
+    multiple = false
+  ) => (
     <>
       <br />
       <div className="flx">
         <b className="wdt-200 d-in-b">{label}</b>
         <MultiSelect
           title={name}
-          defaultValue={
-            (multiple ? flodeskConf?.[name]?.join(',') : flodeskConf?.[name]) ?? null
-          }
+          defaultValue={(multiple ? flodeskConf?.[name]?.join(',') : flodeskConf?.[name]) ?? null}
           className="btcd-paper-drpdwn w-5"
           options={(flodeskConf?.default?.[defaultKey] || []).map(optionMapper)}
           onChange={val => setField(name, multiple ? val.split(',').filter(Boolean) : val)}
@@ -195,13 +201,7 @@ export default function FlodeskIntegLayout({
 
           <div className="txt-center btcbi-field-map-button mt-2">
             <button
-              onClick={() =>
-                addFieldMap(
-                  flodeskConf.field_map.length,
-                  flodeskConf,
-                  setFlodeskConf
-                )
-              }
+              onClick={() => addFieldMap(flodeskConf.field_map.length, flodeskConf, setFlodeskConf)}
               className="icn-btn sh-sm"
               type="button">
               +

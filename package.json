@@ -45,6 +45,7 @@
     "build": "vite build",
     "dev": "vite --force",
     "pda": "pnpm build && pnpm i18n:mkdir && pnpm i18n",
+    "prepare": "lefthook install",
     "lint": "eslint frontend/src --max-warnings=0",
     "clear-lint-cache": "eslint . --cache --cache-file eslint-cache/eslintcache",
     "i18n": "pnpm i18n:gettext-parser && pnpm i18n:php && pnpm i18n:pot",
@@ -58,11 +59,6 @@
     "prod-zip": "node ./bin/prod-zip.js",
     "pretty": "prettier ./frontend/src --check",
     "pretty:fix": "prettier ./frontend/src --check --write"
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "pnpm run lint"
-    }
   },
   "browserslist": {
     "browserslist": [
@@ -94,6 +90,8 @@
     "@babel/preset-env": "^7.29.0",
     "@babel/preset-react": "^7.28.5",
     "@babel/runtime": "^7.28.6",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
@@ -112,7 +110,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
     "gettext-parser": "^9.0.1",
-    "husky": "^9.1.7",
+    "lefthook": "^2.3.3",
     "react-refresh": "^0.18.0",
     "sass": "^1.97.3",
     "vite": "^7.3.8"

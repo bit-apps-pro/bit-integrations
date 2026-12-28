@@ -2,19 +2,19 @@
 Contributors: bitpressadmin
 Tags: automation, automator, google sheets integration, form integration, WooCommerce Integration
 Requires at least: 5.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.11.3
+Stable tag: 2.11.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Contact Form, Google Sheet, MailChimp, Brevo, Webhook, Zoho CRM Automation and Integration plugin that Connect 340+ platforms
+Contact Form, Google Sheet, MailChimp, Brevo, Webhook, Zoho CRM Automation and Integration plugin that Connect 350+ platforms
 
 == Description ==
 
 **Bit Integrations is a Easy Automation & Integration Plugin for WordPress**
 
-**Bit Integrations** help WordPress users integrate WordPress and plugin data to 340+ platforms.
+**Bit Integrations** help WordPress users integrate WordPress and plugin data to 350+ platforms.
 
 ### 🎯 Why Bit Integrations?
 
@@ -87,7 +87,7 @@ https://www.youtube.com/watch?v=Jocbz2lAqKU
 
 - 🧠 **Detailed Logging**: Error handling with view logs of all your data submissions and automated actions.
 
-- 🔁 **Access to 340+ Integrations**: Easily connect with tools like Zapier, Google Sheets, Trello, Slack, and more.
+- 🔁 **Access to 350+ Integrations**: Easily connect with tools like Zapier, Google Sheets, Trello, Slack, and more.
 
 
 
@@ -395,13 +395,13 @@ is submitted, and you want to send data in your **CRM**, **Email Marketing Softw
 
 == External Services ==
 
-This plugin connects to various third-party external services to enable automation workflows between WordPress and 340+ platforms. **Apart from the optional usage data described below, data is only sent to external services when you actively configure and enable an integration**. No integration data is transmitted unless you explicitly create a workflow that connects to a specific service.
+This plugin connects to various third-party external services to enable automation workflows between WordPress and 350+ platforms. **Apart from the optional usage data described below, data is only sent to external services when you actively configure and enable an integration**. No integration data is transmitted unless you explicitly create a workflow that connects to a specific service.
 
 For a comprehensive list of all external services, including detailed information about what data is sent, when it's sent, and links to each service's terms and privacy policies, please see our complete external services documentation:
 
 **[Complete External Services Documentation](https://github.com/Bit-Apps-Pro/bit-integrations/blob/main/external-services.md)**
 
-This documentation covers 340+ services including Google (Sheets, Calendar, Drive), Zoho (CRM, Campaigns, Desk), Meta/Facebook (WhatsApp), Email Marketing platforms, CRM systems, Communication tools (Slack, Telegram), Automation platforms (Zapier, Make), Project Management tools, and many more.
+This documentation covers 350+ services including Google (Sheets, Calendar, Drive), Zoho (CRM, Campaigns, Desk), Meta/Facebook (WhatsApp), Email Marketing platforms, CRM systems, Communication tools (Slack, Telegram), Automation platforms (Zapier, Make), Project Management tools, and many more.
 
 = Bit Apps usage data (optional, off by default) =
 
@@ -445,7 +445,7 @@ Bit Integrations supports leading CRM platforms including HubSpot, Salesforce, Z
 Yes, it integrates with popular email marketing platforms like Mailchimp, ActiveCampaign, SendinBlue (Brevo), MailPoet, and others to automate your email campaigns based on user data.
 
 = 7. How many integrations and workflows can I create with Bit Integrations? =
-The free version allows unlimited integrations with free triggers and actions. The Pro version unlocks all 340+ triggers and actions with unlimited active workflows.
+The free version allows unlimited integrations with free triggers and actions. The Pro version unlocks all 350+ triggers and actions with unlimited active workflows.
 
 = 8. Does Bit Integrations support Google Sheets for data syncing? =
 Yes, you can automatically sync form data, WooCommerce orders, and other WordPress data to Google Sheets for real-time tracking and reporting.
@@ -489,6 +489,37 @@ Bit Integrations follows WordPress coding standards and best practices to ensure
 6. All integration list
 
 == Changelog ==
+
+= 2.11.5 =
+_Release Date - 21st December 2026_
+
+- **Improvements**
+ - Timeline logs: If an integration cannot run because its action is missing, you will now see an error in the log. Before, nothing was shown.
+
+- **Security Fixes**
+ - Integrations: Form IDs are now checked for every trigger before an integration runs. This makes your site safer.
+
+- **Bug Fixes**
+ - LearnDash: Fixed an error when marking a lesson complete if the lesson had quizzes.
+ - LearnDash: Fixed an error when resetting a user's course progress (Pro).
+ - Google Calendar: Fixed an error that could appear when you refresh the calendar list.
+ - MainWP: The "Sync All Sites" action now works. Before, it always failed (Pro).
+ - CartFlows: Integrations now run only for orders from the checkout page you selected. Before, they could run for every WooCommerce order (Pro).
+ - Thrive Apprentice: Integrations now run when a user completes a lesson (Pro).
+ - RafflePress: Integrations now run when someone enters a giveaway (Pro).
+ - EasyCommerce: Fixed errors in the coupon triggers (Pro).
+ - Secure Custom Fields: Fixed an error when submitting a front-end form or deleting a field value (Pro).
+ - MemberPress: Fixed an error when loading the membership list (Pro).
+ - Fluent Support: If one attachment fails to upload, the integration now skips it and continues. Before, the whole integration stopped (Pro).
+
+= 2.11.4 =
+_Release Date - 17th December 2026_
+
+- **Improvements**
+ - Tested with WordPress 7.2.
+
+- **Bug Fixes**
+ - MailPoet: A subscriber who never confirmed and signed up again was not put back on the list, so MailPoet sent no new confirmation email. Unconfirmed subscribers are now re-added to all selected lists and get a new confirmation email. Confirmed subscribers work as before.
 
 = 2.11.3 =
 _Release Date - 5th December 2026_
@@ -549,7 +580,7 @@ _Release Date - 29th November 2026_
  - Sendy: Add Subscriber can now map Country, IP Address and Referrer, and has new GDPR and Skip Double Opt-in utilities.
 
 - **Security Fixes**
- - Flows: Condition operators are now checked against a fixed list, so a crafted request, such as a Contact Form 7 5.1.8 or 5.1.9 submission, can no longer inject SQL.
+ - Integrations: Condition operators are now checked against a fixed list, so a crafted request, such as a Contact Form 7 5.1.8 or 5.1.9 submission, can no longer inject SQL.
  - Contact Form 7: The form ID is now validated before the plugin looks for a matching flow.
  - WP User Registration: The user role saved in a flow is now checked against the site's roles before a user is created.
  - LearnDash: The Password field is removed from the user fields that LearnDash triggers send (Pro).

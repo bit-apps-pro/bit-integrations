@@ -25,9 +25,7 @@ const EditRestaurantReservations = lazy(
 const EditMotoPressAppointmentBooking = lazy(
   () => import('./MotoPressAppointmentBooking/EditMotoPressAppointmentBooking')
 )
-const EditMotoPressHotelBooking = lazy(
-  () => import('./MotoPressHotelBooking/EditMotoPressHotelBooking')
-)
+const EditMotoPressHotelBooking = lazy(() => import('./MotoPressHotelBooking/EditMotoPressHotelBooking'))
 const EditCartRebound = lazy(() => import('./CartRebound/EditCartRebound'))
 const EditRoxAppointmentBooking = lazy(() => import('./RoxAppointmentBooking/EditRoxAppointmentBooking'))
 const EditSalonBookingSystem = lazy(() => import('./SalonBookingSystem/EditSalonBookingSystem'))

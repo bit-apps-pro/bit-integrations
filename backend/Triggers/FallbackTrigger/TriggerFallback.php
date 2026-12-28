@@ -4,8 +4,8 @@ namespace BitApps\Integrations\Triggers\FallbackTrigger;
 
 use BitApps\Integrations\Config;
 use BitApps\Integrations\Core\Util\Common;
-use BitApps\Integrations\Core\Util\FileSystem;
 use BitApps\Integrations\Core\Util\DateTimeHelper;
+use BitApps\Integrations\Core\Util\FileSystem;
 use BitApps\Integrations\Core\Util\Helper;
 use BitApps\Integrations\Core\Util\Post;
 use BitApps\Integrations\Flow\Flow;
@@ -1751,15 +1751,20 @@ final class TriggerFallback
             return false;
         }
 
-        $metaData = Post::getMeta($order_id);
-        $chekoutPageId = (int) $metaData['_wcf_checkout_id'][0];
+        $order = wc_get_order($order_id);
+
+        if (!$order) {
+            return false;
+        }
+
+        $chekoutPageId = (int) $order->get_meta('_wcf_checkout_id');
         $flows = Flow::exists('CartFlow', $chekoutPageId);
 
         if (!$flows) {
             return false;
         }
 
-        $order = wc_get_order($order_id);
+        $metaData = Post::getMeta($order_id);
         $finalData = [];
         foreach ($metaData as $key => $value) {
             $finalData[ltrim($key, '_')] = $value[0];
@@ -1832,7 +1837,6 @@ final class TriggerFallback
             $posted_data['post_id'] = $postID;
         }
 
-        // array to string conversion for radio and Select Fields
         $data = [];
         foreach ($posted_data as $key => $value) {
             if (\is_array($value) && \count($value) == 1) {
@@ -2768,7 +2772,6 @@ final class TriggerFallback
         $img = str_replace(' ', '+', $img);
         $decoded = base64_decode($img);
 
-        // Reject content that isn't a valid PNG (magic bytes \x89PNG).
         if (substr($decoded, 0, 4) !== "\x89PNG") {
             return $base64_img;
         }
@@ -4870,7 +4873,6 @@ final class TriggerFallback
         }
     }
 
-    // main function was empty in the orginal file
     public static function handleThemifySubmit()
     {
     }
@@ -4903,7 +4905,6 @@ final class TriggerFallback
         }
     }
 
-    // main function was unavailable in the orginal file
     public static function thriveApprenticeHandleLessonComplete()
     {
     }
