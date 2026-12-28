@@ -185,12 +185,16 @@ const SureContact = lazy(() => import('./SureContact/SureContact'))
 const BrilliantDirectories = lazy(() => import('./BrilliantDirectories/BrilliantDirectories'))
 const Flodesk = lazy(() => import('./Flodesk/Flodesk'))
 const FluentCart = lazy(() => import('./FluentCart/FluentCart'))
+const Booknetic = lazy(() => import('./Booknetic/Booknetic'))
 const BookingsAndAppointmentsForWoocommerce = lazy(
   () => import('./BookingsAndAppointmentsForWoocommerce/BookingsAndAppointmentsForWoocommerce')
 )
 const QuizAndSurveyMaster = lazy(() => import('./QuizAndSurveyMaster/QuizAndSurveyMaster'))
 const ElementsKit = lazy(() => import('./ElementsKit/ElementsKit'))
 const Charitable = lazy(() => import('./Charitable/Charitable'))
+const TablePress = lazy(() => import('./TablePress/TablePress'))
+const WpActivityLog = lazy(() => import('./WpActivityLog/WpActivityLog'))
+const DoubleScaleCrm = lazy(() => import('./DoubleScaleCrm/DoubleScaleCrm'))
 const Pointics = lazy(() => import('./Pointics/Pointics'))
 const SenseiLMS = lazy(() => import('./SenseiLMS/SenseiLMS'))
 const ConvertForce = lazy(() => import('./ConvertForce/ConvertForce'))
@@ -206,8 +210,11 @@ const NextCrm = lazy(() => import('./NextCrm/NextCrm'))
 const FluentPlayer = lazy(() => import('./FluentPlayer/FluentPlayer'))
 const BitCrm = lazy(() => import('./BitCrm/BitCrm'))
 const Wsms = lazy(() => import('./Wsms/Wsms'))
+const VikRentCar = lazy(() => import('./VikRentCar/VikRentCar'))
 const WebbaBooking = lazy(() => import('./WebbaBooking/WebbaBooking'))
 const WpSimpleBookingCalendar = lazy(() => import('./WpSimpleBookingCalendar/WpSimpleBookingCalendar'))
+const WpHotelBooking = lazy(() => import('./WpHotelBooking/WpHotelBooking'))
+const Bookit = lazy(() => import('./Bookit/Bookit'))
 const MoreConvertWishlist = lazy(() => import('./MoreConvertWishlist/MoreConvertWishlist'))
 const HefflCRM = lazy(() => import('./HefflCRM/HefflCRM'))
 const SecureCustomFields = lazy(() => import('./SecureCustomFields/SecureCustomFields'))
@@ -232,10 +239,22 @@ const SeoPress = lazy(() => import('./SeoPress/SeoPress'))
 const UserRegistrationMembership = lazy(
   () => import('./UserRegistrationMembership/UserRegistrationMembership')
 )
-const RoxAppointmentBooking = lazy(() =>
-  import('./RoxAppointmentBooking/RoxAppointmentBooking')
+const BitConnect = lazy(() => import('./BitConnect/BitConnect'))
+const RoxAppointmentBooking = lazy(() => import('./RoxAppointmentBooking/RoxAppointmentBooking'))
+const SalonBookingSystem = lazy(() => import('./SalonBookingSystem/SalonBookingSystem'))
+const RestaurantReservations = lazy(() => import('./RestaurantReservations/RestaurantReservations'))
+const EasyAppointments = lazy(() => import('./EasyAppointments/EasyAppointments'))
+const MotoPressAppointmentBooking = lazy(
+  () => import('./MotoPressAppointmentBooking/MotoPressAppointmentBooking')
 )
+const MotoPressHotelBooking = lazy(() => import('./MotoPressHotelBooking/MotoPressHotelBooking'))
+const CartRebound = lazy(() => import('./CartRebound/CartRebound'))
 const QuizMaker = lazy(() => import('./QuizMaker/QuizMaker'))
+const Maileroo = lazy(() => import('./Maileroo/Maileroo'))
+const MicrosoftExcel = lazy(() => import('./MicrosoftExcel/MicrosoftExcel'))
+const NiroHelp = lazy(() => import('./NiroHelp/NiroHelp'))
+const AmeliaBooking = lazy(() => import('./AmeliaBooking/AmeliaBooking'))
+const FollowUpBoss = lazy(() => import('./FollowUpBoss/FollowUpBoss'))
 const Pushbullet = lazy(() => import('./Pushbullet/Pushbullet'))
 
 const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
@@ -1835,6 +1854,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'Booknetic':
+      return (
+        <Booknetic
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'Bookings And Appointments For Woocommerce':
       return (
         <BookingsAndAppointmentsForWoocommerce
@@ -1865,6 +1893,33 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
     case 'Charitable':
       return (
         <Charitable
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'TablePress':
+      return (
+        <TablePress
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'WpActivityLog':
+      return (
+        <WpActivityLog
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'DoubleScaleCrm':
+      return (
+        <DoubleScaleCrm
           allIntegURL={allIntegURL}
           formFields={flow?.triggerData?.fields}
           flow={flow}
@@ -1997,6 +2052,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'VikRentCar':
+      return (
+        <VikRentCar
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'WebbaBooking':
       return (
         <WebbaBooking
@@ -2009,6 +2073,24 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
     case 'WpSimpleBookingCalendar':
       return (
         <WpSimpleBookingCalendar
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'WpHotelBooking':
+      return (
+        <WpHotelBooking
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'Bookit':
+      return (
+        <Bookit
           allIntegURL={allIntegURL}
           formFields={flow?.triggerData?.fields}
           flow={flow}
@@ -2188,6 +2270,60 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'BitConnect':
+      return (
+        <BitConnect
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'MotoPressAppointmentBooking':
+      return (
+        <MotoPressAppointmentBooking
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'MotoPressHotelBooking':
+      return (
+        <MotoPressHotelBooking
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'RestaurantReservations':
+      return (
+        <RestaurantReservations
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'EasyAppointments':
+      return (
+        <EasyAppointments
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'CartRebound':
+      return (
+        <CartRebound
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'RoxAppointmentBooking':
       return (
         <RoxAppointmentBooking
@@ -2197,9 +2333,63 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'SalonBookingSystem':
+      return (
+        <SalonBookingSystem
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'QuizMaker':
       return (
         <QuizMaker
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'Maileroo':
+      return (
+        <Maileroo
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'MicrosoftExcel':
+      return (
+        <MicrosoftExcel
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'NiroHelp':
+      return (
+        <NiroHelp
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'AmeliaBooking':
+      return (
+        <AmeliaBooking
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
+    case 'FollowUpBoss':
+      return (
+        <FollowUpBoss
           allIntegURL={allIntegURL}
           formFields={flow?.triggerData?.fields}
           flow={flow}
@@ -2265,6 +2455,39 @@ export default function NewInteg({ allIntegURL }) {
       break
     case 'BitCrm':
       integrationName = 'Bit CRM'
+      break
+    case 'MicrosoftExcel':
+      integrationName = 'Microsoft Excel'
+      break
+    case 'WpActivityLog':
+      integrationName = 'WP Activity Log'
+      break
+    case 'DoubleScaleCrm':
+      integrationName = 'DoubleScale CRM'
+      break
+    case 'FollowUpBoss':
+      integrationName = 'Follow Up Boss'
+      break
+    case 'BitConnect':
+      integrationName = 'Bit Connect'
+      break
+    case 'RestaurantReservations':
+      integrationName = 'Five Star Restaurant Reservations'
+      break
+    case 'EasyAppointments':
+      integrationName = 'Easy Appointments'
+      break
+    case 'SalonBookingSystem':
+      integrationName = 'Salon Booking System'
+      break
+    case 'MotoPressAppointmentBooking':
+      integrationName = 'MotoPress Appointment Booking'
+      break
+    case 'MotoPressHotelBooking':
+      integrationName = 'MotoPress Hotel Booking'
+      break
+    case 'CartRebound':
+      integrationName = 'Cart Rebound'
       break
 
     default:

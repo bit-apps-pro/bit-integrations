@@ -17,6 +17,18 @@ const EditOneDrive = lazy(() => import('./OneDrive/EditOneDrive'))
 const EditZohoCampaigns = lazy(() => import('./ZohoCampaigns/EditZohoCampaigns'))
 const EditZohoCRM = lazy(() => import('./ZohoCRM/EditZohoCRM'))
 const EditRapidmail = lazy(() => import('./Rapidmail/EditRapidmail'))
+const EditBitConnect = lazy(() => import('./BitConnect/EditBitConnect'))
+const EditEasyAppointments = lazy(() => import('./EasyAppointments/EditEasyAppointments'))
+const EditRestaurantReservations = lazy(
+  () => import('./RestaurantReservations/EditRestaurantReservations')
+)
+const EditMotoPressAppointmentBooking = lazy(
+  () => import('./MotoPressAppointmentBooking/EditMotoPressAppointmentBooking')
+)
+const EditMotoPressHotelBooking = lazy(() => import('./MotoPressHotelBooking/EditMotoPressHotelBooking'))
+const EditCartRebound = lazy(() => import('./CartRebound/EditCartRebound'))
+const EditRoxAppointmentBooking = lazy(() => import('./RoxAppointmentBooking/EditRoxAppointmentBooking'))
+const EditSalonBookingSystem = lazy(() => import('./SalonBookingSystem/EditSalonBookingSystem'))
 const EditTwilio = lazy(() => import('./Twilio/EditTwilio'))
 const EditZohoMarketingHub = lazy(() => import('./ZohoMarketingHub/EditZohoMarketingHub'))
 const EditZohoRecruit = lazy(() => import('./ZohoRecruit/EditZohoRecruit'))
@@ -186,12 +198,16 @@ const EditSureContact = lazy(() => import('./SureContact/EditSureContact'))
 const EditBrilliantDirectories = lazy(() => import('./BrilliantDirectories/EditBrilliantDirectories'))
 const EditFlodesk = lazy(() => import('./Flodesk/EditFlodesk'))
 const EditFluentCart = lazy(() => import('./FluentCart/EditFluentCart'))
+const EditBooknetic = lazy(() => import('./Booknetic/EditBooknetic'))
 const EditBookingsAndAppointmentsForWoocommerce = lazy(
   () => import('./BookingsAndAppointmentsForWoocommerce/EditBookingsAndAppointmentsForWoocommerce')
 )
 const EditQuizAndSurveyMaster = lazy(() => import('./QuizAndSurveyMaster/EditQuizAndSurveyMaster'))
 const EditElementsKit = lazy(() => import('./ElementsKit/EditElementsKit'))
 const EditCharitable = lazy(() => import('./Charitable/EditCharitable'))
+const EditTablePress = lazy(() => import('./TablePress/EditTablePress'))
+const EditWpActivityLog = lazy(() => import('./WpActivityLog/EditWpActivityLog'))
+const EditDoubleScaleCrm = lazy(() => import('./DoubleScaleCrm/EditDoubleScaleCrm'))
 const EditPointics = lazy(() => import('./Pointics/EditPointics'))
 const EditSenseiLMS = lazy(() => import('./SenseiLMS/EditSenseiLMS'))
 const EditConvertForce = lazy(() => import('./ConvertForce/EditConvertForce'))
@@ -209,10 +225,13 @@ const EditNextCrm = lazy(() => import('./NextCrm/EditNextCrm'))
 const EditFluentPlayer = lazy(() => import('./FluentPlayer/EditFluentPlayer'))
 const EditBitCrm = lazy(() => import('./BitCrm/EditBitCrm'))
 const EditWsms = lazy(() => import('./Wsms/EditWsms'))
+const EditVikRentCar = lazy(() => import('./VikRentCar/EditVikRentCar'))
 const EditWebbaBooking = lazy(() => import('./WebbaBooking/EditWebbaBooking'))
 const EditWpSimpleBookingCalendar = lazy(
   () => import('./WpSimpleBookingCalendar/EditWpSimpleBookingCalendar')
 )
+const EditWpHotelBooking = lazy(() => import('./WpHotelBooking/EditWpHotelBooking'))
+const EditBookit = lazy(() => import('./Bookit/EditBookit'))
 const EditMoreConvertWishlist = lazy(() => import('./MoreConvertWishlist/EditMoreConvertWishlist'))
 const EditHefflCRM = lazy(() => import('./HefflCRM/EditHefflCRM'))
 const EditSecureCustomFields = lazy(() => import('./SecureCustomFields/EditSecureCustomFields'))
@@ -238,6 +257,11 @@ const EditUserRegistrationMembership = lazy(
   () => import('./UserRegistrationMembership/EditUserRegistrationMembership')
 )
 const EditQuizMaker = lazy(() => import('./QuizMaker/EditQuizMaker'))
+const EditMaileroo = lazy(() => import('./Maileroo/EditMaileroo'))
+const EditMicrosoftExcel = lazy(() => import('./MicrosoftExcel/EditMicrosoftExcel'))
+const EditNiroHelp = lazy(() => import('./NiroHelp/EditNiroHelp'))
+const EditAmeliaBooking = lazy(() => import('./AmeliaBooking/EditAmeliaBooking'))
+const EditFollowUpBoss = lazy(() => import('./FollowUpBoss/EditFollowUpBoss'))
 const EditPushbullet = lazy(() => import('./Pushbullet/EditPushbullet'))
 
 const loaderStyle = {
@@ -249,7 +273,7 @@ const loaderStyle = {
 
 export default function EditInteg({ allIntegURL }) {
   const { id } = useParams()
-  const { data, isLoading, isError } = useFetch({
+  const { data, isLoading, isError, mutate } = useFetch({
     payload: { id },
     action: ['flow/get', id]
   })
@@ -279,6 +303,14 @@ export default function EditInteg({ allIntegURL }) {
       flowReset()
     }
   }, [data])
+
+  // The cached flow is stale once this screen saves; reopening must not show (or re-save) it.
+  useEffect(
+    () => () => {
+      mutate(undefined, { revalidate: false })
+    },
+    [mutate]
+  )
   if (isLoading || isError) {
     return <Loader style={loaderStyle} />
   }
@@ -683,8 +715,24 @@ const IntegType = memo(({ allIntegURL, flow }) => {
       return <EditFlodesk allIntegURL={allIntegURL} />
     case 'FluentCart':
       return <EditFluentCart allIntegURL={allIntegURL} />
+    case 'Booknetic':
+      return <EditBooknetic allIntegURL={allIntegURL} />
+    case 'RestaurantReservations':
+      return <EditRestaurantReservations allIntegURL={allIntegURL} />
+    case 'EasyAppointments':
+      return <EditEasyAppointments allIntegURL={allIntegURL} />
+    case 'MotoPressAppointmentBooking':
+      return <EditMotoPressAppointmentBooking allIntegURL={allIntegURL} />
+    case 'MotoPressHotelBooking':
+      return <EditMotoPressHotelBooking allIntegURL={allIntegURL} />
+    case 'CartRebound':
+      return <EditCartRebound allIntegURL={allIntegURL} />
     case 'RoxAppointmentBooking':
       return <EditRoxAppointmentBooking allIntegURL={allIntegURL} />
+    case 'SalonBookingSystem':
+      return <EditSalonBookingSystem allIntegURL={allIntegURL} />
+    case 'BitConnect':
+      return <EditBitConnect allIntegURL={allIntegURL} />
     case 'Bookings And Appointments For Woocommerce':
       return <EditBookingsAndAppointmentsForWoocommerce allIntegURL={allIntegURL} />
     case 'QuizAndSurveyMaster':
@@ -693,6 +741,12 @@ const IntegType = memo(({ allIntegURL, flow }) => {
       return <EditElementsKit allIntegURL={allIntegURL} />
     case 'Charitable':
       return <EditCharitable allIntegURL={allIntegURL} />
+    case 'TablePress':
+      return <EditTablePress allIntegURL={allIntegURL} />
+    case 'WpActivityLog':
+      return <EditWpActivityLog allIntegURL={allIntegURL} />
+    case 'DoubleScaleCrm':
+      return <EditDoubleScaleCrm allIntegURL={allIntegURL} />
     case 'Pointics':
       return <EditPointics allIntegURL={allIntegURL} />
     case 'SenseiLMS':
@@ -721,10 +775,16 @@ const IntegType = memo(({ allIntegURL, flow }) => {
       return <EditBitCrm allIntegURL={allIntegURL} />
     case 'Wsms':
       return <EditWsms allIntegURL={allIntegURL} />
+    case 'VikRentCar':
+      return <EditVikRentCar allIntegURL={allIntegURL} />
     case 'WebbaBooking':
       return <EditWebbaBooking allIntegURL={allIntegURL} />
     case 'WpSimpleBookingCalendar':
       return <EditWpSimpleBookingCalendar allIntegURL={allIntegURL} />
+    case 'WpHotelBooking':
+      return <EditWpHotelBooking allIntegURL={allIntegURL} />
+    case 'Bookit':
+      return <EditBookit allIntegURL={allIntegURL} />
     case 'MoreConvert Wishlist':
       return <EditMoreConvertWishlist allIntegURL={allIntegURL} />
     case 'Heffl CRM':
@@ -767,6 +827,16 @@ const IntegType = memo(({ allIntegURL, flow }) => {
       return <EditSeoPress allIntegURL={allIntegURL} />
     case 'QuizMaker':
       return <EditQuizMaker allIntegURL={allIntegURL} />
+    case 'Maileroo':
+      return <EditMaileroo allIntegURL={allIntegURL} />
+    case 'MicrosoftExcel':
+      return <EditMicrosoftExcel allIntegURL={allIntegURL} />
+    case 'NiroHelp':
+      return <EditNiroHelp allIntegURL={allIntegURL} />
+    case 'AmeliaBooking':
+      return <EditAmeliaBooking allIntegURL={allIntegURL} />
+    case 'FollowUpBoss':
+      return <EditFollowUpBoss allIntegURL={allIntegURL} />
     case 'Pushbullet':
       return <EditPushbullet allIntegURL={allIntegURL} />
     default:

@@ -26,16 +26,7 @@ function Flodesk({ formFields, setFlow, flow, allIntegURL }) {
 
   const saveConfig = () => {
     setIsLoading(true)
-    const resp = saveIntegConfig(
-      flow,
-      setFlow,
-      allIntegURL,
-      flodeskConf,
-      navigate,
-      '',
-      '',
-      setIsLoading
-    )
+    const resp = saveIntegConfig(flow, setFlow, allIntegURL, flodeskConf, navigate, '', '', setIsLoading)
     resp.then(res => {
       if (res.success) {
         toast.success(res.data?.msg)
@@ -78,7 +69,9 @@ function Flodesk({ formFields, setFlow, flow, allIntegURL }) {
 
       <div
         className="btcd-stp-page"
-        style={{ ...(step === 2 && { height: 'auto', minHeight: 500, overflow: 'visible', width: 900 }) }}>
+        style={{
+          ...(step === 2 && { height: 'auto', minHeight: 500, overflow: 'visible', width: 900 })
+        }}>
         <FlodeskIntegLayout
           formFields={formFields}
           flodeskConf={flodeskConf}

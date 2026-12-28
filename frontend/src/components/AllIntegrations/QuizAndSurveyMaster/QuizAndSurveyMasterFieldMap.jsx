@@ -78,9 +78,7 @@ export default function QuizAndSurveyMasterFieldMap({
             disabled={i < requiredFlds.length}
             name="quizAndSurveyMasterField"
             value={
-              i < requiredFlds.length
-                ? requiredFlds[i].key || ''
-                : field.quizAndSurveyMasterField || ''
+              i < requiredFlds.length ? requiredFlds[i].key || '' : field.quizAndSurveyMasterField || ''
             }
             onChange={ev =>
               handleFieldMapping(ev, i, quizAndSurveyMasterConf, setQuizAndSurveyMasterConf)
