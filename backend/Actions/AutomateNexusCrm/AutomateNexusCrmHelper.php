@@ -3,24 +3,15 @@
 namespace BitApps\Integrations\Actions\AutomateNexusCrm;
 
 use BitApps\Integrations\Authorization\AuthorizationFactory;
-use BitApps\Integrations\Authorization\AuthorizationType;
 use BitApps\Integrations\Core\Database\ConnectionModel;
 use BitApps\Integrations\Core\Http\ApiClient;
 use BitApps\Integrations\Core\Http\ApiResponse;
-use BitApps\Integrations\Log\LogHandler;
-use WP_Error;
 
-class AutomateNexusCrmController
+class AutomateNexusCrmHelper
 {
     private const MAX_PROJECT_PAGES = 10;
 
     private const CUSTOM_FIELD_ENTITIES = ['contact', 'company', 'deal', 'task'];
-
-    public static array $authConfig = [
-        'authType' => AuthorizationType::BEARER_TOKEN,
-        'slug'     => 'AutomateNexusCrm',
-        'fields'   => [],
-    ];
 
     public function getUsers($queryParams)
     {
@@ -89,23 +80,7 @@ class AutomateNexusCrmController
         self::sendOptions($queryParams, '/custom-fields?entity_type=' . $entity, 'key', 'label');
     }
 
-    public function execute($integrationData, $fieldValues)
-    {
-        $integrationDetails = $integrationData->flow_details;
-        $integId = $integrationData->id;
-        $client = self::client($integrationDetails->connection_id ?? 0);
-
-        if ($client === null) {
-            $error = new WP_Error('REQ_FIELD_EMPTY', __('An AutomateNexus CRM connection is required. Select a connection with an API key.', 'bit-integrations'));
-            LogHandler::save($integId, 'record', 'validation', $error);
-
-            return $error;
-        }
-
-        return (new RecordApiHelper($integrationDetails, $integId, $client))->execute($fieldValues, $integrationDetails->field_map ?? []);
-    }
-
-    private static function client($connectionId): ?ApiClient
+    public static function client($connectionId): ?ApiClient
     {
         if (!self::isAutomateNexusCrmConnection($connectionId)) {
             return null;
