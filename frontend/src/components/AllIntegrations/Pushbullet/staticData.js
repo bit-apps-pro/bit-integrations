@@ -63,7 +63,11 @@ export const iconOptions = [
 const field = (key, label, required = false) => ({ key, label, required })
 
 const fileFields = [
-  field('file', __('File (URL or uploads path, up to 25 MB)', 'bit-integrations'), true),
+  field(
+    'file',
+    __('File (URL or uploads path, first file only, up to 25 MB)', 'bit-integrations'),
+    true
+  ),
   field('file_name', __('File Name', 'bit-integrations')),
   field('file_type', __('File Type (e.g. application/pdf)', 'bit-integrations'))
 ]
@@ -105,7 +109,7 @@ export const fieldsByAction = {
   send_text: [
     field('recipients', __('Recipients (phone numbers, comma separated)', 'bit-integrations'), true),
     field('message', __('Message', 'bit-integrations')),
-    field('file', __('Image (URL or uploads path)', 'bit-integrations')),
+    field('file', __('Image (URL or uploads path, first image only)', 'bit-integrations')),
     field('guid', __('Unique ID (GUID)', 'bit-integrations'))
   ],
   cancel_text: [field('text_iden', __('Text ID', 'bit-integrations'), true)],
@@ -129,7 +133,7 @@ export const fieldsByAction = {
     field('package_name', __('Package Name', 'bit-integrations')),
     field('notification_id', __('Notification ID', 'bit-integrations')),
     field('notification_tag', __('Notification Tag', 'bit-integrations')),
-    field('icon', __('Icon (JPEG URL or uploads path)', 'bit-integrations'))
+    field('icon', __('Icon (JPEG URL or uploads path, first icon only)', 'bit-integrations'))
   ],
   dismiss_notification: [
     field('package_name', __('Package Name', 'bit-integrations'), true),
