@@ -877,6 +877,10 @@ const tutorialLinks = {
     youTubeLink: '',
     docLink: ''
   },
+  wpUmbrella: {
+    youTubeLink: '',
+    docLink: ''
+  },
   tablePress: {
     youTubeLink: '',
     docLink: ''
