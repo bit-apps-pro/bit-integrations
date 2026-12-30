@@ -11,7 +11,7 @@ const note = `
         'WP Umbrella API page',
         'bit-integrations'
       )}</a>.</li>
-      <li>${__('Go to the <b>Public API (for developers)</b> section and create a token.', 'bit-integrations')}</li>
+      <li>${__('Go to the <b>Public API (for developers)</b> section. If you have no token, generate one.', 'bit-integrations')}</li>
       <li>${__('Copy the token and paste it into the <b>Bearer Token</b> field, then click <b>Authorize</b>.', 'bit-integrations')}</li>
     </ul>
     <p>${__('The <b>WordPress API</b> key on the same page does not work here.', 'bit-integrations')}</p>

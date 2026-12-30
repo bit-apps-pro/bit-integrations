@@ -300,6 +300,10 @@ export const notesByAction = {
       'bit-integrations'
     )}</a>.`,
     `${dateNote} ${__('The report can cover up to 366 days.', 'bit-integrations')}`,
+    __(
+      'If the report template has no recipient, map an email to <b>Send the Report To</b>.',
+      'bit-integrations'
+    ),
     emailsNote
   ),
   create_custom_work: notes(dateNote, estimatedTimeNote),
