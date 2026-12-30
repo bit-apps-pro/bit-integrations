@@ -10,6 +10,8 @@ const sources = {
   themes: { route: 'wp_umbrella_get_themes', needsProject: true }
 }
 
+let pendingFetches = 0
+
 export const handleInput = (e, setWpUmbrellaConf) => {
   const { name, value } = e.target
 
@@ -34,6 +36,7 @@ export const fetchSource = (source, conf, setConf, setIsLoading, silent = false)
   const { needsProject, route } = sources[source]
   const projectId = conf?.project_id
 
+  pendingFetches += 1
   setIsLoading(true)
 
   const request = bitsFetch({ connection_id: conf?.connection_id, project_id: projectId }, route)
@@ -56,7 +59,10 @@ export const fetchSource = (source, conf, setConf, setIsLoading, silent = false)
 
       return __('List refreshed', 'bit-integrations')
     })
-    .finally(() => setIsLoading(false))
+    .finally(() => {
+      pendingFetches -= 1
+      setIsLoading(pendingFetches > 0)
+    })
 
   if (silent) {
     return request.catch(error => toast.error(error.message))
@@ -75,16 +81,10 @@ export const getActionSelects = conf =>
   )
 
 export const fetchActionSources = (conf, setConf, setIsLoading, onlyProjectLists = false) => {
-  const actionSources = getActionSelects(conf)
+  getActionSelects(conf)
     .map(select => select.source)
     .filter(source => source && (!onlyProjectLists || sources[source].needsProject))
-
-  if (actionSources.length === 0) return
-
-  setIsLoading(true)
-  Promise.all(actionSources.map(source => fetchSource(source, conf, setConf, () => {}, true))).finally(
-    () => setIsLoading(false)
-  )
+    .forEach(source => fetchSource(source, conf, setConf, setIsLoading, true))
 }
 
 export const getActionFields = conf => fieldsByAction[conf?.mainAction] || []
