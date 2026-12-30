@@ -161,7 +161,6 @@ const paymentFields = isCreate => [
   field('date', __('Payment Date (YYYY-MM-DD)', 'bit-integrations'), isCreate),
   field('type', __('Payment Type (Check, Credit, Cash)', 'bit-integrations'), isCreate),
   noteField,
-  ...(isCreate ? [field('order_id', __('Order ID', 'bit-integrations'))] : []),
   currencyField()
 ]
 
