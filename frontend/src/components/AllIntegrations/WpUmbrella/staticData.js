@@ -256,7 +256,7 @@ export const utilitiesByAction = {
           value: 'ADVANCED_SAFE_UPDATE:automatic'
         }
       ],
-      subTitle: __('Leave it empty to use a quick update', 'bit-integrations'),
+      subTitle: __('If you do not select this, WP Umbrella does a quick update', 'bit-integrations'),
       title: __('Update Type', 'bit-integrations')
     },
     clearCacheUtility
@@ -314,7 +314,7 @@ export const notesByAction = {
   update_customer: notes(
     customerIdNote,
     keepValuesNote,
-    __('If you select projects, they replace the current projects.', 'bit-integrations')
+    __('If you select projects, select all the projects of this customer.', 'bit-integrations')
   ),
   delete_customer: customerIdNote
 }
