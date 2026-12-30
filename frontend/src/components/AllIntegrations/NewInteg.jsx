@@ -255,6 +255,7 @@ const MicrosoftExcel = lazy(() => import('./MicrosoftExcel/MicrosoftExcel'))
 const NiroHelp = lazy(() => import('./NiroHelp/NiroHelp'))
 const AmeliaBooking = lazy(() => import('./AmeliaBooking/AmeliaBooking'))
 const FollowUpBoss = lazy(() => import('./FollowUpBoss/FollowUpBoss'))
+const WpUmbrella = lazy(() => import('./WpUmbrella/WpUmbrella'))
 
 const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
   switch (integUrlName) {
@@ -2395,6 +2396,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'WpUmbrella':
+      return (
+        <WpUmbrella
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     default:
       return (
         <div className="txt-center" style={{ padding: '60px 20px' }}>
@@ -2478,6 +2488,9 @@ export default function NewInteg({ allIntegURL }) {
       break
     case 'CartRebound':
       integrationName = 'Cart Rebound'
+      break
+    case 'WpUmbrella':
+      integrationName = 'WP Umbrella'
       break
 
     default:
