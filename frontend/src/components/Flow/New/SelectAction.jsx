@@ -290,7 +290,8 @@ export default function SelectAction() {
     { type: 'MicrosoftExcel', name: 'Microsoft Excel', is_pro: true },
     { type: 'NiroHelp', name: 'NiroHelp', is_pro: true },
     { type: 'FollowUpBoss', name: 'Follow Up Boss', is_pro: true },
-    { type: 'AmeliaBooking', name: 'Amelia Booking', is_pro: true }
+    { type: 'AmeliaBooking', name: 'Amelia Booking', is_pro: true },
+    { type: 'FreshBooks', is_pro: true }
   ]
 
   const [showProModal, setShowProModal] = useState(false)

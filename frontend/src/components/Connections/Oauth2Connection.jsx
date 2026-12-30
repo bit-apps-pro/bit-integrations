@@ -100,7 +100,8 @@ export default function Oauth2Connection({
     scope,
     sslVerify = true,
     extraTokenFields = [],
-    extraFields = []
+    extraFields = [],
+    ignoreEarlyPopupClose = false
   } = authDetails || {}
 
   const appSlug = getConnectionAppSlug(config)
@@ -169,7 +170,8 @@ export default function Oauth2Connection({
     const authUrl = buildAuthUrl(populatedAuthCodeEndpoint, { state, redirectUri, extraParams })
     const popupResponse = await openOauthPopup(authUrl, {
       channelKey: oauthChannelKey,
-      includeLegacyFallback: true
+      includeLegacyFallback: true,
+      ignoreEarlyClose: ignoreEarlyPopupClose
     })
 
     if (popupResponse?.error) {
