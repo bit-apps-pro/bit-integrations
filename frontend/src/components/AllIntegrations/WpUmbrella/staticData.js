@@ -183,7 +183,8 @@ export const selectsByAction = {
       label: __('Plugins', 'bit-integrations'),
       multi: true,
       required: true,
-      source: 'plugins'
+      source: 'plugins',
+      when: { key: 'project_id' }
     }
   ],
   update_project_themes: [
@@ -193,7 +194,8 @@ export const selectsByAction = {
       label: __('Themes', 'bit-integrations'),
       multi: true,
       required: true,
-      source: 'themes'
+      source: 'themes',
+      when: { key: 'project_id' }
     }
   ],
   generate_report: [projectSelect],

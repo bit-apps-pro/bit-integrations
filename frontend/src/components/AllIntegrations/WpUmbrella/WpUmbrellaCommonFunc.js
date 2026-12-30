@@ -34,8 +34,6 @@ export const fetchSource = (source, conf, setConf, setIsLoading, silent = false)
   const { needsProject, route } = sources[source]
   const projectId = conf?.project_id
 
-  if (needsProject && !projectId) return Promise.resolve()
-
   setIsLoading(true)
 
   const request = bitsFetch({ connection_id: conf?.connection_id, project_id: projectId }, route)
@@ -73,7 +71,7 @@ export const fetchSource = (source, conf, setConf, setIsLoading, silent = false)
 
 export const getActionSelects = conf =>
   (selectsByAction[conf?.mainAction] || []).filter(
-    select => !select.when || conf?.[select.when.key] === select.when.value
+    ({ when }) => !when || (when.value ? conf?.[when.key] === when.value : !!conf?.[when.key])
   )
 
 export const fetchActionSources = (conf, setConf, setIsLoading, onlyProjectLists = false) => {

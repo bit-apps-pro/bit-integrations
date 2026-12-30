@@ -68,6 +68,7 @@ export default function WpUmbrellaActions({ wpUmbrellaConf, setWpUmbrellaConf })
     <div className="pos-rel d-flx flx-wrp">
       {utilities.map(({ checkbox, key, options, subTitle, title, value }) => {
         const selected = wpUmbrellaConf?.utilities?.[valueName(key)]
+        const selectedOption = options?.find(option => option.value === selected)
 
         return (
           <Fragment key={key}>
@@ -77,7 +78,7 @@ export default function WpUmbrellaActions({ wpUmbrellaConf, setWpUmbrellaConf })
               className="wdt-200 mt-4 mr-2"
               value={key}
               title={title}
-              subTitle={subTitle}
+              subTitle={selectedOption?.label || subTitle}
             />
             {!checkbox && (
               <ConfirmModal
