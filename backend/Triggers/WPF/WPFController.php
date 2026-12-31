@@ -182,9 +182,9 @@ final class WPFController
                     break;
 
                 case 'address':
-                    $data[$fieldId] = $fieldValue;
+                    $data = self::joinRepeated($data, $fieldId, $fieldValue);
                     foreach (array_keys(self::ADDRESS_PARTS) as $key) {
-                        $data["{$fieldId}:{$key}"] = $fldDetail[$key] ?? '';
+                        $data = self::joinRepeated($data, $fieldId, $fldDetail[$key] ?? '', ":{$key}");
                     }
 
                     break;
@@ -195,14 +195,7 @@ final class WPFController
                     break;
 
                 default:
-                    if (strpos($fieldId, '_') !== false) {
-                        $fieldId = strtok($fieldId, '_');
-                        $data[$fieldId] = isset($data[$fieldId])
-                            ? $data[$fieldId] . ', ' . $fieldValue
-                            : $fieldValue;
-                    } else {
-                        $data[$fieldId] = $fieldValue;
-                    }
+                    $data = self::joinRepeated($data, $fieldId, $fieldValue);
 
                     break;
             }
@@ -211,6 +204,18 @@ final class WPFController
         if ($flows = Flow::exists('WPF', $form_id)) {
             Flow::execute('WPF', $form_id, $data, $flows);
         }
+    }
+
+    private static function joinRepeated($data, $fieldId, $value, $suffix = '')
+    {
+        $isRepeated = strpos($fieldId, '_') !== false;
+        $key = strtok($fieldId, '_') . $suffix;
+
+        $data[$key] = $isRepeated && isset($data[$key])
+            ? $data[$key] . ', ' . $value
+            : $value;
+
+        return $data;
     }
 
     private static function setFiles($files)
