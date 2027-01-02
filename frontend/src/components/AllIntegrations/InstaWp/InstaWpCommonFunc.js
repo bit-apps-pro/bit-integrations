@@ -52,7 +52,7 @@ const getCommandFields = conf => {
 
 export const getActionFields = conf => [
   ...(fieldsByAction[conf?.mainAction] || []).filter(
-    ({ recordTypes }) => !recordTypes || recordTypes.includes(conf.type)
+    ({ recordTypes }) => !recordTypes || recordTypes.includes(conf.record_type)
   ),
   ...getCommandFields(conf)
 ]

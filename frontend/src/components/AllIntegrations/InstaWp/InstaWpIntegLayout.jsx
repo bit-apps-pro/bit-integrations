@@ -21,7 +21,7 @@ import InstaWpFieldMap from './InstaWpFieldMap'
 import { dependentKeys, modules, notesByAction, selectKeys, utilitiesByAction } from './staticData'
 import 'react-multiple-select-dropdown-lite/dist/index.css'
 
-const fieldSourceKeys = ['command_id', 'type']
+const fieldSourceKeys = ['command_id', 'record_type']
 
 export default function InstaWpIntegLayout({
   formFields,

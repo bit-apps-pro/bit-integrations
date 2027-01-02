@@ -265,7 +265,7 @@ const domainTypeSelect = {
 }
 
 const recordTypeSelect = {
-  key: 'type',
+  key: 'record_type',
   label: __('Record Type', 'bit-integrations'),
   options: [
     { label: __('A (IPv4 address)', 'bit-integrations'), value: 'A' },

@@ -18,6 +18,7 @@ class InstaWpService
         'command_library_id',
         'domain_type',
         'plan_id',
+        'record_type',
         'site_type',
         'snapshot_id',
         'snapshot_slug',
@@ -25,7 +26,6 @@ class InstaWpService
         'status',
         'tag_ids',
         'template_slug',
-        'type',
     ];
 
     private $_integrationID;
