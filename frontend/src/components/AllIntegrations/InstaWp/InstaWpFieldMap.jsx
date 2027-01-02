@@ -3,8 +3,8 @@ import { $appConfigState } from '../../../GlobalStates'
 import { __, sprintf } from '../../../Utils/i18nwrap'
 import { SmartTagField } from '../../../Utils/StaticData/SmartTagField'
 import TagifyInput from '../../Utilities/TagifyInput'
-import { addFieldMap, delFieldMap, handleFieldMapping } from '../GlobalIntegrationHelper'
-import { getActionFields, handleCustomValue } from './InstaWpCommonFunc'
+import { addFieldMap, handleFieldMapping } from '../GlobalIntegrationHelper'
+import { deleteFieldRow, getActionFields, handleCustomValue } from './InstaWpCommonFunc'
 
 export default function InstaWpFieldMap({ i, formFields, field, instaWpConf, setInstaWpConf }) {
   const btcbi = useRecoilValue($appConfigState)
@@ -89,7 +89,7 @@ export default function InstaWpFieldMap({ i, formFields, field, instaWpConf, set
               +
             </button>
             <button
-              onClick={() => delFieldMap(i, instaWpConf, setInstaWpConf)}
+              onClick={() => deleteFieldRow(i, setInstaWpConf)}
               className="icn-btn sh-sm ml-1"
               type="button"
               aria-label={__('Delete field', 'bit-integrations')}>

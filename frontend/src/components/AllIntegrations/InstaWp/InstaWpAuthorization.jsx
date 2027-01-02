@@ -12,7 +12,7 @@ const note = `
         'bit-integrations'
       )}</a>.</li>
       <li>${__('Click <b>Add New</b> and enter a name.', 'bit-integrations')}</li>
-      <li>${__('Set the role to <b>General - Read Write</b>. The actions do not work with a read only token.', 'bit-integrations')}</li>
+      <li>${__('Set the role to <b>General - Read Write</b>. The actions do not work with a read-only token.', 'bit-integrations')}</li>
       <li>${__('Copy the token and paste it into the <b>Bearer Token</b> field, then click <b>Authorize</b>.', 'bit-integrations')}</li>
     </ul>
   `

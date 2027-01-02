@@ -38,6 +38,14 @@ export const handleCustomValue = (value, index, setInstaWpConf) => {
   )
 }
 
+export const deleteFieldRow = (index, setInstaWpConf) => {
+  setInstaWpConf(prevConf =>
+    create(prevConf, draftConf => {
+      draftConf.field_map.splice(index, 1)
+    })
+  )
+}
+
 const getCommandFields = conf => {
   if (conf?.mainAction !== 'run_command') return []
 
