@@ -3,10 +3,19 @@ import { $appConfigState } from '../../../GlobalStates'
 import { __, sprintf } from '../../../Utils/i18nwrap'
 import { SmartTagField } from '../../../Utils/StaticData/SmartTagField'
 import TagifyInput from '../../Utilities/TagifyInput'
-import { addFieldMap, handleFieldMapping } from '../GlobalIntegrationHelper'
-import { deleteFieldRow, getActionFields, handleCustomValue } from './InstaWpCommonFunc'
+import { handleFieldMapping } from '../GlobalIntegrationHelper'
+import { getActionFields, handleCustomValue } from './InstaWpCommonFunc'
 
-export default function InstaWpFieldMap({ i, formFields, field, instaWpConf, setInstaWpConf }) {
+export default function InstaWpFieldMap({
+  i,
+  formFields,
+  field,
+  instaWpConf,
+  setInstaWpConf,
+  rowsVersion,
+  addRow,
+  deleteRow
+}) {
   const btcbi = useRecoilValue($appConfigState)
   const { isPro } = btcbi
 
@@ -48,6 +57,7 @@ export default function InstaWpFieldMap({ i, formFields, field, instaWpConf, set
 
           {field.formField === 'custom' && (
             <TagifyInput
+              key={`${rowsVersion}-${i}-${field.instaWpField}`}
               onChange={e => handleCustomValue(e, i, setInstaWpConf)}
               label={__('Custom Value', 'bit-integrations')}
               className="mr-2"
@@ -82,14 +92,14 @@ export default function InstaWpFieldMap({ i, formFields, field, instaWpConf, set
         {i >= requiredFlds.length && (
           <>
             <button
-              onClick={() => addFieldMap(i, instaWpConf, setInstaWpConf)}
+              onClick={() => addRow(i)}
               className="icn-btn sh-sm ml-2 mr-1"
               type="button"
               aria-label={__('Add field', 'bit-integrations')}>
               +
             </button>
             <button
-              onClick={() => deleteFieldRow(i, setInstaWpConf)}
+              onClick={() => deleteRow(i)}
               className="icn-btn sh-sm ml-1"
               type="button"
               aria-label={__('Delete field', 'bit-integrations')}>

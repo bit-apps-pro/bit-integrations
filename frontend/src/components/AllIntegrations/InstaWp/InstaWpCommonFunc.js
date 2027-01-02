@@ -1,7 +1,7 @@
 import { create } from 'mutative'
 import toast from 'react-hot-toast'
 import bitsFetch from '../../../Utils/bitsFetch'
-import { __ } from '../../../Utils/i18nwrap'
+import { __, sprintf } from '../../../Utils/i18nwrap'
 import { fieldsByAction, needsOptionalValue, selectsByAction, utilitiesByAction } from './staticData'
 
 const routes = {
@@ -16,7 +16,20 @@ const routes = {
   versions: 'insta_wp_get_versions'
 }
 
-let pendingFetches = 0
+const pendingFetches = new WeakMap()
+
+const trackFetch = (setIsLoading, change) => {
+  const count = (pendingFetches.get(setIsLoading) || 0) + change
+
+  pendingFetches.set(setIsLoading, count)
+  setIsLoading(count > 0)
+}
+
+const getErrorText = data => {
+  const text = typeof data === 'string' ? data.trim() : ''
+
+  return text && !text.startsWith('<') ? text : __('Cannot get the list. Try again.', 'bit-integrations')
+}
 
 export const handleInput = (e, setInstaWpConf) => {
   const { name, value } = e.target
@@ -79,20 +92,17 @@ export const generateMappedField = (conf, currentRows = []) => {
 }
 
 export const fetchSource = (source, conf, setConf, setIsLoading, silent = false) => {
-  pendingFetches += 1
-  setIsLoading(true)
+  trackFetch(setIsLoading, 1)
 
   const request = bitsFetch({ connection_id: conf?.connection_id }, routes[source])
     .then(result => {
       if (!result?.success) {
-        throw new Error(
-          typeof result?.data === 'string'
-            ? result.data
-            : __('Cannot get the list. Try again.', 'bit-integrations')
-        )
+        throw new Error(getErrorText(result?.data))
       }
 
       setConf(prevConf => {
+        if (prevConf.connection_id !== conf.connection_id) return prevConf
+
         const nextConf = create(prevConf, draftConf => {
           draftConf.default = { ...draftConf.default, [source]: result.data || [] }
         })
@@ -104,10 +114,7 @@ export const fetchSource = (source, conf, setConf, setIsLoading, silent = false)
 
       return __('List refreshed', 'bit-integrations')
     })
-    .finally(() => {
-      pendingFetches -= 1
-      setIsLoading(pendingFetches > 0)
-    })
+    .finally(() => trackFetch(setIsLoading, -1))
 
   if (silent) {
     return request.catch(error => toast.error(error.message))
@@ -147,24 +154,70 @@ export const fetchActionSources = (conf, setConf, setIsLoading) => {
   sources.forEach(source => fetchSource(source, conf, setConf, setIsLoading, true))
 }
 
-export const checkMappedFields = conf => {
-  if (!conf?.mainAction) return false
+export const getOptionsKey = options => options.map(({ label, value }) => `${value}:${label}`).join('|')
 
-  if (getActionSelects(conf).some(select => select.required && !conf[select.key]?.length)) {
-    return false
+const isRowFilled = ({ customValue, formField, instaWpField }) =>
+  Boolean(formField && instaWpField && (formField !== 'custom' || customValue))
+
+const isMissingFromList = (select, value, conf) => {
+  if (!select.source || !value?.length || !conf.default?.[select.source]) return false
+
+  const values = getSelectOptions(select, conf).map(option => option.value)
+
+  return String(value)
+    .split(',')
+    .some(id => !values.includes(id))
+}
+
+const getMissingValueError = name =>
+  sprintf(
+    __(
+      'The saved value of "%s" is not in your InstaWP account. Select a different value.',
+      'bit-integrations'
+    ),
+    name
+  )
+
+export const getFormError = conf => {
+  if (!conf?.mainAction) return __('Select an action.', 'bit-integrations')
+
+  const selects = getActionSelects(conf)
+  const emptySelect = selects.find(select => select.required && !conf[select.key]?.length)
+
+  if (emptySelect) {
+    return sprintf(__('"%s" is empty. Fill it.', 'bit-integrations'), emptySelect.label)
   }
+
+  const missingSelect = selects.find(select => isMissingFromList(select, conf[select.key], conf))
+
+  if (missingSelect) return getMissingValueError(missingSelect.label)
+
+  const missingUtility = (utilitiesByAction[conf.mainAction] || []).find(utility =>
+    isMissingFromList(utility, conf.utilities?.[`selected_${utility.key}`], conf)
+  )
+
+  if (missingUtility) return getMissingValueError(missingUtility.title)
 
   const rows = conf.field_map || []
   const requiredFields = getActionFields(conf).filter(fld => fld.required)
+  const unmappedField = requiredFields.find(
+    ({ key }) => !rows.some(row => row.instaWpField === key && isRowFilled(row))
+  )
+
+  if (unmappedField) {
+    return sprintf(__('"%s" is empty. Map a field to it.', 'bit-integrations'), unmappedField.label)
+  }
+
+  if (!rows.every(isRowFilled)) {
+    return __('Some optional rows are empty. Fill them or delete them.', 'bit-integrations')
+  }
+
   const hasOptionalValue =
     rows.length > requiredFields.length || Object.values(conf.utilities || {}).some(Boolean)
 
-  if (needsOptionalValue.includes(conf.mainAction) && !hasOptionalValue) return false
+  if (needsOptionalValue.includes(conf.mainAction) && !hasOptionalValue) {
+    return __('There is nothing to change. Map or select at least one more value.', 'bit-integrations')
+  }
 
-  return (
-    requiredFields.every(({ key }) => rows.some(row => row.instaWpField === key)) &&
-    rows.every(
-      row => row.formField && row.instaWpField && (row.formField !== 'custom' || row.customValue)
-    )
-  )
+  return ''
 }

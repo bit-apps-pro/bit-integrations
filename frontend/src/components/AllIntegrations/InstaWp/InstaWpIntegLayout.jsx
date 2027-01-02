@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { create } from 'mutative'
 import MultiSelect from 'react-multiple-select-dropdown-lite'
 import { useRecoilValue } from 'recoil'
@@ -10,11 +10,13 @@ import { getModuleOptions } from '../../Utilities/ProUtilHelpers'
 import { addFieldMap } from '../GlobalIntegrationHelper'
 import InstaWpActions from './InstaWpActions'
 import {
+  deleteFieldRow,
   fetchActionSources,
   fetchSource,
   generateMappedField,
   getActionFields,
   getActionSelects,
+  getOptionsKey,
   getSelectOptions
 } from './InstaWpCommonFunc'
 import InstaWpFieldMap from './InstaWpFieldMap'
@@ -32,6 +34,7 @@ export default function InstaWpIntegLayout({
 }) {
   const btcbi = useRecoilValue($appConfigState)
   const { isPro } = btcbi
+  const [rowsVersion, setRowsVersion] = useState(0)
 
   const action = instaWpConf?.mainAction
   const selects = getActionSelects(instaWpConf)
@@ -43,6 +46,16 @@ export default function InstaWpIntegLayout({
       fetchActionSources(instaWpConf, setInstaWpConf, setIsLoading)
     }
   }, [])
+
+  const addRow = index => {
+    addFieldMap(index, instaWpConf, setInstaWpConf)
+    setRowsVersion(version => version + 1)
+  }
+
+  const deleteRow = index => {
+    deleteFieldRow(index, setInstaWpConf)
+    setRowsVersion(version => version + 1)
+  }
 
   const handleMainAction = value => {
     if (value === action) return
@@ -96,6 +109,7 @@ export default function InstaWpIntegLayout({
           options={getModuleOptions(modules, isPro)}
           singleSelect
           closeOnSelect
+          largeData
         />
       </div>
 
@@ -121,7 +135,7 @@ export default function InstaWpIntegLayout({
                 />
               ) : (
                 <MultiSelect
-                  key={options.length}
+                  key={getOptionsKey(options)}
                   title={select.key}
                   defaultValue={instaWpConf?.[select.key] ?? null}
                   className="btcd-paper-drpdwn w-5"
@@ -129,6 +143,7 @@ export default function InstaWpIntegLayout({
                   onChange={value => handleSelect(select, value)}
                   singleSelect={!select.multi}
                   closeOnSelect={!select.multi}
+                  largeData
                 />
               )}
               {select.source && (
@@ -180,13 +195,16 @@ export default function InstaWpIntegLayout({
               instaWpConf={instaWpConf}
               formFields={formFields}
               setInstaWpConf={setInstaWpConf}
+              rowsVersion={rowsVersion}
+              addRow={addRow}
+              deleteRow={deleteRow}
             />
           ))}
 
           {hasOptionalFields && (
             <div className="txt-center btcbi-field-map-button mt-2">
               <button
-                onClick={() => addFieldMap(instaWpConf.field_map.length, instaWpConf, setInstaWpConf)}
+                onClick={() => addRow(instaWpConf.field_map.length)}
                 className="icn-btn sh-sm"
                 type="button"
                 aria-label={__('Add field', 'bit-integrations')}>
@@ -201,7 +219,12 @@ export default function InstaWpIntegLayout({
         <div className="mt-4">
           <b className="wdt-100">{__('Utilities', 'bit-integrations')}</b>
           <div className="btcd-hr mt-1" />
-          <InstaWpActions instaWpConf={instaWpConf} setInstaWpConf={setInstaWpConf} />
+          <InstaWpActions
+            instaWpConf={instaWpConf}
+            setInstaWpConf={setInstaWpConf}
+            isLoading={isLoading}
+            setIsLoading={setIsLoading}
+          />
         </div>
       )}
 

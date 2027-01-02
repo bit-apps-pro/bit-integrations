@@ -7,7 +7,7 @@ import SnackMsg from '../../Utilities/SnackMsg'
 import { saveActionConf } from '../IntegrationHelpers/IntegrationHelpers'
 import IntegrationStepThree from '../IntegrationHelpers/IntegrationStepThree'
 import SetEditIntegComponents from '../IntegrationHelpers/SetEditIntegComponents'
-import { checkMappedFields, handleInput } from './InstaWpCommonFunc'
+import { getFormError, handleInput } from './InstaWpCommonFunc'
 import InstaWpIntegLayout from './InstaWpIntegLayout'
 
 function EditInstaWp({ allIntegURL }) {
@@ -19,11 +19,10 @@ function EditInstaWp({ allIntegURL }) {
   const formField = useRecoilValue($formFields)
 
   const saveConfig = () => {
-    if (!checkMappedFields(instaWpConf)) {
-      setSnackbar({
-        show: true,
-        msg: __('Please fill the required options and fields', 'bit-integrations')
-      })
+    const formError = getFormError(instaWpConf)
+
+    if (formError) {
+      setSnackbar({ show: true, msg: formError })
 
       return
     }

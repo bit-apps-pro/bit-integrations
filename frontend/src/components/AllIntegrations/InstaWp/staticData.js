@@ -117,8 +117,6 @@ export const fieldsByAction = {
   clone_site: [siteField, newSiteNameField],
   update_site: [
     siteField,
-    field('label', __('Label', 'bit-integrations')),
-    field('description', __('Description', 'bit-integrations')),
     field('memory_limit', __('PHP Memory Limit (64 to 1024 MB)', 'bit-integrations')),
     field('max_execution_time', __('Longest Script Time (30 to 300 seconds)', 'bit-integrations')),
     field('max_input_time', __('Longest Upload Time (60 to 120 seconds)', 'bit-integrations')),
@@ -520,7 +518,7 @@ const sourceSiteNote = __(
   'bit-integrations'
 )
 const automaticSyncNote = __(
-  'InstaWP copies the source site on a schedule. It also starts one sync now.',
+  'If you select <b>On</b>, InstaWP copies the source site on a schedule. If you select <b>Off</b>, the schedule stops.',
   'bit-integrations'
 )
 const commandNote = __(

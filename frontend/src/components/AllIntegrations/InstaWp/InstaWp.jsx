@@ -7,7 +7,7 @@ import Steps from '../../Utilities/Steps'
 import { saveIntegConfig } from '../IntegrationHelpers/IntegrationHelpers'
 import IntegrationStepThree from '../IntegrationHelpers/IntegrationStepThree'
 import InstaWpAuthorization from './InstaWpAuthorization'
-import { checkMappedFields } from './InstaWpCommonFunc'
+import { getFormError } from './InstaWpCommonFunc'
 import InstaWpIntegLayout from './InstaWpIntegLayout'
 import 'react-multiple-select-dropdown-lite/dist/index.css'
 
@@ -42,10 +42,10 @@ function InstaWp({ formFields, setFlow, flow, allIntegURL }) {
       document.getElementById('btcd-settings-wrp').scrollTop = 0
     }, 300)
 
-    if (!checkMappedFields(instaWpConf)) {
-      toast.error(
-        __('Please select an action and fill the required options and fields', 'bit-integrations')
-      )
+    const formError = getFormError(instaWpConf)
+
+    if (formError) {
+      toast.error(formError)
 
       return
     }
@@ -84,7 +84,8 @@ function InstaWp({ formFields, setFlow, flow, allIntegURL }) {
         <button
           onClick={() => nextPage(3)}
           className="btn f-right btcd-btn-lg purple sh-sm flx"
-          type="button">
+          type="button"
+          disabled={isLoading}>
           {__('Next', 'bit-integrations')} &nbsp;
           <div className="btcd-icn icn-arrow_back rev-icn d-in-b" />
         </button>
