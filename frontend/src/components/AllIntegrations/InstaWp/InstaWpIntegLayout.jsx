@@ -25,6 +25,8 @@ import 'react-multiple-select-dropdown-lite/dist/index.css'
 
 const fieldSourceKeys = ['command_id', 'record_type']
 
+const isAlwaysSelected = ({ isText, multi, required }) => required && !isText && !multi
+
 export default function InstaWpIntegLayout({
   formFields,
   instaWpConf,
@@ -35,6 +37,7 @@ export default function InstaWpIntegLayout({
   const btcbi = useRecoilValue($appConfigState)
   const { isPro } = btcbi
   const [rowsVersion, setRowsVersion] = useState(0)
+  const [selectsVersion, setSelectsVersion] = useState(0)
 
   const action = instaWpConf?.mainAction
   const selects = getActionSelects(instaWpConf)
@@ -57,7 +60,15 @@ export default function InstaWpIntegLayout({
     setRowsVersion(version => version + 1)
   }
 
+  const restoreSelects = () => setSelectsVersion(version => version + 1)
+
   const handleMainAction = value => {
+    if (!value) {
+      restoreSelects()
+
+      return
+    }
+
     if (value === action) return
 
     const nextConf = create(instaWpConf, draftConf => {
@@ -75,6 +86,12 @@ export default function InstaWpIntegLayout({
   }
 
   const handleSelect = (select, value) => {
+    if (!value && isAlwaysSelected(select)) {
+      restoreSelects()
+
+      return
+    }
+
     setInstaWpConf(prevConf => {
       if (value === (prevConf[select.key] ?? '')) return prevConf
 
@@ -102,6 +119,7 @@ export default function InstaWpIntegLayout({
       <div className="flx">
         <b className="wdt-200 d-in-b">{__('Action:', 'bit-integrations')}</b>
         <MultiSelect
+          key={selectsVersion}
           title="mainAction"
           defaultValue={action ?? null}
           className="mt-2 w-5"
@@ -109,6 +127,7 @@ export default function InstaWpIntegLayout({
           options={getModuleOptions(modules, isPro)}
           singleSelect
           closeOnSelect
+          clearable={false}
           largeData
         />
       </div>
@@ -135,7 +154,7 @@ export default function InstaWpIntegLayout({
                 />
               ) : (
                 <MultiSelect
-                  key={getOptionsKey(options)}
+                  key={`${selectsVersion}-${getOptionsKey(options)}`}
                   title={select.key}
                   defaultValue={instaWpConf?.[select.key] ?? null}
                   className="btcd-paper-drpdwn w-5"
@@ -143,6 +162,7 @@ export default function InstaWpIntegLayout({
                   onChange={value => handleSelect(select, value)}
                   singleSelect={!select.multi}
                   closeOnSelect={!select.multi}
+                  clearable={!isAlwaysSelected(select)}
                   largeData
                 />
               )}
