@@ -119,12 +119,12 @@ export const fieldsByAction = {
     siteField,
     field('label', __('Label', 'bit-integrations')),
     field('description', __('Description', 'bit-integrations')),
-    field('memory_limit', __('PHP Memory Limit (MB)', 'bit-integrations')),
-    field('max_execution_time', __('Longest Script Time (seconds)', 'bit-integrations')),
-    field('max_input_time', __('Longest Upload Time (seconds)', 'bit-integrations')),
-    field('max_input_vars', __('Most Form Fields', 'bit-integrations')),
-    field('upload_max_filesize', __('Largest Upload Size (MB)', 'bit-integrations')),
-    field('post_max_size', __('Largest Form Size (MB)', 'bit-integrations'))
+    field('memory_limit', __('PHP Memory Limit (64 to 1024 MB)', 'bit-integrations')),
+    field('max_execution_time', __('Longest Script Time (30 to 300 seconds)', 'bit-integrations')),
+    field('max_input_time', __('Longest Upload Time (60 to 120 seconds)', 'bit-integrations')),
+    field('max_input_vars', __('Most Form Fields (1000 to 10000)', 'bit-integrations')),
+    field('upload_max_filesize', __('Largest Upload Size (64 to 512 MB)', 'bit-integrations')),
+    field('post_max_size', __('Largest Form Size (64 to 512 MB)', 'bit-integrations'))
   ],
   set_site_type: [siteField],
   change_site_plan: [siteField],
@@ -365,6 +365,8 @@ export const selectsByAction = {
   delete_dns_record: [recordTypeSelect]
 }
 
+export const needsOptionalValue = ['install_plugins_themes', 'update_site']
+
 export const selectKeys = [
   ...new Set(
     Object.values(selectsByAction)
@@ -554,7 +556,7 @@ export const notesByAction = {
   clone_site: notes(priceNote, cheapestPlanNote, siteNote, siteNameNote),
   update_site: notes(
     siteNote,
-    __('Map only the values to change. The other values stay the same.', 'bit-integrations')
+    __('Map or select at least one value to change. The other values stay the same.', 'bit-integrations')
   ),
   set_site_type: notes(
     siteNote,

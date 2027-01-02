@@ -2,7 +2,7 @@ import { create } from 'mutative'
 import toast from 'react-hot-toast'
 import bitsFetch from '../../../Utils/bitsFetch'
 import { __ } from '../../../Utils/i18nwrap'
-import { fieldsByAction, selectsByAction, utilitiesByAction } from './staticData'
+import { fieldsByAction, needsOptionalValue, selectsByAction, utilitiesByAction } from './staticData'
 
 const routes = {
   commands: 'insta_wp_get_commands',
@@ -156,6 +156,10 @@ export const checkMappedFields = conf => {
 
   const rows = conf.field_map || []
   const requiredFields = getActionFields(conf).filter(fld => fld.required)
+  const hasOptionalValue =
+    rows.length > requiredFields.length || Object.values(conf.utilities || {}).some(Boolean)
+
+  if (needsOptionalValue.includes(conf.mainAction) && !hasOptionalValue) return false
 
   return (
     requiredFields.every(({ key }) => rows.some(row => row.instaWpField === key)) &&
