@@ -877,6 +877,10 @@ const tutorialLinks = {
     youTubeLink: '',
     docLink: ''
   },
+  instaWp: {
+    youTubeLink: '',
+    docLink: ''
+  },
   tablePress: {
     youTubeLink: '',
     docLink: ''

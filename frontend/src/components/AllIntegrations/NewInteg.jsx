@@ -192,6 +192,7 @@ const BookingsAndAppointmentsForWoocommerce = lazy(
 const QuizAndSurveyMaster = lazy(() => import('./QuizAndSurveyMaster/QuizAndSurveyMaster'))
 const ElementsKit = lazy(() => import('./ElementsKit/ElementsKit'))
 const Charitable = lazy(() => import('./Charitable/Charitable'))
+const InstaWp = lazy(() => import('./InstaWp/InstaWp'))
 const TablePress = lazy(() => import('./TablePress/TablePress'))
 const WpActivityLog = lazy(() => import('./WpActivityLog/WpActivityLog'))
 const DoubleScaleCrm = lazy(() => import('./DoubleScaleCrm/DoubleScaleCrm'))
@@ -1898,6 +1899,15 @@ const NewIntegs = memo(({ integUrlName, allIntegURL, flow, setFlow }) => {
           setFlow={setFlow}
         />
       )
+    case 'InstaWp':
+      return (
+        <InstaWp
+          allIntegURL={allIntegURL}
+          formFields={flow?.triggerData?.fields}
+          flow={flow}
+          setFlow={setFlow}
+        />
+      )
     case 'TablePress':
       return (
         <TablePress
@@ -2478,6 +2488,9 @@ export default function NewInteg({ allIntegURL }) {
       break
     case 'CartRebound':
       integrationName = 'Cart Rebound'
+      break
+    case 'InstaWp':
+      integrationName = 'InstaWP'
       break
 
     default:
