@@ -205,6 +205,7 @@ const EditBookingsAndAppointmentsForWoocommerce = lazy(
 const EditQuizAndSurveyMaster = lazy(() => import('./QuizAndSurveyMaster/EditQuizAndSurveyMaster'))
 const EditElementsKit = lazy(() => import('./ElementsKit/EditElementsKit'))
 const EditCharitable = lazy(() => import('./Charitable/EditCharitable'))
+const EditInstaWp = lazy(() => import('./InstaWp/EditInstaWp'))
 const EditTablePress = lazy(() => import('./TablePress/EditTablePress'))
 const EditWpActivityLog = lazy(() => import('./WpActivityLog/EditWpActivityLog'))
 const EditDoubleScaleCrm = lazy(() => import('./DoubleScaleCrm/EditDoubleScaleCrm'))
@@ -740,6 +741,8 @@ const IntegType = memo(({ allIntegURL, flow }) => {
       return <EditElementsKit allIntegURL={allIntegURL} />
     case 'Charitable':
       return <EditCharitable allIntegURL={allIntegURL} />
+    case 'InstaWp':
+      return <EditInstaWp allIntegURL={allIntegURL} />
     case 'TablePress':
       return <EditTablePress allIntegURL={allIntegURL} />
     case 'WpActivityLog':

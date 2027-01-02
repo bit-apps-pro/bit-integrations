@@ -201,6 +201,7 @@ const QuizAndSurveyMasterAuthorization = lazy(
 )
 const ElementsKitAuthorization = lazy(() => import('./ElementsKit/ElementsKitAuthorization'))
 const CharitableAuthorization = lazy(() => import('./Charitable/CharitableAuthorization'))
+const InstaWpAuthorization = lazy(() => import('./InstaWp/InstaWpAuthorization'))
 const TablePressAuthorization = lazy(() => import('./TablePress/TablePressAuthorization'))
 const WpActivityLogAuthorization = lazy(() => import('./WpActivityLog/WpActivityLogAuthorization'))
 const DoubleScaleCrmAuthorization = lazy(() => import('./DoubleScaleCrm/DoubleScaleCrmAuthorization'))
@@ -763,6 +764,8 @@ const IntegrationInfo = memo(({ integrationConf, location, editUrl }) => {
       return <ElementsKitAuthorization elementsKitConf={integrationConf} step={1} isInfo />
     case 'Charitable':
       return <CharitableAuthorization charitableConf={integrationConf} step={1} isInfo />
+    case 'InstaWp':
+      return <InstaWpAuthorization instaWpConf={integrationConf} step={1} isInfo />
     case 'TablePress':
       return <TablePressAuthorization tablePressConf={integrationConf} step={1} isInfo />
     case 'WpActivityLog':
