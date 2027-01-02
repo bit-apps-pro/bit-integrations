@@ -46,9 +46,15 @@ class InstaWpHelper
 
     public function getPresets($queryParams)
     {
-        $data = self::fetch(self::requireClient($queryParams), '/v2/configurations')->getBodyValue('data');
+        $response = self::requireClient($queryParams)->get('/v2/configurations');
 
-        wp_send_json_success(self::options((array) ApiResponse::getValue($data, 'configs')), 200);
+        if ($response->getStatus() === 404) {
+            wp_send_json_success([], 200);
+        }
+
+        self::requireSuccess($response);
+
+        wp_send_json_success(self::options((array) ApiResponse::getValue($response->getBodyValue('data'), 'configs')), 200);
     }
 
     public function getTemplates($queryParams)
@@ -89,18 +95,11 @@ class InstaWpHelper
     public function getTags($queryParams)
     {
         $client = self::requireClient($queryParams);
-        $teams = self::fetchItems($client, '/v2/teams');
-        $tags = [];
+        $response = self::fetch($client, '/v2/teams');
+        $teams = array_values((array) $response->getBodyValue('data'));
+        $teamId = (int) ($response->getBodyValue('current_team_id') ?: ApiResponse::getValue($teams[0] ?? null, 'id'));
 
-        foreach ($teams as $team) {
-            $suffix = \count($teams) > 1 ? ' (' . ApiResponse::getValue($team, 'name') . ')' : '';
-
-            foreach (self::fetchItems($client, '/v2/teams/' . (int) ApiResponse::getValue($team, 'id') . '/tags') as $tag) {
-                $tags[] = self::option(ApiResponse::getValue($tag, 'id'), ApiResponse::getValue($tag, 'name') . $suffix);
-            }
-        }
-
-        wp_send_json_success($tags, 200);
+        wp_send_json_success(self::options(self::fetchItems($client, "/v2/teams/{$teamId}/tags")), 200);
     }
 
     public static function client($connectionId): ?ApiClient
@@ -173,11 +172,16 @@ class InstaWpHelper
     {
         $response = $client->get($path);
 
+        self::requireSuccess($response);
+
+        return $response;
+    }
+
+    private static function requireSuccess(ApiResponse $response): void
+    {
         if (!$response->success()) {
             wp_send_json_error($response->errorMessage(__('Cannot get data from InstaWP. Try again.', 'bit-integrations')), 400);
         }
-
-        return $response;
     }
 
     private static function fetchItems(ApiClient $client, string $path): array

@@ -325,8 +325,8 @@ class InstaWpService
 
             if ($triggerField === 'custom') {
                 $data[$instaWpField] = Common::replaceFieldWithValue($map->customValue ?? '', $fieldValues);
-            } elseif ($triggerField !== '' && isset($fieldValues[$triggerField])) {
-                $data[$instaWpField] = $fieldValues[$triggerField];
+            } elseif ($triggerField !== '') {
+                $data[$instaWpField] = $fieldValues[$triggerField] ?? '';
             }
         }
 
